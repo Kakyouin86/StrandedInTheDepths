@@ -8385,10 +8385,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canvas
       objectReference: {fileID: 0}
-    - target: {fileID: 2547789386781573648, guid: c3caeedaface0da47b7f3bb187579cc5, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -449
-      objectReference: {fileID: 0}
     - target: {fileID: 2569903972357513399, guid: c3caeedaface0da47b7f3bb187579cc5, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -8480,14 +8476,6 @@ PrefabInstance:
     - target: {fileID: 5296321786288149214, guid: c3caeedaface0da47b7f3bb187579cc5, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7904963863157102429, guid: c3caeedaface0da47b7f3bb187579cc5, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7933342022183429065, guid: c3caeedaface0da47b7f3bb187579cc5, type: 3}
-      propertyPath: m_MatchWidthOrHeight
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c3caeedaface0da47b7f3bb187579cc5, type: 3}

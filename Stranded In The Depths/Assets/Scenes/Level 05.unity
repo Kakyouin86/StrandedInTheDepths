@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.39219213, g: 0.67374396, b: 0.8638385, a: 1}
+  m_IndirectSpecularColor: {r: 0.36746866, g: 0.65926373, b: 0.8529393, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -10657,14 +10657,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canvas
       objectReference: {fileID: 0}
-    - target: {fileID: 386502883460309697, guid: c3caeedaface0da47b7f3bb187579cc5, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2547789386781573648, guid: c3caeedaface0da47b7f3bb187579cc5, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -449
-      objectReference: {fileID: 0}
     - target: {fileID: 2569903972357513399, guid: c3caeedaface0da47b7f3bb187579cc5, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -10749,10 +10741,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5202521065509580363, guid: c3caeedaface0da47b7f3bb187579cc5, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 5296321786288149214, guid: c3caeedaface0da47b7f3bb187579cc5, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -10760,10 +10748,6 @@ PrefabInstance:
     - target: {fileID: 5296321786288149214, guid: c3caeedaface0da47b7f3bb187579cc5, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7933342022183429065, guid: c3caeedaface0da47b7f3bb187579cc5, type: 3}
-      propertyPath: m_MatchWidthOrHeight
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c3caeedaface0da47b7f3bb187579cc5, type: 3}
