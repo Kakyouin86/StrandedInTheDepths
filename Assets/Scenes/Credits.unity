@@ -725,7 +725,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "CREATED BY \nOSAKA STUDIOS/LEONARDO J. MONGE\nleo.monge1986@gmail.com"
+  m_Text: "CREATED BY \nLEONARDO JORGE MONGE\n(OSAKASTUDIOS.ITCH.IO)"
 --- !u!222 &1124692230
 CanvasRenderer:
   m_ObjectHideFlags: 0
