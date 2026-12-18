@@ -6,6 +6,7 @@ using UnityEngine;
 /// (2026-12-17 #STRANDED-CHEATS1) Works only while StrandedInTheDepthsSettings > Typed Cheat Codes is On (default, as in
 /// v2.0); not while the cheat panel is open; lasts the whole Play (before: until the next scene), and no longer stops
 /// the landing pad from finishing the level; logged as [Cheats].
+/// (2026-12-18 #CHEAT-SFX1) Plays Settings > Cheat Sound, on and off alike.
 /// </summary>
 public class CheatDisableCollisions : MonoBehaviour
 {
@@ -22,5 +23,6 @@ public class CheatDisableCollisions : MonoBehaviour
             return;
         index = 0;
         StrandedInTheDepthsCheatPanel.ToggleNoCrash("typed code IDDQD");
+        StrandedCheatSound.Play();   // (2026-12-18 #CHEAT-SFX1) Settings > Cheat Sound, on and off alike
     }
 }

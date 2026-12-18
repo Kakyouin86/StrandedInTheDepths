@@ -5,6 +5,7 @@ using UnityEngine;
 /// Player Rocket prefab. The cheat panel (F2) has the same as Next level.
 /// (2026-12-17 #STRANDED-CHEATS1) Works only while StrandedInTheDepthsSettings > Typed Cheat Codes is On (default, as in
 /// v2.0); not while the cheat panel is open; once per level (typed twice it skipped two levels); logged as [Cheats].
+/// (2026-12-18 #CHEAT-SFX1) Plays Settings > Cheat Sound when it works.
 /// </summary>
 public class CheatJumpingLevels : MonoBehaviour
 {
@@ -24,6 +25,7 @@ public class CheatJumpingLevels : MonoBehaviour
         used = true;
         Debug.Log("[Cheats] Typed code IDKFA: next level in 2 seconds.");
         GameDiagnostics.Event("Cheats", "Typed code IDKFA: next level in 2 seconds", this);
+        StrandedCheatSound.Play();   // (2026-12-18 #CHEAT-SFX1) Settings > Cheat Sound
         GetComponent<SceneMan>().Invoke("LoadNextLevel", 2f);
     }
 }

@@ -30,6 +30,7 @@ public class StrandedInTheDepthsSettingsEditor : Editor
         DrawDefaultInspector();
 
         DrawFadeTest();
+        DrawCheatSoundTest();
 
         EditorGUILayout.Space(10);
         EditorGUILayout.LabelField("QA cheats (Play only)", EditorStyles.boldLabel);
@@ -50,6 +51,22 @@ public class StrandedInTheDepthsSettingsEditor : Editor
         }
         if (!inLevel)
             EditorGUILayout.HelpBox("Test the fade: enter Play and open a level (Level 01 to Level 07).", MessageType.None);
+    }
+
+    /// <summary>(2026-12-18 #CHEAT-SFX1) "Test the cheat sound": plays Cheat Sound at Cheat Volume, as a typed code does.
+    /// Play only (any scene).</summary>
+    static void DrawCheatSoundTest()
+    {
+        bool playing = Application.isPlaying;
+        using (new EditorGUI.DisabledScope(!playing))
+        using (Row("Sound", Violet))
+        {
+            if (Tinted("Test the cheat sound", Violet, false, "Plays the Cheat Sound chosen above at Cheat Volume, the same as "
+                + "typing IDKFA or IDDQD. Change the choice and press again to compare. Play only."))
+                StrandedCheatSound.Play();
+        }
+        if (!playing)
+            EditorGUILayout.HelpBox("Test the cheat sound: enter Play (any scene).", MessageType.None);
     }
 
     /// <summary>The cheat panel's sections in its order: Level, Rocket, Run, Speed, Screen (Go to scene stays in the panel).</summary>
