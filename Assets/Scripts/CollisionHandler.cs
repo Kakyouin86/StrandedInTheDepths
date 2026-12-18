@@ -12,6 +12,11 @@ using UnityEngine.UI;
 /// typed code) the landing pad still finishes the level (before: nothing counted, the level could not be finished);
 /// crash and landing stop the engine and its flames; times are written with a dot ("12.34") on every computer; crash,
 /// landing and the level start go to the diagnostics log instead of plain Debug.Log lines.
+/// (2026-12-18 #STRANDED-ESCAPE1) Leaving the level is a crash: out of everything the camera can ever show. The level's
+/// CinemachineConfiner keeps the camera's centre inside its "World Boundaries" shape (a perspective camera: its screen
+/// edges are not confined), so the camera shows that shape plus half a screen around it; the rocket past that (plus
+/// Settings > Out Of Level Margin) can never be seen again = crash. Levels 06 and 07 have open sides near the landing
+/// pad, and the rocket fell out of them for good.
 /// </summary>
 public class CollisionHandler : MonoBehaviour
 {
@@ -27,6 +32,7 @@ public class CollisionHandler : MonoBehaviour
     public ParticleSystem crashParticles;
 
     AudioSource audioSource;
+    Collider2D levelEdge;   // (#STRANDED-ESCAPE1) the camera's limit, read from the level's CinemachineConfiner
 
     [Tooltip("Read-out (Play): the rocket crashed or landed and the next scene is coming; nothing else counts until then.")]
     public bool isTransitioning = false;
@@ -63,7 +69,40 @@ public class CollisionHandler : MonoBehaviour
         if (sceneName == "Final Score")
             ShowFinalScore();
         else if (GetComponent<Movement>() != null)
+        {
+            var confiner = FindObjectOfType<Cinemachine.CinemachineConfiner>();
+            levelEdge = confiner != null ? confiner.m_BoundingShape2D : null;
+            if (levelEdge == null)
+                GameDiagnostics.Event("Level", sceneName + ": no camera limit found, leaving the level is not checked", this);
             GameDiagnostics.Event("Level", sceneName + " started (run time " + StrandedRun.FormatTime(RunTime()) + ", deaths " + collisions.ToString("0") + ")", this);
+        }
+    }
+
+    /// <summary>(#STRANDED-ESCAPE1) Out of everything the camera can show, plus the margin = a crash (No crash does not
+    /// cover it: the rocket would fall for good).</summary>
+    void FixedUpdate()
+    {
+        if (levelEdge == null || isTransitioning || !StrandedInTheDepthsSettings.OutOfLevelCrashes)
+            return;
+        Vector2 at = transform.position;
+        if (levelEdge.OverlapPoint(at))
+            return;
+        Vector2 nearest = levelEdge.ClosestPoint(at);   // the nearest place the camera's centre can reach
+        Vector2 half = HalfView();
+        float margin = StrandedInTheDepthsSettings.OutOfLevelMargin;
+        if (Mathf.Abs(at.x - nearest.x) > half.x + margin || Mathf.Abs(at.y - nearest.y) > half.y + margin)
+            StartCrashSequence("out of the level");
+    }
+
+    /// <summary>(#STRANDED-ESCAPE1) Half the width and height the camera shows at the rocket's depth.</summary>
+    Vector2 HalfView()
+    {
+        Camera cam = Camera.main;
+        if (cam == null)
+            return new Vector2(10f, 6f);
+        float halfHeight = cam.orthographic ? cam.orthographicSize
+            : Mathf.Abs(transform.position.z - cam.transform.position.z) * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad);
+        return new Vector2(halfHeight * cam.aspect, halfHeight);
     }
 
     /// <summary>(#STRANDED-CRASH1) The Final Score table, once: the same numbers the old per-frame code reached.</summary>
