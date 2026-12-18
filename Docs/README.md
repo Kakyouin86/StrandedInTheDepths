@@ -10,6 +10,47 @@ Unity 2020.3.49f1. The project is at the root of the repo.
 | [Changelog-2026-12-16d.md](Changelog-2026-12-16d.md) | Icons to Leo's pages; credits with Osaka Studios; identifier and names (#SOCIAL1, #CREDITS-LEO2, #APP-ID1) |
 | [Changelog-2026-12-16e.md](Changelog-2026-12-16e.md) | Icons of the menu chosen in the settings, version 3.0 on the screen: which ones, their order and their links; live outside Play too (#SOCIAL-ROW1, #SOCIAL-LIVE1, #VERSION-LABEL1) |
 | [Revision-Console-Cleanup-2026-12-16.md](Revision-Console-Cleanup-2026-12-16.md) | The console cleanup (#CONSOLE-CLEAN1), file by file |
+| [Changelog-2026-12-17.md](Changelog-2026-12-17.md) | Revision: run no longer reset by a crash in Level 01, pause errors, fuel icon, diagnostics in the log, F2 cheat panel, settings, infotips, shared tools, intro, numbered scenes, Not Used (#STRANDED-*) |
+| [Revision-Stranded-2026-12-17.md](Revision-Stranded-2026-12-17.md) | The revision in detail: every finding, what was done, how it was checked and what to do if it fails |
+| [Changelog-2026-12-18.md](Changelog-2026-12-18.md) | Screen shape: the same 16:9 picture on every screen, black bars where it does not fit, canvases on Expand (#SCREEN-SHAPE1) |
+| [Revision-Screen-Shape-2026-12-18.md](Revision-Screen-Shape-2026-12-18.md) | The screen shape in detail, with before/after screenshots (`Screenshots/Screen-Shape-2026-12-18`) |
+
+## Scenes
+
+Numbered as in the other games: `00 - Osaka Studios`, `01 - Main Menu`, `02 - PreLoad`, `03 - Level 01` to `09 - Level 07`, `10 - Credits`, `11 - Final Score`. The names typed in scenes and prefabs (Next Scene, Start Scene, Main Menu, Scene Name) and the saved level times use the name WITHOUT the number ("Level 01"): `StrandedScenes` finds the scene either way.
+
+## Settings
+
+**Tools > Stranded In The Depths Settings** (`Assets/Resources/StrandedInTheDepthsSettings.asset`). Every option has an infotip: rest the mouse on its name. "Restore Defaults" at the top puts the values of the code back.
+
+- **Screen > Screen Shape:** how the picture fits a screen that is not 16:9: Exact 16x9 (default: the 16:9 picture, black bars where it does not fit), Keep 16x9 Picture (bars only on narrower screens), Fill Screen (no bars, the sides are cut). Live in Play.
+- **Cheat panel:** On / Off and its key (F2). On in every build, release too; Off for a build without cheats.
+- **Typed Cheat Codes:** IDKFA (next level) and IDDQD (no crash), as in v2.0. On / Off.
+- **Osaka Studios logo:** how it can be skipped (key, button or click / key or button only / no skip).
+- **Levels > Level Darkness:** how dark the level stays after its fade from black (0 = none, default; 0.1 = as in v2.0). Live in Play; **Test the fade** under the settings plays the fade again.
+- **Social icons:** Shown or Hidden; which ones, their order and links.
+- Under the settings, **QA cheats (Play only)**: the same buttons as the F2 panel.
+
+## Cheat panel (F2)
+
+F2 in Play (Editor or any build) opens it; F2, Esc or a click outside closes it. Level (next, restart, finish), Rocket (no crash, infinite fuel, refuel), Run (reset times and deaths), game speed x0.25 to x6, hide UI, go to scene. Rest the mouse on a button to see what it does.
+
+## Diagnostics (the log)
+
+Everything that helps to find a bug is written as `[Diag]` lines: start (version, platform, screen), scenes, level start, every crash (what was hit, deaths, run time), landing, out of fuel, refills, run reset, Final Score, pause, every cheat, focus lost / back, timeScale changes, slow frames, every error with its context and, when Play stops or the game closes, a summary.
+
+- **Tools > Diagnostics** turns it on / off (on by default); **Tools > Diagnostics Settings** chooses what is written.
+- In the Editor: the Console and `%LOCALAPPDATA%\Unity\Editor\Editor.log`.
+- In a build, the Player.log: Windows `%USERPROFILE%\AppData\LocalLow\Osaka Studios\Stranded In The Depths\Player.log`, Mac `~/Library/Logs/Osaka Studios/Stranded In The Depths/Player.log`, Linux `~/.config/unity3d/Osaka Studios/Stranded In The Depths/Player.log`. The web build writes to the browser's console (F12).
+
+## Tools
+
+The shared tools, the same files as in the other games (the pillar games are the reference; never edit them here: what belongs to this game is in `SharedToolsProject.cs` and `SharedToolsProjectRuntime.cs`):
+
+- **Tools > Checkers:** Animation, Animation Event, Missing Reference, Missing Script, Prefab / Scene Defaults, Scene Integrity, Sprite Pivot, Sprite Settings. Each one can run by itself when Play starts (the check mark) or now ("Run ... Now").
+- **Tools > Asset Renamer, Create Animated Effect Object, Find Asset References, Missing Scripts Cleaner, Sorting Layer Checker, Sprite Sheet Slicer, Trailer Tools, Unused Asset Analyzer.**
+- **GameObject > Hierarchy Color:** colours for the Hierarchy.
+- **`Tools/` (outside Unity, read-only checks):** `python -I Tools/audit_scene_data.py .` (missing assets, scripts, sprites, layers), `audit_dead_guids.py` (references to files that do not exist), `audit_animators.py` and `audit_anim_bindings.py` (animations). Their findings in the bought packs (BOXOPHOBIC, `_LightBeams`) are not ours; `audit_animators.py` stops on a `_LightBeams` controller.
 
 ## Make a build
 
@@ -20,7 +61,7 @@ Unity 2020.3.49f1. The project is at the root of the repo.
 
 ## Marketing
 
-`Marketing/` holds this game's material: `Itch.io Page` (texts), `Itch.io Covers`, `Itch.io Screenshots` and `Mac Fix (Unsigned Apps).txt` (what to answer a player whose Mac says the app is damaged). When the page changes, change it here too.
+`Marketing/` holds this game's material: `Logos` (the game's logos), `Itch.io Page` (texts), `Itch.io Covers`, `Itch.io Screenshots` and `Mac Fix (Unsigned Apps).txt` (what to answer a player whose Mac says the app is damaged). When the page changes, change it here too.
 
 ## Fonts
 

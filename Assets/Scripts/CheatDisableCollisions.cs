@@ -1,47 +1,26 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// The typed code I D D Q D during a level: No crash on / off (walls and obstacles do nothing; the landing pad still
+/// finishes the level). On the Player Rocket prefab. The same switch as the cheat panel's No crash (F2).
+/// (2026-12-17 #STRANDED-CHEATS1) Works only while StrandedInTheDepthsSettings > Typed Cheat Codes is On (default, as in
+/// v2.0); not while the cheat panel is open; lasts the whole Play (before: until the next scene), and no longer stops
+/// the landing pad from finishing the level; logged as [Cheats].
+/// </summary>
 public class CheatDisableCollisions : MonoBehaviour
 {
-    private string[] cheatCodeDisableCollisions;
-    private int indexDisableCollisions;
-    
-    void Start()
-    {
-        // Code is "idkfa", user needs to input this in the right order
-        cheatCodeDisableCollisions = new string[] { "i", "d", "d", "q", "d" };
-        indexDisableCollisions = 0;
-    }
+    private static readonly KeyCode[] Code = { KeyCode.I, KeyCode.D, KeyCode.D, KeyCode.Q, KeyCode.D };
+    private int index;
 
     void Update()
     {
-        // Check if any key is pressed
-        if (Input.anyKeyDown)
-        {
-            // Check if the next key in the code is pressed
-            if (Input.GetKeyDown(cheatCodeDisableCollisions[indexDisableCollisions]))
-            {
-                // Add 1 to index to check the next key in the code
-                indexDisableCollisions ++;
-            }
-            // Wrong key entered, we reset code typing
-            else
-            {
-                indexDisableCollisions = 0;
-            }
-        }
-
-        // If index reaches the length of the cheatCode string, 
-        // the entire code was correctly entered
-        if (indexDisableCollisions == cheatCodeDisableCollisions.Length)
-        {
-            // Cheat code successfully inputted!
-            // Unlock crazy cheat code stuff
-            Debug.Log("Cheat works: disabling collisions");
-            indexDisableCollisions = 0;
-            GetComponent<CollisionHandler>().Invoke("RespondToDebugKeys", 0f);
-
-        }
+        if (!StrandedInTheDepthsSettings.TypedCheatCodesOn || StrandedInTheDepthsCheatPanel.IsOpen || !Input.anyKeyDown)
+            return;
+        // The next key of the code moves on; any other key starts the code again.
+        index = Input.GetKeyDown(Code[index]) ? index + 1 : (Input.GetKeyDown(Code[0]) ? 1 : 0);
+        if (index < Code.Length)
+            return;
+        index = 0;
+        StrandedInTheDepthsCheatPanel.ToggleNoCrash("typed code IDDQD");
     }
 }

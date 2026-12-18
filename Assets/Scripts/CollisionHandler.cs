@@ -2,206 +2,197 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-
+/// <summary>
+/// The rocket's collisions, and the Final Score table. On the Player Rocket prefab: touching the launch pad ("Friendly")
+/// is fine, landing on the pad tagged "Finish" ends the level (its time is saved, the next scene loads), anything else is
+/// a crash (one death more, the level loads again). In the Final Score scene the same component only fills the table:
+/// the time of each level, the total time and the deaths.
+/// (2026-12-17 #STRANDED-CRASH1) The Final Score is filled once when the scene opens (it read 20 saved values every frame,
+/// and every level asked PlayerPrefs every frame whether it was the Final Score); with No crash on (cheat panel or the
+/// typed code) the landing pad still finishes the level (before: nothing counted, the level could not be finished);
+/// crash and landing stop the engine and its flames; times are written with a dot ("12.34") on every computer; crash,
+/// landing and the level start go to the diagnostics log instead of plain Debug.Log lines.
+/// </summary>
 public class CollisionHandler : MonoBehaviour
 {
+    [Tooltip("Seconds between the crash or the landing and the next scene (the level again, or the next level).")]
     [SerializeField] float transitionLevelDelays = 2.0f;
+    [Tooltip("Sound of the landing on the Finish pad.")]
     public AudioClip success;
+    [Tooltip("Sound of a crash.")]
     public AudioClip crash;
+    [Tooltip("Particles of the landing on the Finish pad.")]
     public ParticleSystem successParticles;
+    [Tooltip("Particles of a crash.")]
     public ParticleSystem crashParticles;
 
     AudioSource audioSource;
 
+    [Tooltip("Read-out (Play): the rocket crashed or landed and the next scene is coming; nothing else counts until then.")]
     public bool isTransitioning = false;
-    bool collisionDisable = false;
 
-    //public float scoreLevel;
     public static CollisionHandler instance;
 
-    public Text totalTime, scoreLevel01, scoreLevel02, scoreLevel03, scoreLevel04, scoreLevel05, scoreLevel06, scoreLevel07, scoreLevel08, scoreLevel09, scoreLevel10;
+    [Header("Final Score scene only")]
+    [Tooltip("Final Score: the run's total time (the time when Level 07 was finished).")]
+    public Text totalTime;
+    [Tooltip("Final Score: the time of each level. 08 to 10 are for levels the game does not have yet: leave them empty.")]
+    public Text scoreLevel01, scoreLevel02, scoreLevel03, scoreLevel04, scoreLevel05, scoreLevel06, scoreLevel07, scoreLevel08, scoreLevel09, scoreLevel10;
+    [Tooltip("Read-out (Play): the run time saved when each level was finished.")]
     public float oldScoreLevel01, oldScoreLevel02, oldScoreLevel03, oldScoreLevel04, oldScoreLevel05, oldScoreLevel06, oldScoreLevel07, oldScoreLevel08, oldScoreLevel09, oldScoreLevel10;
+    [Tooltip("Read-out (Play): the time of each level alone (its saved run time minus the one before).")]
     public float actualScoreLevel02, actualScoreLevel03, actualScoreLevel04, actualScoreLevel05, actualScoreLevel06, actualScoreLevel07, actualScoreLevel08, actualScoreLevel09, actualScoreLevel10;
+    [Tooltip("Final Score: the deaths of the run.")]
     public Text collisionsText;
+    [Tooltip("Read-out (Play): the deaths of the run so far (saved on every scene change).")]
     public float collisions;
+    [Tooltip("Read-out (Play): this scene's name without its number (\"Level 01\", \"Final Score\").")]
     public string sceneName;
-    //Ernesto
-
 
     private void Awake()
     {
         instance = this;
     }
 
-
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
         collisions = 0.0f;
         PlayerPrefLoadCrashes();
-        sceneName = SceneManager.GetActiveScene().name;
-        Debug.Log(sceneName);
+        sceneName = StrandedScenes.Current;
+        if (sceneName == "Final Score")
+            ShowFinalScore();
+        else if (GetComponent<Movement>() != null)
+            GameDiagnostics.Event("Level", sceneName + " started (run time " + StrandedRun.FormatTime(RunTime()) + ", deaths " + collisions.ToString("0") + ")", this);
     }
 
-    public void Update()
+    /// <summary>(#STRANDED-CRASH1) The Final Score table, once: the same numbers the old per-frame code reached.</summary>
+    void ShowFinalScore()
     {
-        if (PlayerPrefs.HasKey("Level 01") && sceneName == "Final Score")
-        {
-            scoreLevel01.text = PlayerPrefs.GetFloat("Level 01", Timer.instance.timeInLevel).ToString("f2");
-            oldScoreLevel01 = PlayerPrefs.GetFloat("Level 01", Timer.instance.timeInLevel);
+        if (!PlayerPrefs.HasKey("Level 01"))
+            return;   // as before: no finished level in this run, the table keeps what the scene shows
+        oldScoreLevel01 = Saved("Level 01");
+        oldScoreLevel02 = Saved("Level 02");
+        oldScoreLevel03 = Saved("Level 03");
+        oldScoreLevel04 = Saved("Level 04");
+        oldScoreLevel05 = Saved("Level 05");
+        oldScoreLevel06 = Saved("Level 06");
+        oldScoreLevel07 = Saved("Level 07");
+        actualScoreLevel02 = oldScoreLevel02 - oldScoreLevel01;
+        actualScoreLevel03 = oldScoreLevel03 - oldScoreLevel02;
+        actualScoreLevel04 = oldScoreLevel04 - oldScoreLevel03;
+        actualScoreLevel05 = oldScoreLevel05 - oldScoreLevel04;
+        actualScoreLevel06 = oldScoreLevel06 - oldScoreLevel05;
+        actualScoreLevel07 = oldScoreLevel07 - oldScoreLevel06;
 
-            scoreLevel02.text = actualScoreLevel02.ToString("f2");
-            oldScoreLevel02 = PlayerPrefs.GetFloat("Level 02", Timer.instance.timeInLevel);
-            actualScoreLevel02 = oldScoreLevel02 - oldScoreLevel01;
-
-            scoreLevel03.text = actualScoreLevel03.ToString("f2");
-            oldScoreLevel03 = PlayerPrefs.GetFloat("Level 03", Timer.instance.timeInLevel);
-            actualScoreLevel03 = oldScoreLevel03 - oldScoreLevel02;
-
-            scoreLevel04.text = actualScoreLevel04.ToString("f2");
-            oldScoreLevel04 = PlayerPrefs.GetFloat("Level 04", Timer.instance.timeInLevel);
-            actualScoreLevel04 = oldScoreLevel04 - oldScoreLevel03;
-
-            scoreLevel05.text = actualScoreLevel05.ToString("f2");
-            oldScoreLevel05 = PlayerPrefs.GetFloat("Level 05", Timer.instance.timeInLevel);
-            actualScoreLevel05 = oldScoreLevel05 - oldScoreLevel04;
-
-            scoreLevel06.text = actualScoreLevel06.ToString("f2");
-            oldScoreLevel06 = PlayerPrefs.GetFloat("Level 06", Timer.instance.timeInLevel);
-            actualScoreLevel06 = oldScoreLevel06 - oldScoreLevel05;
-
-            scoreLevel07.text = actualScoreLevel07.ToString("f2");
-            oldScoreLevel07 = PlayerPrefs.GetFloat("Level 07", Timer.instance.timeInLevel);
-            actualScoreLevel07 = oldScoreLevel07 - oldScoreLevel06;
-
-            //scoreLevel08.text = actualScoreLevel08.ToString("f2");
-            //oldScoreLevel08 = PlayerPrefs.GetFloat("Level 08", Timer.instance.timeInLevel);
-            //actualScoreLevel08 = oldScoreLevel08 - oldScoreLevel07;
-
-            //scoreLevel09.text = actualScoreLevel09.ToString("f2");
-            //oldScoreLevel09 = PlayerPrefs.GetFloat("Level 09", Timer.instance.timeInLevel);
-            //actualScoreLevel09 = oldScoreLevel09 - oldScoreLevel08;
-
-            //scoreLevel10.text = actualScoreLevel10.ToString("f2");
-            //oldScoreLevel10 = PlayerPrefs.GetFloat("Level 10", Timer.instance.timeInLevel);
-            //actualScoreLevel10 = oldScoreLevel10 - oldScoreLevel09;
-
-            totalTime.text = PlayerPrefs.GetFloat("Level 07", Timer.instance.timeInLevel).ToString("f2") + " total time";
-
-            collisionsText.text = PlayerPrefs.GetFloat("crash", Timer.instance.timeInLevel).ToString("f0") + " deaths";
-        }
+        SetText(scoreLevel01, StrandedRun.FormatSeconds(oldScoreLevel01));
+        SetText(scoreLevel02, StrandedRun.FormatSeconds(actualScoreLevel02));
+        SetText(scoreLevel03, StrandedRun.FormatSeconds(actualScoreLevel03));
+        SetText(scoreLevel04, StrandedRun.FormatSeconds(actualScoreLevel04));
+        SetText(scoreLevel05, StrandedRun.FormatSeconds(actualScoreLevel05));
+        SetText(scoreLevel06, StrandedRun.FormatSeconds(actualScoreLevel06));
+        SetText(scoreLevel07, StrandedRun.FormatSeconds(actualScoreLevel07));
+        SetText(totalTime, StrandedRun.FormatSeconds(oldScoreLevel07) + " total time");
+        float deaths = PlayerPrefs.GetFloat(StrandedRun.DeathsKey, RunTime());
+        SetText(collisionsText, deaths.ToString("f0") + " deaths");
+        GameDiagnostics.Event("Run", "Final Score: total " + StrandedRun.FormatSeconds(oldScoreLevel07) + " s, deaths " + deaths.ToString("f0"), this);
     }
 
-    void RespondToDebugKeys()
+    /// <summary>A saved level time; a level with none gives the running time, as the old code did.</summary>
+    float Saved(string key)
     {
-        collisionDisable = !collisionDisable;  // toggle collision
+        return PlayerPrefs.GetFloat(key, RunTime());
     }
 
-        //SceneMan sm = new SceneMan();
-
-        void OnCollisionEnter(UnityEngine.Collision collision)
+    static float RunTime()
     {
-        if (isTransitioning || collisionDisable)
-        {
+        return Timer.instance != null ? Timer.instance.timeInLevel : 0f;
+    }
+
+    static void SetText(Text text, string value)
+    {
+        if (text != null) text.text = value;
+    }
+
+    void OnCollisionEnter(UnityEngine.Collision collision)
+    {
+        if (isTransitioning)
             return;
-        }
 
         switch (collision.gameObject.tag)
         {
-            case "Friendly":
-                Debug.Log("This is the launching pad");
+            case "Friendly":   // the launch pad
+            case "Fuel":
                 break;
             case "Finish":
-                Debug.Log("Finished!");
                 StartFinishSequence();
                 break;
-            case "Fuel":
-                Debug.Log("Fuel refill");
-                break;
             default:
-                Debug.Log("Crashed!");
-                StartCrashSequence();
+                // (#STRANDED-CRASH1) No crash: only crashes are skipped; the Finish pad above still counts.
+                if (StrandedInTheDepthsCheatPanel.NoCrash)
+                    return;
+                StartCrashSequence(collision.gameObject.name);
                 break;
         }
     }
 
     public void StartCrashSequence()
     {
+        StartCrashSequence("");
+    }
+
+    void StartCrashSequence(string hit)
+    {
         isTransitioning = true;
-        //stop camera here (new after Ernesto)
-
-
+        Movement movement = GetComponent<Movement>();
+        if (movement != null)
+        {
+            movement.StopAll();
+            movement.enabled = false;
+        }
         audioSource.Stop();
         audioSource.PlayOneShot(crash);
         crashParticles.Play();
-        GetComponent<Movement>().enabled = false;
         GetComponent<SceneMan>().Invoke("ReloadLevel", transitionLevelDelays);
         collisions++;
+        GameDiagnostics.Event("Level", "Crash" + (hit.Length > 0 ? " on '" + hit + "'" : "") + " in " + sceneName
+            + ": death " + collisions.ToString("0") + ", run time " + StrandedRun.FormatTime(RunTime()), this);
     }
 
     public void StartFinishSequence()
     {
         isTransitioning = true;
-        Timer.instance.stopTimer = true;
+        if (Timer.instance != null)
+            Timer.instance.stopTimer = true;
 
-        if (SceneManager.GetActiveScene().name == "Level 01")
-        {
-            PlayerPrefs.SetFloat("Level 01", Timer.instance.timeInLevel);
-        }
-        if (SceneManager.GetActiveScene().name == "Level 02")
-        {
-            PlayerPrefs.SetFloat("Level 02", Timer.instance.timeInLevel);
-        }
-        if (SceneManager.GetActiveScene().name == "Level 03")
-        {
-            PlayerPrefs.SetFloat("Level 03", Timer.instance.timeInLevel);
-        }
-        if (SceneManager.GetActiveScene().name == "Level 04")
-        {
-            PlayerPrefs.SetFloat("Level 04", Timer.instance.timeInLevel);
-        }
-        if (SceneManager.GetActiveScene().name == "Level 05")
-        {
-            PlayerPrefs.SetFloat("Level 05", Timer.instance.timeInLevel);
-        }
-        if (SceneManager.GetActiveScene().name == "Level 06")
-        {
-            PlayerPrefs.SetFloat("Level 06", Timer.instance.timeInLevel);
-        }
-        if (SceneManager.GetActiveScene().name == "Level 07")
-        {
-            PlayerPrefs.SetFloat("Level 07", Timer.instance.timeInLevel);
-        }
-        //if (SceneManager.GetActiveScene().name == "Level 08")
-        //{
-        //    PlayerPrefs.SetFloat("Level 08", Timer.instance.timeInLevel);
-        //}
-        //if (SceneManager.GetActiveScene().name == "Level 09")
-        //{
-        //    PlayerPrefs.SetFloat("Level 09", Timer.instance.timeInLevel);
-        //}
-        //if (SceneManager.GetActiveScene().name == "Level 10")
-        //{
-        //    PlayerPrefs.SetFloat("Level 10", Timer.instance.timeInLevel);
-        //}
+        // The run time when each level is finished, under the level's name (the Final Score reads Level 01 to Level 07).
+        string level = StrandedScenes.Current;
+        if (level.StartsWith("Level ") && Timer.instance != null)
+            PlayerPrefs.SetFloat(level, Timer.instance.timeInLevel);
 
+        Movement movement = GetComponent<Movement>();
+        if (movement != null)
+        {
+            movement.StopAll();
+            movement.enabled = false;
+        }
         audioSource.Stop();
         audioSource.PlayOneShot(success);
         successParticles.Play();
-        GetComponent<Movement>().enabled = false;
-        UIController.instance.levelCompleteText.SetActive(true);
+        if (UIController.instance != null && UIController.instance.levelCompleteText != null)
+            UIController.instance.levelCompleteText.SetActive(true);
         GetComponent<SceneMan>().Invoke("LoadNextLevel", transitionLevelDelays);
+        GameDiagnostics.Event("Level", level + " finished: run time " + StrandedRun.FormatTime(RunTime()) + ", deaths "
+            + collisions.ToString("0"), this);
     }
 
     public void PlayerPrefLoadCrashes()
     {
-        if (PlayerPrefs.HasKey("crash")) collisions = PlayerPrefs.GetFloat("crash");
+        if (PlayerPrefs.HasKey(StrandedRun.DeathsKey)) collisions = PlayerPrefs.GetFloat(StrandedRun.DeathsKey);
     }
 
     public void OnDestroy()
     {
-        PlayerPrefs.SetFloat("crash", collisions);
+        PlayerPrefs.SetFloat(StrandedRun.DeathsKey, collisions);
     }
 }
-
-
