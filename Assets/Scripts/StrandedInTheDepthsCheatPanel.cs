@@ -971,6 +971,11 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
     /// <summary>Loads the scene and closes the panel, so it can be played at once. The run goes on (times and deaths).</summary>
     private void GoToScene(int buildIndex, string sceneName)
     {
+        // (2026-12-18 #STRANDED-CHEATS2) From the pause menu: the new scene opened frozen (time stayed at 0 and its own
+        // pause menu did not know it was paused, so nothing moved until Esc twice). Time runs again at the picked speed.
+        if (GamePaused)
+            UIPause.instance.isPaused = false;
+        Time.timeScale = speed;
         UnityEngine.SceneManagement.SceneManager.LoadScene(buildIndex);
         Say("Loading {0}.", sceneName);
         SetOpen(false);

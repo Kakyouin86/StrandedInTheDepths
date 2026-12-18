@@ -13,6 +13,7 @@ Unity 2020.3.49f1. The project is at the root of the repo.
 | [Changelog-2026-12-17.md](Changelog-2026-12-17.md) | Revision: run no longer reset by a crash in Level 01, pause errors, fuel icon, diagnostics in the log, F2 cheat panel, settings, infotips, shared tools, intro, numbered scenes, Not Used (#STRANDED-*) |
 | [Revision-Stranded-2026-12-17.md](Revision-Stranded-2026-12-17.md) | The revision in detail: every finding, what was done, how it was checked and what to do if it fails |
 | [Changelog-2026-12-18.md](Changelog-2026-12-18.md) | Screen shape: the same 16:9 picture on every screen, black bars where it does not fit, canvases on Expand (#SCREEN-SHAPE1) |
+| [Changelog-2026-12-18b.md](Changelog-2026-12-18b.md) | Review of the revision: rocket on its plane, music after cheat jumps, cheat jump from the pause, Final Score (#STRANDED-PLANE1, #STRANDED-MUSIC2, #STRANDED-CHEATS2, #STRANDED-SCORE1) |
 | [Revision-Screen-Shape-2026-12-18.md](Revision-Screen-Shape-2026-12-18.md) | The screen shape in detail, with before/after screenshots (`Screenshots/Screen-Shape-2026-12-18`) |
 
 ## Scenes
@@ -24,6 +25,7 @@ Numbered as in the other games: `00 - Osaka Studios`, `01 - Main Menu`, `02 - Pr
 **Tools > Stranded In The Depths Settings** (`Assets/Resources/StrandedInTheDepthsSettings.asset`). Every option has an infotip: rest the mouse on its name. "Restore Defaults" at the top puts the values of the code back.
 
 - **Levels > Out Of Level / Out Of Level Margin:** flying out of the level is a crash (default) or nothing (as v2.0); how far out of sight it counts (2 = the whole rocket). Levels 06 and 07 have openings near the landing pad (#STRANDED-ESCAPE1).
+- **Levels > Rocket Depth:** Locked (default) = the rocket keeps its starting depth, a hit never pushes it behind the cave walls; Free = as v2.0 (#STRANDED-PLANE1).
 - **Screen > Screen Shape:** how the picture fits a screen that is not 16:9: Exact 16x9 (default: the 16:9 picture, black bars where it does not fit), Keep 16x9 Picture (bars only on narrower screens), Fill Screen (no bars, the sides are cut). Live in Play.
 - **Cheat panel:** On / Off and its key (F2). On in every build, release too; Off for a build without cheats.
 - **Typed Cheat Codes:** IDKFA (next level) and IDDQD (no crash), as in v2.0. On / Off.

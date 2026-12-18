@@ -35,8 +35,17 @@ public class Music : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (StrandedScenes.Is(scene, "Level 05") || StrandedScenes.Is(scene, "Main Menu"))
+        // (2026-12-18 #STRANDED-MUSIC2) Any scene outside Level 01-04 (before: only Level 05 and the main menu, so a cheat
+        // jump from Level 01 to Level 06 kept this music, and a jump back from Level 06 to Level 02 played both tracks).
+        if (!InRange(scene))
             Destroy(gameObject);
+    }
+
+    /// <summary>(#STRANDED-MUSIC2) Level 01 to Level 04: the levels this music plays in.</summary>
+    static bool InRange(Scene scene)
+    {
+        return StrandedScenes.Is(scene, "Level 01") || StrandedScenes.Is(scene, "Level 02")
+            || StrandedScenes.Is(scene, "Level 03") || StrandedScenes.Is(scene, "Level 04");
     }
 
     public void PlayMusic()
