@@ -107,7 +107,7 @@ public static class SharedToolsProject
     /// <summary>
     /// Paths the checkers skip (Missing Reference / Missing Script / Animation / Sprite checkers, Scene Defaults
     /// prefab sweep, Unused Asset Analyzer). This game: TextMesh Pro's own files, anything kept but unused, the packages,
-    /// and the sky pack (BOXOPHOBIC: its own editor code and samples).
+    /// the sky pack (BOXOPHOBIC: its own editor code and samples) and the light-beam pack's two broken demo prefabs.
     /// </summary>
     public static bool ShouldSkip(string path)
     {
@@ -127,6 +127,11 @@ public static class SharedToolsProject
         "/Plugins/",
         "/PackageCache/",
         "Packages/",
+        // (Rev-2026-12-18 #STRANDED-LIGHTBEAMS-SKIP1) The light-beam pack's two demo prefabs: their beam mesh
+        // (Cone1.fbx) came broken in the pack, no scene uses them, and they filled the Console on every Play.
+        // Only these two: the game uses the pack's materials, which stay checked.
+        "/_LightBeams/Prefabs/PRIMARY.prefab",
+        "/_LightBeams/Prefabs/CeilingLightBeam.prefab",
     };
 
     // ── Hooks ────────────────────────────────────────────────────────────────────────────────
