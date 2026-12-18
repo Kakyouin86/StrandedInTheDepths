@@ -1,6 +1,6 @@
 """Makes the cheat sounds: the sound a keyboard cheat plays when it goes on (#CHEAT-SFX1).
 
-Original sounds synthesized here (sine / triangle waves with soft bell-like decays, as the goal sounds of the Pong game),
+Original sounds synthesized here (sine / triangle waves with soft bell-like decays, like a classic arcade chime),
 so there is no licence to worry about. Same file in every game that has keyboard cheats.
 Run from anywhere:  python Tools/make_cheat_sfx.py
 Writes "Cheat - <Name>.wav" (44.1 kHz, 16-bit, mono) into the game's sound folder (the first of SOUND_FOLDERS that exists),
