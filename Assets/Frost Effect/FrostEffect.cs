@@ -16,6 +16,15 @@ public class FrostEffect : MonoBehaviour
 	
 	private Material material;
 
+	// (2026-12-18 #STRANDED-PERF1) The material made in Awake was never destroyed: one more on every load of Levels 05-07.
+	private void OnDestroy()
+	{
+		if (material != null)
+		{
+			if (Application.isPlaying) Destroy(material); else DestroyImmediate(material);
+		}
+	}
+
 	private void Awake()
 	{
         material = new Material(Shader);
@@ -35,7 +44,7 @@ public class FrostEffect : MonoBehaviour
         material.SetFloat("_EdgeSharpness", EdgeSharpness);
         material.SetFloat("_SeeThroughness", seethroughness);
         material.SetFloat("_Distortion", distortion);
-        Debug.Log("_Distortion: "+ distortion);
+        // (2026-12-18 #STRANDED-PERF1) A Debug.Log of the distortion was here: one log line every frame in Levels 05-07.
 
 		Graphics.Blit(source, destination, material);
 	}
