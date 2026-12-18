@@ -48,6 +48,44 @@ public class StrandedInTheDepthsSettings : ScriptableObject
         OnTouchOnly = 1,
     }
 
+    /// <summary>The sound a typed cheat code plays (2026-12-18 #CHEAT-SFX1). Made by Tools/make_cheat_sfx.py.</summary>
+    public enum CheatSoundMode
+    {
+        [Tooltip("No sound, as in v2.0.")]
+        Off = 0,
+        [Tooltip("Cheat - Secret Chime: three bell notes going up, the last one ringing.")]
+        SecretChime = 1,
+        [Tooltip("Cheat - Power Up: a fast arpeggio up on soft notes.")]
+        PowerUp = 2,
+        [Tooltip("Cheat - Sparkle: six tiny glassy notes, down then up.")]
+        Sparkle = 3,
+        [Tooltip("Cheat - Soft Confirm: two round wooden notes. The plainest.")]
+        SoftConfirm = 4,
+    }
+
+    /// <summary>The sound file of each Cheat Sound choice (2026-12-18 #CHEAT-SFX1).</summary>
+    [System.Serializable]
+    public class CheatSoundClips
+    {
+        public AudioClip secretChime;
+        public AudioClip powerUp;
+        public AudioClip sparkle;
+        public AudioClip softConfirm;
+
+        /// <summary>The file of a choice; null for Off or an empty slot.</summary>
+        public AudioClip For(CheatSoundMode mode)
+        {
+            switch (mode)
+            {
+                case CheatSoundMode.SecretChime: return secretChime;
+                case CheatSoundMode.PowerUp: return powerUp;
+                case CheatSoundMode.Sparkle: return sparkle;
+                case CheatSoundMode.SoftConfirm: return softConfirm;
+                default: return null;
+            }
+        }
+    }
+
     /// <summary>An option that is on or off. (2026-12-17 #STRANDED-SETTINGS1)</summary>
     public enum OnOff
     {
@@ -74,6 +112,18 @@ public class StrandedInTheDepthsSettings : ScriptableObject
         + "I D D Q D = no crash on / off (the same switch as the panel's No crash). On (default) = they work, as before. "
         + "Off = typing them does nothing. Live in Play.")]
     public OnOff typedCheatCodes = OnOff.On;
+
+    // (2026-12-18 #CHEAT-SFX1) Leo: "agregar un sfx o varios (enum a seleccionar en settings) para cuando activo un cheat".
+    // Only the typed codes (they give no other sign that they worked); the F2 panel stays silent (Leo's choice).
+    [Tooltip("The sound a typed cheat code plays when it is typed (IDKFA, IDDQD on and off). Off = no sound, as in v2.0. "
+        + "The four are soft and about as loud as the game's Success sound. The files are in Cheat Sound Clips below "
+        + "(Assets/SFX & Music/Cheat - ..., made by Tools/make_cheat_sfx.py). Live in Play: below, \"Test the cheat sound\" "
+        + "plays the one chosen (Play only).")]
+    public CheatSoundMode cheatSound = CheatSoundMode.SecretChime;
+    [Tooltip("Volume of the cheat sound, 0 to 1 (1 = as the file is). Live in Play.")]
+    [Range(0f, 1f)] public float cheatVolume = 1f;
+    [Tooltip("The sound file of each choice of Cheat Sound. Set already; Restore Defaults keeps them.")]
+    public CheatSoundClips cheatSoundClips = new CheatSoundClips();
 
     // (2026-12-17 #OSAKA-SKIP3) The logo's skip, in the settings as in the other games (was the bool Any Button Switches
     // Scene on the logo scene, which was on).
@@ -154,6 +204,15 @@ public class StrandedInTheDepthsSettings : ScriptableObject
 
     /// <summary>The typed codes (idkfa, iddqd) work (no asset: on, as in v2.0).</summary>
     public static bool TypedCheatCodesOn { get { return Current.typedCheatCodes == OnOff.On; } }
+
+    /// <summary>(#CHEAT-SFX1) The file of the cheat sound chosen; null when Cheat Sound is Off (or its slot is empty).</summary>
+    public static AudioClip CheatSoundClip
+    {
+        get { return Current.cheatSoundClips != null ? Current.cheatSoundClips.For(Current.cheatSound) : null; }
+    }
+
+    /// <summary>(#CHEAT-SFX1) The cheat sound's volume, 0 to 1 (no asset: 1).</summary>
+    public static float CheatVolume { get { return Mathf.Clamp01(Current.cheatVolume); } }
 
     /// <summary>How dark a level stays after its fade from black, 0 to 1 (no asset: 0). (#STRANDED-FADE1)</summary>
     public static float LevelDarkness { get { return Mathf.Clamp01(Current.levelDarkness); } }

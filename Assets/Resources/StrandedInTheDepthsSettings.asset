@@ -12,6 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0c670b0a74723b46b6af29fc22c263d, type: 3}
   m_Name: StrandedInTheDepthsSettings
   m_EditorClassIdentifier: 
+  cheatPanel: 1
+  cheatPanelKey: 283
+  typedCheatCodes: 1
+  cheatSound: 1
+  cheatVolume: 1
+  cheatSoundClips:
+    secretChime: {fileID: 8300000, guid: 953f20f796bc48c6ac848b0a663fbf9c, type: 3}
+    powerUp: {fileID: 8300000, guid: 38cea31883f74b579df63bd0d2a9729d, type: 3}
+    sparkle: {fileID: 8300000, guid: 1c552838e9544603b1d8063723d04c07, type: 3}
+    softConfirm: {fileID: 8300000, guid: 7644f61e881b4bfa85ba93323c3a1366, type: 3}
+  screenShape: 1
+  osakaStudiosSkip: 0
+  levelDarkness: 0
+  outOfLevel: 0
+  outOfLevelMargin: 2
+  rocketDepth: 0
+  launchPadRefuel: 0
   socialIcons: 1
   socialIconRow:
     icons:

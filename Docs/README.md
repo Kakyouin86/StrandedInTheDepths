@@ -17,6 +17,8 @@ Unity 2020.3.49f1. The project is at the root of the repo.
 | [Changelog-2026-12-18c.md](Changelog-2026-12-18c.md) | Second review, the whole game: a fuel can counts once, the launch pad keeps filling while the rocket rests on it, Frost log and material leak (#STRANDED-FUELCAN1, #STRANDED-PADFUEL1, #STRANDED-PERF1) |
 | [Changelog-2026-12-18d.md](Changelog-2026-12-18d.md) | The Osaka logo keeps its shape, web size 960 x 540, application identifier; Leo's decisions (#STRANDED-LOGO1, #STRANDED-PROJECT1) |
 | [Changelog-2026-12-18e.md](Changelog-2026-12-18e.md) | Missing references and animations checked: nothing broken in the build; Pixelnauts Font finds its .ttf; audit_animators fix (#STRANDED-FONTREF1, #TOOLS-ANIM1) |
+| [Changelog-2026-12-18f.md](Changelog-2026-12-18f.md) | The checkers skip the light-beam pack's two broken demo prefabs (#STRANDED-LIGHTBEAMS-SKIP1) |
+| [Changelog-2026-12-18g.md](Changelog-2026-12-18g.md) | A sound for the typed cheat codes IDKFA / IDDQD, chosen in Settings > Cheat Sound (#CHEAT-SFX1) |
 | [Changelog-2026-12-18-Screenshots.md](Changelog-2026-12-18-Screenshots.md) | itch.io screenshots in 16:9, 1920 x 1080: menu and four levels; the old 16:10 two are "(Not Used)" (#STRANDED-SHOTS1) |
 | [Changelog-2026-12-18-Parity.md](Changelog-2026-12-18-Parity.md) | Web Gzip + fallback and memory 32 like every game; README Marketing section (#WEB-GZIP1, #WEB-MEM1, #MARKETING-README1) |
 | [Revision-Screen-Shape-2026-12-18.md](Revision-Screen-Shape-2026-12-18.md) | The screen shape in detail, with before/after screenshots (`Screenshots/Screen-Shape-2026-12-18`) |
