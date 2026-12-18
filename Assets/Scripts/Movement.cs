@@ -8,6 +8,11 @@ using UnityEngine;
 /// minute in the build's log); out of fuel with Space held, the flame and the engine sound went on while the rocket fell;
 /// StopAll stops engine, flames and sound when the rocket crashes or lands (they went on during the 2 seconds before
 /// the next scene).
+/// (2026-12-18 #STRANDED-PLANE1) Turning cleared every rotation lock of the Rigidbody (freezeRotation = false clears all
+/// three, also the X and Y locks the Player Rocket prefab sets), so after the first A / D a hit could tip the rocket out
+/// of the flat play plane and send it deeper or nearer, behind the cave walls. Turning now puts back the prefab's locks,
+/// and Settings > Levels > Rocket Depth (Locked, default) also keeps it at its starting depth. The engine sound stops
+/// while the game is paused (before: Space held kept it playing).
 /// </summary>
 public class Movement : MonoBehaviour
 {
@@ -39,9 +44,14 @@ public class Movement : MonoBehaviour
         instance = this;
     }
 
+    RigidbodyConstraints locks;   // (#STRANDED-PLANE1) the prefab's locks, put back after every turn
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        if (StrandedInTheDepthsSettings.RocketDepthLocked)
+            rb.constraints |= RigidbodyConstraints.FreezePositionZ;
+        locks = rb.constraints;
         audioSource = GetComponent<AudioSource>();
         canMove = true;
         isMoving = false;
@@ -65,7 +75,10 @@ public class Movement : MonoBehaviour
     public void StartThrusting()
     {
         if (UIPause.instance != null && UIPause.instance.isPaused)
+        {
+            StopThrusting();   // (#STRANDED-PLANE1) the engine sound stops in the pause
             return;
+        }
         isMoving = true;
         rb.AddRelativeForce(Vector3.up * mainThrust * Time.deltaTime);
         if (!audioSource.isPlaying)
@@ -122,6 +135,6 @@ public class Movement : MonoBehaviour
     {
         rb.freezeRotation = true;    // freezing rotation so we can manually rotate
         transform.Rotate(Vector3.forward * rotationThisFrame * Time.deltaTime);
-        rb.freezeRotation = false;   // unfreezing rotation so the physics system can take over
+        rb.constraints = locks;      // (#STRANDED-PLANE1) the physics take over again, with the prefab's locks (was: none)
     }
 }

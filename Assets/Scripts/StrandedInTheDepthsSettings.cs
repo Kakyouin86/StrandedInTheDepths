@@ -30,6 +30,15 @@ public class StrandedInTheDepthsSettings : ScriptableObject
         Nothing = 1,
     }
 
+    /// <summary>How the rocket keeps its depth (2026-12-18 #STRANDED-PLANE1).</summary>
+    public enum RocketDepth
+    {
+        [Tooltip("The rocket always stays at its starting depth: hits can never push it deeper or nearer.")]
+        Locked = 0,
+        [Tooltip("As in v2.0: a hit can push the rocket deeper or nearer (behind the cave walls).")]
+        Free = 1,
+    }
+
     /// <summary>An option that is on or off. (2026-12-17 #STRANDED-SETTINGS1)</summary>
     public enum OnOff
     {
@@ -93,6 +102,12 @@ public class StrandedInTheDepthsSettings : ScriptableObject
         + "camera can no longer show its centre; 2 (default) = the whole rocket out of sight.")]
     [Range(0f, 20f)] public float outOfLevelMargin = 2f;
 
+    // (2026-12-18 #STRANDED-PLANE1) The rocket could tip out of the flat play plane after a hit and drift behind the walls.
+    [Tooltip("Locked (default) = the rocket always stays at its starting depth, a hit can never push it deeper or nearer "
+        + "(behind the cave walls, where the out-of-level check does not see it). Free = as in v2.0. Read when a level "
+        + "starts.")]
+    public RocketDepth rocketDepth = RocketDepth.Locked;
+
     [Header("Social icons")]
     [Tooltip("The itch.io, Instagram and YouTube icons at the bottom right of the main menu. Hidden or Shown (default). "
         + "Which ones, their order and their links: the list below. Applied live, in Play and outside Play.")]
@@ -134,10 +149,13 @@ public class StrandedInTheDepthsSettings : ScriptableObject
     /// <summary>(#STRANDED-ESCAPE1) How far out of sight the rocket counts as out of the level (no asset: 2).</summary>
     public static float OutOfLevelMargin { get { return Mathf.Max(0f, Current.outOfLevelMargin); } }
 
-    /// <summary>How the Osaka Studios logo can be skipped (no asset: key, button or click, as in v2.0).</summary>
+    /// <summary>(#STRANDED-PLANE1) The rocket keeps its starting depth (no asset: yes).</summary>
+    public static bool RocketDepthLocked { get { return Current.rocketDepth == RocketDepth.Locked; } }
+
     /// <summary>(#SCREEN-SHAPE1) How the picture fits a screen that is not 16:9 (GameScreenShape reads it).</summary>
     public static GameScreenShape.Mode ScreenShape { get { return Current.screenShape; } }
 
+    /// <summary>How the Osaka Studios logo can be skipped (no asset: key, button or click, as in v2.0).</summary>
     public static OsakaStudios.SkipMode OsakaStudiosSkip { get { return Current.osakaStudiosSkip; } }
 
     private static StrandedInTheDepthsSettings loaded;

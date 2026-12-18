@@ -124,17 +124,28 @@ public class CollisionHandler : MonoBehaviour
         actualScoreLevel06 = oldScoreLevel06 - oldScoreLevel05;
         actualScoreLevel07 = oldScoreLevel07 - oldScoreLevel06;
 
-        SetText(scoreLevel01, StrandedRun.FormatSeconds(oldScoreLevel01));
-        SetText(scoreLevel02, StrandedRun.FormatSeconds(actualScoreLevel02));
-        SetText(scoreLevel03, StrandedRun.FormatSeconds(actualScoreLevel03));
-        SetText(scoreLevel04, StrandedRun.FormatSeconds(actualScoreLevel04));
-        SetText(scoreLevel05, StrandedRun.FormatSeconds(actualScoreLevel05));
-        SetText(scoreLevel06, StrandedRun.FormatSeconds(actualScoreLevel06));
-        SetText(scoreLevel07, StrandedRun.FormatSeconds(actualScoreLevel07));
+        // (2026-12-18 #STRANDED-SCORE1) A level skipped with a cheat has no saved time: "-" (before: a negative time).
+        SetText(scoreLevel01, LevelSplit("Level 01", null));
+        SetText(scoreLevel02, LevelSplit("Level 02", "Level 01"));
+        SetText(scoreLevel03, LevelSplit("Level 03", "Level 02"));
+        SetText(scoreLevel04, LevelSplit("Level 04", "Level 03"));
+        SetText(scoreLevel05, LevelSplit("Level 05", "Level 04"));
+        SetText(scoreLevel06, LevelSplit("Level 06", "Level 05"));
+        SetText(scoreLevel07, LevelSplit("Level 07", "Level 06"));
         SetText(totalTime, StrandedRun.FormatSeconds(oldScoreLevel07) + " total time");
-        float deaths = PlayerPrefs.GetFloat(StrandedRun.DeathsKey, RunTime());
+        float deaths = PlayerPrefs.GetFloat(StrandedRun.DeathsKey, 0f);   // (2026-12-18 #STRANDED-SCORE1) was the run time
         SetText(collisionsText, deaths.ToString("f0") + " deaths");
         GameDiagnostics.Event("Run", "Final Score: total " + StrandedRun.FormatSeconds(oldScoreLevel07) + " s, deaths " + deaths.ToString("f0"), this);
+    }
+
+    /// <summary>(#STRANDED-SCORE1) The time spent in one level: its saved run time minus the previous level's; "-" when
+    /// either is missing (a level skipped with the cheat panel).</summary>
+    static string LevelSplit(string key, string previousKey)
+    {
+        if (!PlayerPrefs.HasKey(key) || (previousKey != null && !PlayerPrefs.HasKey(previousKey)))
+            return "-";
+        float previous = previousKey != null ? PlayerPrefs.GetFloat(previousKey) : 0f;
+        return StrandedRun.FormatSeconds(Mathf.Max(0f, PlayerPrefs.GetFloat(key) - previous));
     }
 
     /// <summary>A saved level time; a level with none gives the running time, as the old code did.</summary>
