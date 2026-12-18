@@ -23,6 +23,7 @@ Numbered as in the other games: `00 - Osaka Studios`, `01 - Main Menu`, `02 - Pr
 
 **Tools > Stranded In The Depths Settings** (`Assets/Resources/StrandedInTheDepthsSettings.asset`). Every option has an infotip: rest the mouse on its name. "Restore Defaults" at the top puts the values of the code back.
 
+- **Levels > Out Of Level / Out Of Level Margin:** flying out of the level is a crash (default) or nothing (as v2.0); how far out of sight it counts (2 = the whole rocket). Levels 06 and 07 have openings near the landing pad (#STRANDED-ESCAPE1).
 - **Screen > Screen Shape:** how the picture fits a screen that is not 16:9: Exact 16x9 (default: the 16:9 picture, black bars where it does not fit), Keep 16x9 Picture (bars only on narrower screens), Fill Screen (no bars, the sides are cut). Live in Play.
 - **Cheat panel:** On / Off and its key (F2). On in every build, release too; Off for a build without cheats.
 - **Typed Cheat Codes:** IDKFA (next level) and IDDQD (no crash), as in v2.0. On / Off.

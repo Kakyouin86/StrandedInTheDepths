@@ -21,6 +21,15 @@ public class StrandedInTheDepthsSettings : ScriptableObject
         Shown = 1,
     }
 
+    /// <summary>What happens when the rocket leaves the level (2026-12-18 #STRANDED-ESCAPE1).</summary>
+    public enum OutOfLevelRule
+    {
+        [Tooltip("Out past the level's edge (the camera's limit) = a crash: one death more, the level again.")]
+        Crash = 0,
+        [Tooltip("Nothing happens, as in v2.0: the rocket falls out of the level for good (Pause > Restart Level).")]
+        Nothing = 1,
+    }
+
     /// <summary>An option that is on or off. (2026-12-17 #STRANDED-SETTINGS1)</summary>
     public enum OnOff
     {
@@ -72,6 +81,18 @@ public class StrandedInTheDepthsSettings : ScriptableObject
         + "Below, \"Test the fade\" plays the fade from black again (Play only).")]
     [Range(0f, 1f)] public float levelDarkness = 0f;
 
+    // (2026-12-18 #STRANDED-ESCAPE1) Levels 06 and 07 have open sides near the landing pad: the rocket flew out and fell
+    // for good, with no floor under it.
+    [Tooltip("What happens when the rocket leaves the level: out of everything the camera can ever show (the level's "
+        + "'World Boundaries' shape plus half a screen around it), plus Out Of Level Margin. Crash (default) = one death "
+        + "more and the level again, as hitting a wall. "
+        + "Nothing = as in v2.0: in Levels 06 and 07 the rocket could fly out and fall for good. The No crash cheat does "
+        + "not cover it (the rocket would fall for good).")]
+    public OutOfLevelRule outOfLevel = OutOfLevelRule.Crash;
+    [Tooltip("How far (units) the rocket goes out of sight before it counts as out of the level. 0 = as soon as the "
+        + "camera can no longer show its centre; 2 (default) = the whole rocket out of sight.")]
+    [Range(0f, 20f)] public float outOfLevelMargin = 2f;
+
     [Header("Social icons")]
     [Tooltip("The itch.io, Instagram and YouTube icons at the bottom right of the main menu. Hidden or Shown (default). "
         + "Which ones, their order and their links: the list below. Applied live, in Play and outside Play.")]
@@ -106,6 +127,12 @@ public class StrandedInTheDepthsSettings : ScriptableObject
 
     /// <summary>How dark a level stays after its fade from black, 0 to 1 (no asset: 0). (#STRANDED-FADE1)</summary>
     public static float LevelDarkness { get { return Mathf.Clamp01(Current.levelDarkness); } }
+
+    /// <summary>(#STRANDED-ESCAPE1) Leaving the level is a crash (no asset: yes).</summary>
+    public static bool OutOfLevelCrashes { get { return Current.outOfLevel == OutOfLevelRule.Crash; } }
+
+    /// <summary>(#STRANDED-ESCAPE1) How far out of sight the rocket counts as out of the level (no asset: 2).</summary>
+    public static float OutOfLevelMargin { get { return Mathf.Max(0f, Current.outOfLevelMargin); } }
 
     /// <summary>How the Osaka Studios logo can be skipped (no asset: key, button or click, as in v2.0).</summary>
     /// <summary>(#SCREEN-SHAPE1) How the picture fits a screen that is not 16:9 (GameScreenShape reads it).</summary>
