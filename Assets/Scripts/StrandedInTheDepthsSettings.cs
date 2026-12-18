@@ -39,6 +39,15 @@ public class StrandedInTheDepthsSettings : ScriptableObject
         Free = 1,
     }
 
+    /// <summary>When the launch pad fills the tank (2026-12-18 #STRANDED-PADFUEL1).</summary>
+    public enum PadRefuel
+    {
+        [Tooltip("The tank keeps filling while the rocket rests on the launch pad.")]
+        WhileTouching = 0,
+        [Tooltip("As in v2.0: only when the rocket touches the pad; out of fuel on it, the rocket could stay there for good.")]
+        OnTouchOnly = 1,
+    }
+
     /// <summary>An option that is on or off. (2026-12-17 #STRANDED-SETTINGS1)</summary>
     public enum OnOff
     {
@@ -108,6 +117,12 @@ public class StrandedInTheDepthsSettings : ScriptableObject
         + "starts.")]
     public RocketDepth rocketDepth = RocketDepth.Locked;
 
+    // (2026-12-18 #STRANDED-PADFUEL1) Out of fuel upside down on the launch pad, the rocket was stuck for good.
+    [Tooltip("While Touching (default) = the launch pad keeps filling the tank while the rocket rests on it (out of fuel "
+        + "upside down on the pad, turn with A / D and go). On Touch Only = as in v2.0: it fills only when the touch begins. "
+        + "Live in Play.")]
+    public PadRefuel launchPadRefuel = PadRefuel.WhileTouching;
+
     [Header("Social icons")]
     [Tooltip("The itch.io, Instagram and YouTube icons at the bottom right of the main menu. Hidden or Shown (default). "
         + "Which ones, their order and their links: the list below. Applied live, in Play and outside Play.")]
@@ -148,6 +163,9 @@ public class StrandedInTheDepthsSettings : ScriptableObject
 
     /// <summary>(#STRANDED-ESCAPE1) How far out of sight the rocket counts as out of the level (no asset: 2).</summary>
     public static float OutOfLevelMargin { get { return Mathf.Max(0f, Current.outOfLevelMargin); } }
+
+    /// <summary>(#STRANDED-PADFUEL1) The launch pad fills the tank while the rocket rests on it (no asset: yes).</summary>
+    public static bool PadRefuelsWhileTouching { get { return Current.launchPadRefuel == PadRefuel.WhileTouching; } }
 
     /// <summary>(#STRANDED-PLANE1) The rocket keeps its starting depth (no asset: yes).</summary>
     public static bool RocketDepthLocked { get { return Current.rocketDepth == RocketDepth.Locked; } }

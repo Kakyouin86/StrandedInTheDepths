@@ -109,11 +109,24 @@ public class FuelSystem : MonoBehaviour
         }
     }
 
+    // (2026-12-18 #STRANDED-PADFUEL1) The launch pad only filled the tank when the touch began: out of fuel and upside down on
+    // the pad (Space pushes into it, A / D still turn) the rocket stayed there for good, the pad never crashes it. With
+    // Settings > Levels > Launch Pad Refuel = While Touching (default) the tank keeps filling while it rests on the pad.
+    void OnCollisionStay(Collision other)
+    {
+        if (startFuel < maxFuel && other.gameObject.tag == "Friendly" && StrandedInTheDepthsSettings.PadRefuelsWhileTouching)
+            Refuel();
+    }
+
     // PICK UP: a fuel can adds Fuel Can Amount
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.tag == "Fuel")
+        // (2026-12-18 #STRANDED-FUELCAN1) The rocket has 5 colliders and each one that entered the can in the same frame got
+        // its own call before the can was gone (Destroy waits for the end of the frame): one can gave +60 to +150. The can's
+        // collider goes off at the first one.
+        if (other.gameObject.tag == "Fuel" && other.enabled)
         {
+            other.enabled = false;
             Destroy(other.gameObject);
             startFuel = Mathf.Min(startFuel + fuelCanAmount, maxFuel);
             emptyLogged = false;
