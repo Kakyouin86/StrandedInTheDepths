@@ -16,6 +16,7 @@ Unity 2020.3.49f1. The project is at the root of the repo.
 | [Changelog-2026-12-18b.md](Changelog-2026-12-18b.md) | Review of the revision: rocket on its plane, music after cheat jumps, cheat jump from the pause, Final Score (#STRANDED-PLANE1, #STRANDED-MUSIC2, #STRANDED-CHEATS2, #STRANDED-SCORE1) |
 | [Changelog-2026-12-18c.md](Changelog-2026-12-18c.md) | Second review, the whole game: a fuel can counts once, the launch pad keeps filling while the rocket rests on it, Frost log and material leak (#STRANDED-FUELCAN1, #STRANDED-PADFUEL1, #STRANDED-PERF1) |
 | [Changelog-2026-12-18d.md](Changelog-2026-12-18d.md) | The Osaka logo keeps its shape, web size 960 x 540, application identifier; Leo's decisions (#STRANDED-LOGO1, #STRANDED-PROJECT1) |
+| [Changelog-2026-12-18e.md](Changelog-2026-12-18e.md) | Missing references and animations checked: nothing broken in the build; Pixelnauts Font finds its .ttf; audit_animators fix (#STRANDED-FONTREF1, #TOOLS-ANIM1) |
 | [Revision-Screen-Shape-2026-12-18.md](Revision-Screen-Shape-2026-12-18.md) | The screen shape in detail, with before/after screenshots (`Screenshots/Screen-Shape-2026-12-18`) |
 
 ## Scenes

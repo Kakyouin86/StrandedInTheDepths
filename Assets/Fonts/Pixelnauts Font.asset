@@ -17,7 +17,7 @@ MonoBehaviour:
   materialHashCode: 2048799110
   m_Version: 1.1.0
   m_SourceFontFileGUID: b2fd7055df9d28d4e9e51ad10766889f
-  m_SourceFontFile_EditorRef: {fileID: 12800000, guid: b2fd7055df9d28d4e9e51ad10766889f, type: 3}
+  m_SourceFontFile_EditorRef: {fileID: 12800000, guid: b2cb060895dfcdf438a0d02a20c3681f, type: 3}
   m_SourceFontFile: {fileID: 0}
   m_AtlasPopulationMode: 0
   m_FaceInfo:
