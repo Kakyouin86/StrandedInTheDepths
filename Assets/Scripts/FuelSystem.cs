@@ -1,100 +1,136 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
-public class FuelSystem : MonoBehaviour {
+/// <summary>
+/// The rocket's fuel: it burns while the main engine fires; at 0 the rocket cannot fire any more and falls (heavier, no
+/// air drag). The launch pad ("Friendly") fills the tank, a fuel can ("Fuel" trigger) adds 30 and disappears. The HUD
+/// shows it on the slider, the "Fuel left" text and the fuel icon (an Image that fills up). On the Player Rocket prefab.
+/// (2026-12-17 #STRANDED-FUEL1) The fuel icon always looked full: it was moved toward the fuel in percent (0 to 100) but
+/// an Image fills from 0 to 1, so anything above 1% was full. It now shows the share of the tank, moving smoothly
+/// (Speed Gauge), every frame. The Rigidbody is looked up once. Out of fuel and refills go to the diagnostics log.
+/// The cheat panel's Infinite fuel stops the burning; Refuel fills the tank.
+/// </summary>
+public class FuelSystem : MonoBehaviour
+{
+    [Tooltip("Fuel at the start of the level (capped at Max Fuel). Read-out in Play: the fuel left now.")]
+    public float startFuel;
+    [Tooltip("A full tank. The launch pad fills it to this.")]
+    public float maxFuel = 100f;
+    [Tooltip("Fuel burnt per second while the main engine fires.")]
+    public float fuelConsumptionRate;
+    [Tooltip("Fuel added by a fuel can.")]
+    public float fuelCanAmount = 30f;
+    [Tooltip("HUD slider that shows the fuel left.")]
+    public Slider fuelIndicatorSld;
+    [Tooltip("HUD text that shows the fuel left (\"Fuel left: 80%\", \"Out of fuel!\").")]
+    public Text fuelIndicatorTxt;
 
-	public float startFuel; //start fuel
-	public float maxFuel = 100f; //max fuel
-	public float fuelConsumptionRate; //fuel drop rate
-	public Slider fuelIndicatorSld; //slider to indicate the fuel level
-	public Text fuelIndicatorTxt; //text to indicate the fuel level
+    [Tooltip("How fast the fuel icon follows the fuel: higher = it catches up sooner (1 = about a second).")]
+    public float speedGauge;
+    [Tooltip("HUD fuel icon: an Image of type Filled; it shows the share of the tank that is left.")]
+    public Image visualFuelGauge;
 
-	// this is for the Fill gauge
-	public float speedGauge;
-	public Image visualFuelGauge;
+    Rigidbody rb;
+    bool emptyLogged;
 
-	// Use this for initialization
-	void Start () 
-	{
-		///cap the fuel
-		if(startFuel > maxFuel)
-		{
-			startFuel = maxFuel;
-		}
-		//update ui elements
-		fuelIndicatorSld.maxValue = maxFuel;
-		UpdateUI();
-	}
+    void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+        // cap the fuel
+        if (startFuel > maxFuel)
+            startFuel = maxFuel;
+        if (fuelIndicatorSld != null)
+            fuelIndicatorSld.maxValue = maxFuel;
+        if (visualFuelGauge != null)
+            visualFuelGauge.fillAmount = Share();   // (#STRANDED-FUEL1) right from the start (the prefab says 0)
+        UpdateUI();
+    }
 
-	void Update()
-	{
-		//New after Ernesto. Just line below.
-		if (CollisionHandler.instance.isTransitioning == false)
-		{
-			if (Movement.instance.isMoving)
-			{
-				startFuel -= Time.deltaTime * fuelConsumptionRate;
-				UpdateUI();
-			}
+    void Update()
+    {
+        if (CollisionHandler.instance == null || !CollisionHandler.instance.isTransitioning)
+        {
+            if (Movement.instance != null && Movement.instance.isMoving && !StrandedInTheDepthsCheatPanel.InfiniteFuel)
+            {
+                startFuel -= Time.deltaTime * fuelConsumptionRate;
+                UpdateUI();
+            }
 
-			if (startFuel <= 0.0f)
-			{       // Show Ad
-				Movement.instance.canMove = false;
-				Movement.instance.gameObject.GetComponent<Rigidbody>().mass = 10;
-				Movement.instance.gameObject.GetComponent<Rigidbody>().drag = 0;
-			}
-		}
-	}
+            if (startFuel <= 0.0f)
+            {
+                SetEngine(false);
+                if (!emptyLogged)
+                {
+                    emptyLogged = true;
+                    GameDiagnostics.Event("Fuel", "Out of fuel in " + StrandedScenes.Current, this);
+                }
+            }
+        }
 
-	//PICK UP JerryCan 
-	void OnCollisionEnter(Collision other)
-	{
+        // (#STRANDED-FUEL1) The icon moves toward the share of the tank every frame, so it settles after a refill too.
+        if (visualFuelGauge != null)
+            visualFuelGauge.fillAmount = Mathf.Lerp(visualFuelGauge.fillAmount, Share(), Time.deltaTime * speedGauge);
+    }
 
-		if (other.gameObject.tag == "Friendly")
-		{
-			startFuel = maxFuel;
-			Movement.instance.canMove = true;
-			Movement.instance.gameObject.GetComponent<Rigidbody>().mass = 1;
-			Movement.instance.gameObject.GetComponent<Rigidbody>().drag = 5;
-			///cap the fuel
-			if (startFuel > maxFuel)
-			{
-				startFuel = maxFuel;
-			}
-			UpdateUI();
-		}
-	}
+    float Share()
+    {
+        return maxFuel > 0f ? Mathf.Clamp01(startFuel / maxFuel) : 0f;
+    }
+
+    /// <summary>On: the rocket can fire, normal weight and air drag. Off: out of fuel, it falls.</summary>
+    void SetEngine(bool on)
+    {
+        if (Movement.instance != null)
+            Movement.instance.canMove = on;
+        if (rb == null)
+            rb = GetComponent<Rigidbody>();
+        rb.mass = on ? 1f : 10f;
+        rb.drag = on ? 5f : 0f;
+    }
+
+    /// <summary>A full tank now, as the launch pad does (the cheat panel's Refuel).</summary>
+    public void Refuel()
+    {
+        startFuel = maxFuel;
+        emptyLogged = false;
+        SetEngine(true);
+        UpdateUI();
+    }
+
+    // PICK UP: the launch pad fills the tank
+    void OnCollisionEnter(Collision other)
+    {
+        if (other.gameObject.tag == "Friendly")
+        {
+            bool wasLow = startFuel < maxFuel;
+            Refuel();
+            if (wasLow)
+                GameDiagnostics.Event("Fuel", "Tank filled on the launch pad", this);
+        }
+    }
+
+    // PICK UP: a fuel can adds Fuel Can Amount
     private void OnTriggerEnter(Collider other)
     {
-		if (other.gameObject.tag == "Fuel")
-		{
-			Destroy(other.gameObject);
-			startFuel += 30;
-			Movement.instance.canMove = true;
-			Movement.instance.gameObject.GetComponent<Rigidbody>().mass = 1;
-			Movement.instance.gameObject.GetComponent<Rigidbody>().drag = 5;
-			///cap the fuel
-			if (startFuel > maxFuel)
-			{
-				startFuel = maxFuel;
-			}
-			UpdateUI();
-		}
-	}
+        if (other.gameObject.tag == "Fuel")
+        {
+            Destroy(other.gameObject);
+            startFuel = Mathf.Min(startFuel + fuelCanAmount, maxFuel);
+            emptyLogged = false;
+            SetEngine(true);
+            UpdateUI();
+            GameDiagnostics.Event("Fuel", "Fuel can: " + startFuel.ToString("0") + "%", this);
+        }
+    }
 
     void UpdateUI()
-	{
-			fuelIndicatorSld.value = startFuel;
-			fuelIndicatorTxt.text = "Fuel left: " + startFuel.ToString("0") + "%";
-			visualFuelGauge.fillAmount = Mathf.Lerp(visualFuelGauge.fillAmount, startFuel, Time.deltaTime * speedGauge);
-
-			//if there is no fuel inform the user
-			if (startFuel <= 0)
-			{
-				startFuel = 0;
-				fuelIndicatorTxt.text = "Out of fuel!";
-			}
-	}
+    {
+        // if there is no fuel inform the user
+        if (startFuel <= 0)
+            startFuel = 0;
+        if (fuelIndicatorSld != null)
+            fuelIndicatorSld.value = startFuel;
+        if (fuelIndicatorTxt != null)
+            fuelIndicatorTxt.text = startFuel <= 0 ? "Out of fuel!" : "Fuel left: " + startFuel.ToString("0") + "%";
+    }
 }
