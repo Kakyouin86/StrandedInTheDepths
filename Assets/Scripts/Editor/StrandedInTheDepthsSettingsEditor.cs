@@ -27,14 +27,32 @@ public class StrandedInTheDepthsSettingsEditor : Editor
         // Live ON switches and "Last:" line in Play at ~10 Hz; nothing in Edit mode.
         InspectorLiveRepaint.Keep(this);
 
-        DrawDefaultInspector();
-
-        DrawFadeTest();
-        DrawCheatSoundTest();
+        DrawFieldsWithTests(serializedObject); // (#SETTINGS-TEST-PLACE1) each test right under its fields
 
         EditorGUILayout.Space(10);
         EditorGUILayout.LabelField("QA cheats (Play only)", EditorStyles.boldLabel);
         DrawCheats();
+    }
+
+    /// <summary>(Rev-2026-12-18 #SETTINGS-TEST-PLACE1) Leo: "por que eso lo pones TAN abajo cuando los cheats estan arriba? no
+    /// tiene sentido". Every field as DrawDefaultInspector drew it (headers, tooltips, sliders), each test button right
+    /// after the field it tests instead of at the very end.</summary>
+    static void DrawFieldsWithTests(SerializedObject so)
+    {
+        so.Update();
+        SerializedProperty it = so.GetIterator();
+        bool enterChildren = true;
+        while (it.NextVisible(enterChildren))
+        {
+            enterChildren = false;
+            using (new EditorGUI.DisabledScope(it.propertyPath == "m_Script"))
+                EditorGUILayout.PropertyField(it, true);
+            if (it.propertyPath == "cheatSoundClips")
+                DrawCheatSoundTest();
+            if (it.propertyPath == "levelDarkness")
+                DrawFadeTest();
+        }
+        so.ApplyModifiedProperties();
     }
 
     /// <summary>(#STRANDED-FADE1) "Test the fade": plays the level's fade from black again, ending at Level Darkness.
