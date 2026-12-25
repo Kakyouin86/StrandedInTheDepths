@@ -13,6 +13,10 @@ using UnityEngine;
 /// of the flat play plane and send it deeper or nearer, behind the cave walls. Turning now puts back the prefab's locks,
 /// and Settings > Levels > Rocket Depth (Locked, default) also keeps it at its starting depth. The engine sound stops
 /// while the game is paused (before: Space held kept it playing).
+/// (2026-12-24 #STRANDED-SMOOTH1) Settings > Levels > Smooth Motion (On, default): the physics moves the rocket 50 times a
+/// second, and on a 60 or 144 Hz screen it stood still in some frames; now it is also drawn in between (Unity's Interpolate).
+/// For that the turn has to go through the physics: writing the Transform every frame cancels it.
+/// (2026-12-24 #CHEAT-INPUT1) The keys do not fly the rocket while the cheat panel is open, nor the Space that pressed Resume.
 /// </summary>
 public class Movement : MonoBehaviour
 {
@@ -45,6 +49,8 @@ public class Movement : MonoBehaviour
     }
 
     RigidbodyConstraints locks;   // (#STRANDED-PLANE1) the prefab's locks, put back after every turn
+    bool smooth;                  // (#STRANDED-SMOOTH1)
+    float turn;                   // (#STRANDED-SMOOTH1) degrees to turn in the next physics step
 
     void Start()
     {
@@ -59,6 +65,11 @@ public class Movement : MonoBehaviour
 
     void Update()
     {
+        // (#STRANDED-SMOOTH1) Live in Play.
+        smooth = StrandedInTheDepthsSettings.SmoothMotionOn;
+        RigidbodyInterpolation drawn = smooth ? RigidbodyInterpolation.Interpolate : RigidbodyInterpolation.None;
+        if (rb.interpolation != drawn)
+            rb.interpolation = drawn;
         ProcessThrust();
         ProcessRotation();
     }
@@ -66,7 +77,7 @@ public class Movement : MonoBehaviour
     public void ProcessThrust()
     {
         // (#STRANDED-MOVE1) Out of fuel the engine stops too, even with Space held (before: the flame and the sound went on).
-        if (Input.GetKey(KeyCode.Space) && canMove)
+        if (ThrustHeld && canMove && !StrandedInTheDepthsCheatPanel.BlocksGameInput && !MenuButtons.PressStillHeld)
             StartThrusting();
         else
             StopThrusting();
@@ -99,28 +110,55 @@ public class Movement : MonoBehaviour
     {
         StopThrusting();
         StopRotation();
+        turn = 0f;
+    }
+
+    /// <summary>(#STRANDED-FLYKEYS1) The engine: Space, the up arrow or the gamepad's first button.</summary>
+    private static bool ThrustHeld
+    {
+        get { return Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.JoystickButton0); }
+    }
+
+    /// <summary>(#STRANDED-FLYKEYS1) How much to turn: 1 = left at full speed, -1 = right, 0 = nothing. A key is always full
+    /// speed; the stick turns slower when it is only half pushed (its dead zone is in Project Settings > Input Manager).</summary>
+    public static float TurnFrom(bool left, bool right, float stick)
+    {
+        if (left)
+            return 1f;
+        if (right)
+            return -1f;
+        return -Mathf.Clamp(stick, -1f, 1f);
     }
 
     void ProcessRotation()
     {
-        if (Input.GetKey(KeyCode.A))
-            RotateLeft();
-        else if (Input.GetKey(KeyCode.D))
-            RotateRight();
+        float amount = StrandedInTheDepthsCheatPanel.BlocksGameInput ? 0f : TurnFrom(
+            Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow),
+            Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow),
+            Input.GetAxisRaw("Horizontal"));
+        Turn(amount);
+    }
+
+    public void Turn(float amount)
+    {
+        if (amount > 0f)
+            RotateLeft(amount);
+        else if (amount < 0f)
+            RotateRight(-amount);
         else
             StopRotation();
     }
 
-    private void RotateLeft()
+    private void RotateLeft(float amount)
     {
-        ApplyRotation(rotationThrust);
+        ApplyRotation(rotationThrust * amount);
         if (!rightThrusterParticles.isPlaying)
             rightThrusterParticles.Play();
     }
 
-    private void RotateRight()
+    private void RotateRight(float amount)
     {
-        ApplyRotation(-rotationThrust);
+        ApplyRotation(-rotationThrust * amount);
         if (!leftThrusterParticles.isPlaying)
             leftThrusterParticles.Play();
     }
@@ -133,8 +171,23 @@ public class Movement : MonoBehaviour
 
     public void ApplyRotation(float rotationThisFrame)
     {
+        if (smooth)
+        {
+            turn += rotationThisFrame * Time.deltaTime;   // FixedUpdate turns it
+            return;
+        }
         rb.freezeRotation = true;    // freezing rotation so we can manually rotate
         transform.Rotate(Vector3.forward * rotationThisFrame * Time.deltaTime);
         rb.constraints = locks;      // (#STRANDED-PLANE1) the physics take over again, with the prefab's locks (was: none)
+    }
+
+    void FixedUpdate()
+    {
+        if (turn == 0f)
+            return;
+        rb.freezeRotation = true;
+        rb.MoveRotation(rb.rotation * Quaternion.Euler(0f, 0f, turn));
+        rb.constraints = locks;
+        turn = 0f;
     }
 }

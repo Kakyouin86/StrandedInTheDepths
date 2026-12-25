@@ -15,7 +15,7 @@ public class CheatDisableCollisions : MonoBehaviour
 
     void Update()
     {
-        if (!StrandedInTheDepthsSettings.TypedCheatCodesOn || StrandedInTheDepthsCheatPanel.IsOpen || !Input.anyKeyDown)
+        if (!StrandedInTheDepthsSettings.TypedCheatCodesOn || StrandedInTheDepthsCheatPanel.BlocksGameInput || !Input.anyKeyDown)
             return;
         // The next key of the code moves on; any other key starts the code again.
         index = Input.GetKeyDown(Code[index]) ? index + 1 : (Input.GetKeyDown(Code[0]) ? 1 : 0);

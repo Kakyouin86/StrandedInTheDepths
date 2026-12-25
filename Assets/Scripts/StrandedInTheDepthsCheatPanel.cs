@@ -10,9 +10,9 @@
  *  The Cheat Panel Key (StrandedInTheDepthsSettings, F2 by default) opens / closes it in every build, release too.
  *  StrandedInTheDepthsSettings > Cheat Panel = Off turns it off for a build without cheats. Nothing to place in a scene:
  *  it spawns itself once (DontDestroyOnLoad) after the first scene loads. Esc or a click outside the panel also closes it
- *  (that Esc does not pause the game: UIPause skips it). While it is open the EventSystem's input module is off, so a
- *  click on the panel does not also click a menu button behind it; it goes back on when the panel closes. The game
- *  keeps running (Space, A and D still fly the rocket).
+ *  (that Esc does not pause the game). While it is open the game goes on but gets no mouse or keys (2026-12-24
+ *  #CHEAT-CLICK1, #CHEAT-INPUT1): a click on the panel does not reach the menu behind it, and Space, A and D do not fly the
+ *  rocket. They come back when the click or key that closed the panel is let go (#CHEAT-CLOSE2).
  *
  *  Every button except Go to scene is also in Tools ▸ Stranded In The Depths Settings ("QA cheats (Play only)"): both
  *  call the shared Do / PickSpeed below. Every cheat is logged as [Cheats] and as a [Diag] EVENT [Cheats] line.
@@ -56,9 +56,16 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
     private string[] sceneNames;
     private float nextUiScan;
 
-    /// <summary>The panel is open: the game ignores the presses made on it (the logo's skip, "press any key", Esc's
-    /// pause, the typed codes).</summary>
+    /// <summary>The panel is open. The game asks BlocksGameInput, not this.</summary>
     public static bool IsOpen { get { return open; } }
+
+    // (2026-12-24 #CHEAT-CLOSE2) The click or key that closes the panel is not for the game either. Unity can deliver that
+    // click to OnGUI before the menus read the mouse, so nothing comes back until it is let go.
+    private static bool returning;
+    private static int closedFrame = -10;
+
+    /// <summary>The panel is open, or the press that closed it is still down: the game reads no clicks or keys.</summary>
+    public static bool BlocksGameInput { get { return open || returning; } }
 
     /// <summary>The key that opens / closes the panel (StrandedInTheDepthsSettings > Cheat Panel Key, F2 by default).</summary>
     public static KeyCode CheatKey { get { return StrandedInTheDepthsSettings.CheatPanelKey; } }
@@ -99,6 +106,8 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
         hideUi = false;
         noCrash = false;
         infiniteFuel = false;
+        returning = false;
+        closedFrame = -10;
         mutedModules.Clear();
         movedCanvases.Clear();
         disabledCanvases.Clear();
@@ -119,6 +128,7 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
         if (instance == this)
         {
             SetOpen(false);
+            ReturnGameInput(true);
             SetHideUi(false);
             if (speed != 1f) SetSpeed(1f);
             instance = null;
@@ -138,6 +148,7 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
         {
             // Cheat Panel turned Off during Play: everything back to normal.
             if (open) SetOpen(false);
+            ReturnGameInput(false);
             if (speed != 1f) SetSpeed(1f);
             if (hideUi) SetHideUi(false);
             noCrash = false;
@@ -150,8 +161,9 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
         if (Input.GetKeyDown(CheatKey))
             SetOpen(!open);
 
-        if (open)
+        if (BlocksGameInput)
             MuteInputModules();   // a scene change brings a new EventSystem
+        ReturnGameInput(false);
 
         if (hideUi && Time.unscaledTime >= nextUiScan)
         {
@@ -177,15 +189,45 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
         if (value)
         {
             status = "";
+            returning = false;
             MuteInputModules();
             Log("Panel open (" + CheatKeyName + ").");
         }
-        else
+        else if (wasOpen)
         {
-            RestoreInputModules();
-            if (wasOpen)
-                Log("Panel closed (game input back).");
+            returning = true;   // ReturnGameInput ends it
+            closedFrame = Time.frameCount;
+            Log("Panel closed (game input back).");
         }
+    }
+
+    /// <summary>(2026-12-24 #CHEAT-CLOSE2) The game and the menus listen again once the click or key that closed the panel is
+    /// up. <paramref name="now"/> = without waiting (the panel is going away).</summary>
+    private static void ReturnGameInput(bool now)
+    {
+        if (!returning)
+            return;
+        if (!now && (Time.frameCount - closedFrame <= 1
+            || Input.GetMouseButton(0) || Input.GetMouseButton(1) || Input.GetMouseButton(2)
+            || Input.GetMouseButtonUp(0) || Input.GetMouseButtonUp(1) || Input.GetMouseButtonUp(2)
+            || Input.GetKey(KeyCode.Escape) || Input.GetKey(CheatKey)))
+            return;
+        returning = false;
+        RestoreInputModules();
+    }
+
+    // (2026-12-24 #CHEAT-CLICK1) Switching the module off was not enough: the EventSystem keeps its current module and goes
+    // on using it. It now reads from a mouse and keys that do nothing.
+    private sealed class NoInput : BaseInput
+    {
+        public override bool mousePresent { get { return false; } }
+        public override bool GetMouseButtonDown(int button) { return false; }
+        public override bool GetMouseButtonUp(int button) { return false; }
+        public override bool GetMouseButton(int button) { return false; }
+        public override Vector2 mouseScrollDelta { get { return Vector2.zero; } }
+        public override int touchCount { get { return 0; } }
+        public override float GetAxisRaw(string axisName) { return 0f; }
+        public override bool GetButtonDown(string buttonName) { return false; }
     }
 
     private static void MuteInputModules()
@@ -194,18 +236,19 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
         if (es == null)
             return;
         BaseInputModule module = es.GetComponent<BaseInputModule>();
-        if (module != null && module.enabled)
-        {
-            module.enabled = false;
+        if (module == null || module.inputOverride is NoInput)
+            return;
+        NoInput none = es.GetComponent<NoInput>();
+        module.inputOverride = none != null ? none : es.gameObject.AddComponent<NoInput>();
+        if (!mutedModules.Contains(module))
             mutedModules.Add(module);
-        }
     }
 
     private static void RestoreInputModules()
     {
         for (int i = 0; i < mutedModules.Count; i++)
             if (mutedModules[i] != null)
-                mutedModules[i].enabled = true;
+                mutedModules[i].inputOverride = null;
         mutedModules.Clear();
     }
 

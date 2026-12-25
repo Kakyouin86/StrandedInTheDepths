@@ -15,7 +15,7 @@ public class CheatJumpingLevels : MonoBehaviour
 
     void Update()
     {
-        if (used || !StrandedInTheDepthsSettings.TypedCheatCodesOn || StrandedInTheDepthsCheatPanel.IsOpen || !Input.anyKeyDown)
+        if (used || !StrandedInTheDepthsSettings.TypedCheatCodesOn || StrandedInTheDepthsCheatPanel.BlocksGameInput || !Input.anyKeyDown)
             return;
         // The next key of the code moves on; any other key starts the code again.
         index = Input.GetKeyDown(Code[index]) ? index + 1 : (Input.GetKeyDown(Code[0]) ? 1 : 0);
