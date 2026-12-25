@@ -27,11 +27,22 @@ Unity 2020.3.49f1. The project is at the root of the repo.
 | [Changelog-2026-12-18-Itch-c.md](Changelog-2026-12-18-Itch-c.md) | itch.io: 7 gameplay screenshots, no menu and no ending; files renumbered to the page order (#ITCH-SHOTS7) |
 | [Changelog-2026-12-18-Arcade-Tall-Font.md](Changelog-2026-12-18-Arcade-Tall-Font.md) | Arcade Tall 6x11: an original tall, outlined arcade bitmap font (TextMeshPro) in the Fonts folder, plus its generator `Tools/arcade_tall_font.py`; nothing uses it yet; the Bitmap Colored shader it needs added (#ARCADE-TALL-FONT1) |
 | [Changelog-2026-12-19-Itch.md](Changelog-2026-12-19-Itch.md) | itch.io: tonight's builds uploaded in place, no devlog (#ITCH-UP9) |
+| [Changelog-2026-12-24.md](Changelog-2026-12-24.md) | Smooth rocket, arrows and gamepad to fly, countdown after the pause, menus with keys and sounds, pause and Final Score fixed, F2 panel, music in memory, tools, fonts, packages, names |
+| [Curation-2026-12-24.md](Curation-2026-12-24.md) | Everything done in 2026, checked one by one; what was added, what does not apply |
 | [Revision-Screen-Shape-2026-12-18.md](Revision-Screen-Shape-2026-12-18.md) | The screen shape in detail, with before/after screenshots (`Screenshots/Screen-Shape-2026-12-18`) |
 
 ## Scenes
 
 Numbered as in the other games: `00 - Osaka Studios`, `01 - Main Menu`, `02 - PreLoad`, `03 - Level 01` to `09 - Level 07`, `10 - Credits`, `11 - Final Score`. The names typed in scenes and prefabs (Next Scene, Start Scene, Main Menu, Scene Name) and the saved level times use the name WITHOUT the number ("Level 01"): `StrandedScenes` finds the scene either way.
+
+## Controls
+
+| | Keyboard | Gamepad |
+|---|---|---|
+| Turn | A / D, left / right arrows | Left stick |
+| Engine | Space, up arrow | First button (A) |
+| Pause | Esc | Start |
+| Menus | W / S, arrows; Enter or Space | Left stick; first button |
 
 ## Settings
 
@@ -40,6 +51,11 @@ Numbered as in the other games: `00 - Osaka Studios`, `01 - Main Menu`, `02 - Pr
 - **Levels > Out Of Level / Out Of Level Margin:** flying out of the level is a crash (default) or nothing (as v2.0); how far out of sight it counts (2 = the whole rocket). Levels 06 and 07 have openings near the landing pad (#STRANDED-ESCAPE1).
 - **Levels > Rocket Depth:** Locked (default) = the rocket keeps its starting depth, a hit never pushes it behind the cave walls; Free = as v2.0 (#STRANDED-PLANE1).
 - **Levels > Launch Pad Refuel:** While Touching (default) = the launch pad keeps filling the tank while the rocket rests on it; On Touch Only = as v2.0, only when the touch begins (#STRANDED-PADFUEL1).
+- **Levels > Smooth Motion:** On (default) = the rocket and the camera are drawn in between the physics steps, so they move in every frame; Off = as before (#STRANDED-SMOOTH1).
+- **Levels > Resume Countdown:** seconds counted down after the pause (1 = default; 0 = at once) (#RESUME-CD1).
+- **Menus > Menu Volume:** how loud the hover and click sounds are (0.7; 0 = silent) (#STRANDED-MENUKEYS1).
+- **Mouse > Mouse Pointer:** Hidden In Builds Only (default) = in a build it hides while the keys are used; Hidden With Keys = in the editor too; Always Visible (#CURSOR-HIDE1).
+- **Editor > Edit Mode Black Screens:** Hidden (default) = the black fade pictures are not drawn while you edit; Shown (#EDIT-BLACK1).
 - **Screen > Screen Shape:** how the picture fits a screen that is not 16:9: Exact 16x9 (default: the 16:9 picture, black bars where it does not fit), Keep 16x9 Picture (bars only on narrower screens), Fill Screen (no bars, the sides are cut). Live in Play.
 - **Cheat panel:** On / Off and its key (F2). On in every build, release too; Off for a build without cheats.
 - **Typed Cheat Codes:** IDKFA (next level) and IDDQD (no crash), as in v2.0. On / Off.
@@ -50,7 +66,7 @@ Numbered as in the other games: `00 - Osaka Studios`, `01 - Main Menu`, `02 - Pr
 
 ## Cheat panel (F2)
 
-F2 in Play (Editor or any build) opens it; F2, Esc or a click outside closes it. Level (next, restart, finish), Rocket (no crash, infinite fuel, refuel), Run (reset times and deaths), game speed x0.25 to x6, hide UI, go to scene. Rest the mouse on a button to see what it does.
+F2 in Play (Editor or any build) opens it; F2, Esc or a click outside closes it. Level (next, restart, finish), Rocket (no crash, infinite fuel, refuel), Run (reset times and deaths), game speed x0.25 to x6, hide UI, go to scene. Rest the mouse on a button to see what it does. While it is open the game goes on but gets no mouse or keys: the rocket falls if it was in the air.
 
 ## Diagnostics (the log)
 
@@ -67,7 +83,7 @@ The shared tools, the same files as in the other games (the pillar games are the
 - **Tools > Checkers:** Animation, Animation Event, Missing Reference, Missing Script, Prefab / Scene Defaults, Scene Integrity, Sprite Pivot, Sprite Settings. Each one can run by itself when Play starts (the check mark) or now ("Run ... Now").
 - **Tools > Asset Renamer, Create Animated Effect Object, Find Asset References, Missing Scripts Cleaner, Sorting Layer Checker, Sprite Sheet Slicer, Trailer Tools, Unused Asset Analyzer.**
 - **GameObject > Hierarchy Color:** colours for the Hierarchy.
-- **`Tools/` (outside Unity, read-only checks):** `python -I Tools/audit_scene_data.py .` (missing assets, scripts, sprites, layers), `audit_dead_guids.py` (references to files that do not exist), `audit_animators.py` and `audit_anim_bindings.py` (animations). Their findings in the bought packs (BOXOPHOBIC, `_LightBeams`) are not ours; `audit_animators.py` stops on a `_LightBeams` controller.
+- **`Tools/` (outside Unity, read-only checks):** `python -I Tools/audit_scene_data.py .` (missing assets, scripts, sprites, layers), `audit_dead_guids.py` (references to files that do not exist), `audit_animators.py` and `audit_anim_bindings.py` (animations). Their findings in the bought packs (BOXOPHOBIC, `_LightBeams`) are not ours.
 
 ## Make a build
 
@@ -81,7 +97,7 @@ The shared tools, the same files as in the other games (the pillar games are the
 The itch.io page: https://osakastudios.itch.io/stranded-in-the-depths. `Marketing/` holds this game's material and is the source of truth (a backup of every page lives in the studio's marketing backup):
 
 - `Itch.io Covers`: the 630 x 500 cover itch.io shows, its 1260 x 1000 master and the original art
-- `Itch.io Page`: the page texts (`Description (itch).html` = what is live, `Description.html` = the older text), header, background, theme and section headers
+- `Itch.io Page`: the page texts (`Description (itch).html` = what is live, `Description.html` = the older text, `Description (next build).html` = to paste when the build of 2026-12-24 or later goes up: it has the new controls), header, background, theme and section headers
 - `Itch.io Screenshots`: the page screenshots, 16:9 (the old ones were deleted, 2026-12-18 #ITCH-UP6)
 - `Logos`: the game's logos
 - `Mac Fix (Unsigned Apps).txt`: what to answer a player whose Mac says the app is damaged
@@ -90,7 +106,7 @@ When the page changes on itch.io, change it here too (and the backup).
 
 ## Fonts
 
-- 112 fonts, the same files in every project. This game uses Astron Boy, Astron Boy Video and Pixelnauts, in `Assets/Fonts`. The rest are in `Assets/Fonts/Not Used`.
+- 116 fonts, the same files in every project. This game uses Astron Boy, Astron Boy Video and Pixelnauts, in `Assets/Fonts`. The rest are in `Assets/Fonts/Not Used`.
 - A font or text atlas nothing uses ends in "(Not Used)". When the game starts to use one, take the suffix off and move it, always with its `.meta`.
 - Astron Boy Italic and Wonder are "(Not Used)" but still go in the build: they are the reserve of two fonts in use. Do not delete them.
 - A new font goes to every project, as "(Not Used)" where it is not used.

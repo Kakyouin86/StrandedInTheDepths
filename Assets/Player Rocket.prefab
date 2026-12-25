@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7690926771530772556}
   - component: {fileID: 3613955924681028234}
   m_Layer: 0
-  m_Name: Bulb1
+  m_Name: Bulb
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5018,7 +5018,7 @@ GameObject:
   - component: {fileID: 7059927341681440050}
   - component: {fileID: 6057814010400780378}
   m_Layer: 0
-  m_Name: Spotlight1
+  m_Name: Spotlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

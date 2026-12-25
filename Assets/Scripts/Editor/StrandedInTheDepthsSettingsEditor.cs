@@ -39,12 +39,15 @@ public class StrandedInTheDepthsSettingsEditor : Editor
     /// after the field it tests instead of at the very end.</summary>
     static void DrawFieldsWithTests(SerializedObject so)
     {
-        so.Update();
+        so.UpdateIfRequiredOrScript();
+        var settings = (StrandedInTheDepthsSettings)so.targetObject;
         SerializedProperty it = so.GetIterator();
         bool enterChildren = true;
         while (it.NextVisible(enterChildren))
         {
             enterChildren = false;
+            if (DoesNothingNow(it.propertyPath, settings))
+                continue;
             using (new EditorGUI.DisabledScope(it.propertyPath == "m_Script"))
                 EditorGUILayout.PropertyField(it, true);
             if (it.propertyPath == "cheatSoundClips")
@@ -53,6 +56,29 @@ public class StrandedInTheDepthsSettingsEditor : Editor
                 DrawFadeTest();
         }
         so.ApplyModifiedProperties();
+    }
+
+    /// <summary>(2026-12-24 #SETTINGS-HIDE1) A field that changes nothing with the other options as they are now. Hidden only: its
+    /// value stays.</summary>
+    static bool DoesNothingNow(string field, StrandedInTheDepthsSettings s)
+    {
+        switch (field)
+        {
+            case nameof(StrandedInTheDepthsSettings.cheatPanelKey):
+                return s.cheatPanel == StrandedInTheDepthsSettings.OnOff.Off;
+            case nameof(StrandedInTheDepthsSettings.cheatSound):
+                return s.typedCheatCodes == StrandedInTheDepthsSettings.OnOff.Off;
+            case nameof(StrandedInTheDepthsSettings.cheatVolume):
+            case nameof(StrandedInTheDepthsSettings.cheatSoundClips):
+                return s.typedCheatCodes == StrandedInTheDepthsSettings.OnOff.Off
+                    || s.cheatSound == StrandedInTheDepthsSettings.CheatSoundMode.Off;
+            case nameof(StrandedInTheDepthsSettings.outOfLevelMargin):
+                return s.outOfLevel == StrandedInTheDepthsSettings.OutOfLevelRule.Nothing;
+            case nameof(StrandedInTheDepthsSettings.socialIconRow):
+                return s.socialIcons == StrandedInTheDepthsSettings.SocialIconsMode.Hidden;
+            default:
+                return false;
+        }
     }
 
     /// <summary>(#STRANDED-FADE1) "Test the fade": plays the level's fade from black again, ending at Level Darkness.

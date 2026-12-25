@@ -102,7 +102,7 @@ public class StrandedInTheDepthsSettings : ScriptableObject
     public OnOff cheatPanel = OnOff.On;
 
     [Tooltip("The key that opens and closes the cheat panel (default F2: F1 opens the browser's help in the web build). Any key; "
-        + "pick one the game does not use (Space, A, D and Esc are the game's). While the panel is open, Esc or a click "
+        + "pick one the game does not use (Space, A, D, the arrows and Esc are the game's). While the panel is open, Esc or a click "
         + "outside it also closes it. This key never skips the Osaka Studios logo or a \"press any key\" screen. Live in Play.")]
     public KeyCode cheatPanelKey = KeyCode.F2;
 
@@ -125,8 +125,29 @@ public class StrandedInTheDepthsSettings : ScriptableObject
     [Tooltip("The sound file of each choice of Cheat Sound. Set already; Restore Defaults keeps them.")]
     public CheatSoundClips cheatSoundClips = new CheatSoundClips();
 
-    // (2026-12-17 #OSAKA-SKIP3) The logo's skip, in the settings as in the other games (was the bool Any Button Switches
-    // Scene on the logo scene, which was on).
+    // (2026-12-24 #STRANDED-MENUKEYS1)
+    [Header("Menus")]
+    [Tooltip("How loud the hover and click sounds of the main menu and the pause are. 0 = silent. Which sounds: the Menu "
+        + "Buttons component of each screen. Live in Play.")]
+    [Range(0f, 1f)] public float menuVolume = 0.7f;
+
+    /// <summary>When the mouse pointer hides. (2026-12-24 #CURSOR-HIDE1)</summary>
+    public enum MousePointerMode
+    {
+        [Tooltip("Never hidden.")]
+        AlwaysVisible = 0,
+        [Tooltip("Hidden when a key is used, back when the mouse moves. In the editor too.")]
+        HiddenWithKeys = 1,
+        [Tooltip("The same, in a build only. In the editor the pointer always shows.")]
+        HiddenInBuildsOnly = 2,
+    }
+
+    [Header("Mouse")]
+    [Tooltip("The mouse pointer. Hidden In Builds Only (default): in a build it hides when a key is used and comes back when the "
+        + "mouse moves or clicks; in the editor it always shows. Hidden With Keys: in the editor too. Always Visible: never "
+        + "hidden. The pause and the cheat panel always show it. Live in Play.")]
+    public MousePointerMode mousePointer = MousePointerMode.HiddenInBuildsOnly;
+
     [Header("Screen")]
     [Tooltip("(2026-12-18 #SCREEN-SHAPE1) How the picture fits a screen that is not 16:9 (a 16:10 laptop, 4:3, the 960x600 "
         + "web frame, 21:9). Keep 16x9 Picture = a narrower screen shows the same 16:9 picture with black bars "
@@ -135,6 +156,8 @@ public class StrandedInTheDepthsSettings : ScriptableObject
         + "screen loses the sides. Live in Play. The menus and the score always fit (canvases on Expand, #UI-EXPAND1).")]
     public GameScreenShape.Mode screenShape = GameScreenShape.Mode.Exact16x9;   // the menus and backgrounds are 16:9 pictures: a wider screen showed their edges
 
+    // (2026-12-17 #OSAKA-SKIP3) The logo's skip, in the settings as in the other games (was the bool Any Button Switches
+    // Scene on the logo scene, which was on).
     [Header("Osaka Studios logo")]
     [Tooltip("How the Osaka Studios logo can be skipped. Key Button Or Click (default, as before) = any key, joystick button "
         + "or mouse click. Key Or Button Only = clicks do not skip. No Skip = it always plays to the end. The Cheat Panel Key "
@@ -173,6 +196,15 @@ public class StrandedInTheDepthsSettings : ScriptableObject
         + "Live in Play.")]
     public PadRefuel launchPadRefuel = PadRefuel.WhileTouching;
 
+    // (2026-12-24 #STRANDED-SMOOTH1) The physics moves the rocket 50 times a second.
+    [Tooltip("On (default) = the rocket and the camera are drawn in between the physics steps too (50 a second), so they move in "
+        + "every frame of the screen. Off = as before: on a 60 or 144 Hz screen the rocket stood still in some frames. The flight "
+        + "is the same either way. Live in Play.")]
+    public OnOff smoothMotion = OnOff.On;
+    [Tooltip("(2026-12-24 #RESUME-CD1) Seconds counted down on the screen after Resume or Esc, with the level still stopped, to get "
+        + "back to the keys. 1 (default); 0 = it goes on at once. Esc during the count opens the menu again. Live in Play.")]
+    [Range(0f, 5f)] public float resumeCountdown = 1f;
+
     [Header("Social icons")]
     [Tooltip("The itch.io, Instagram and YouTube icons at the bottom right of the main menu. Hidden or Shown (default). "
         + "Which ones, their order and their links: the list below. Applied live, in Play and outside Play.")]
@@ -189,6 +221,43 @@ public class StrandedInTheDepthsSettings : ScriptableObject
         new SocialIconEntry(SocialIcon.Facebook),
         new SocialIconEntry(SocialIcon.Twitter),
         new SocialIconEntry(SocialIcon.Steam));
+
+    /// <summary>The black fade screens while you edit. (2026-12-24 #EDIT-BLACK1)</summary>
+    public enum BlackScreensMode
+    {
+        [Tooltip("Not drawn while you edit; a click goes through them.")]
+        Hidden = 0,
+        [Tooltip("Drawn over everything, as in the scene.")]
+        Shown = 1,
+    }
+
+    [Header("Editor")]
+    [Tooltip("The black fade screens of the logo scene and of the levels while you edit. Hidden (default) = they do not cover the "
+        + "Scene view nor the Game view, and a click goes through them. Shown = drawn over everything. In Play and in builds they "
+        + "are always there, and nothing in the scenes changes.")]
+    public BlackScreensMode editModeBlackScreens = BlackScreensMode.Hidden;
+
+#if UNITY_EDITOR
+    /// <summary>Raised after any change in the Inspector of this asset (editor only).</summary>
+    public static event System.Action EditorSettingsChanged;
+
+    private void OnValidate()
+    {
+        UnityEditor.EditorApplication.delayCall += () => EditorSettingsChanged?.Invoke();
+    }
+#endif
+
+    /// <summary>The volume of the menu sounds (no asset: 0.7).</summary>
+    public static float MenuVolume { get { return Current.menuVolume; } }
+
+    /// <summary>When the mouse pointer hides (no asset: in builds only).</summary>
+    public static MousePointerMode MousePointerChoice { get { return Current.mousePointer; } }
+
+    /// <summary>(#STRANDED-SMOOTH1) The rocket is drawn in between the physics steps (no asset: yes).</summary>
+    public static bool SmoothMotionOn { get { return Current.smoothMotion == OnOff.On; } }
+
+    /// <summary>(#RESUME-CD1) Seconds counted down before the level goes on (no asset: 1).</summary>
+    public static float ResumeCountdown { get { return Current.resumeCountdown; } }
 
     /// <summary>The row of icons while it is shown; null = hidden.</summary>
     public static SocialIconsSettings SocialRow

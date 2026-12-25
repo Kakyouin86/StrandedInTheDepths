@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 /// <summary>
 /// The pause menu of the levels (Canvas prefab): Esc pauses and resumes (time stops); Resume, Restart Level and Main Menu
@@ -7,6 +8,12 @@ using UnityEngine.SceneManagement;
 /// (2026-12-17 #STRANDED-PAUSE1) Esc that closes the cheat panel no longer pauses too; Restart Level and Main Menu threw
 /// errors (a missing or already destroyed run keeper or music object: after a crash in Level 01, or from Level 05 on);
 /// pause, resume, restart and main menu go to the diagnostics log; the Main Menu name is read with or without its number.
+/// (2026-12-24 #STRANDED-PAUSEDARK1) Esc in the first moments of a level stopped the fade from black half way, over the menu:
+/// it was dark, or not seen at all. The menu is now drawn over the fade.
+/// (2026-12-24 #RESUME-CD1) Resume and Esc count down first (Settings > Levels > Resume Countdown, 1 second): the level stays
+/// stopped, so the hands are back on the keys when it goes on. Esc during the count opens the menu again. Restart Level and
+/// Main Menu do not count.
+/// (2026-12-24 #STRANDED-FLYKEYS1) The gamepad's Start button pauses and resumes too.
 /// </summary>
 public class UIPause : MonoBehaviour
 {
@@ -15,37 +22,100 @@ public class UIPause : MonoBehaviour
     public string mainMenu;
     [Tooltip("The pause menu object, shown while the game is paused.")]
     public GameObject pauseScreen;
-    [Tooltip("Read-out (Play): the game is paused.")]
+    [Tooltip("(#RESUME-CD1) The text of the countdown, inside the pause menu. Off in the prefab. Its size, colour and place are "
+        + "changed on that object. Empty = no countdown.")]
+    public Text countdownText;
+    [Tooltip("Read-out (Play): the game is paused (the countdown too).")]
     public bool isPaused;
+
+    private bool counting;     // Resume was pressed: the number is on the screen, the level still stopped
+    private float countLeft;
+
+    // (#STRANDED-FLYKEYS1) Start has another number in a browser and on a Mac.
+#if UNITY_WEBGL || UNITY_STANDALONE_OSX
+    private const KeyCode StartButton = KeyCode.JoystickButton9;
+#else
+    private const KeyCode StartButton = KeyCode.JoystickButton7;
+#endif
 
     private void Awake()
     {
         instance = this;
+        if (pauseScreen != null)
+            pauseScreen.transform.SetAsLastSibling();   // (#STRANDED-PAUSEDARK1)
     }
 
     void Update()
     {
         // (#STRANDED-PAUSE1) An Esc meant for the cheat panel (which closes it) is not a pause.
-        if (Input.GetKeyDown(KeyCode.Escape) && !StrandedInTheDepthsCheatPanel.IsOpen)
+        if ((Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(StartButton)) && !StrandedInTheDepthsCheatPanel.BlocksGameInput)
             PauseUnpause();
+        else if (counting && !StrandedInTheDepthsCheatPanel.BlocksGameInput)
+        {
+            // Never a jump after a long frame. The cheat panel, while open, holds the count.
+            countLeft -= Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+            if (countLeft <= 0f)
+                GoOn();
+            else
+                ShowCount();
+        }
     }
 
+    /// <summary>Esc, Start and the Resume button: pause; from the pause, the countdown; from the countdown, the menu again.</summary>
     public void PauseUnpause()
     {
-        if (isPaused)
+        if (counting)
         {
-            isPaused = false;
-            pauseScreen.SetActive(false);
-            Time.timeScale = 1.0f;
-            GameDiagnostics.Event("Pause", "Resumed", this);
+            counting = false;
+            ShowMenu(true);
+        }
+        else if (isPaused)
+        {
+            countLeft = StrandedInTheDepthsSettings.ResumeCountdown;
+            if (countLeft <= 0f || countdownText == null)
+            {
+                GoOn();
+                return;
+            }
+            counting = true;
+            ShowMenu(false);
+            ShowCount();
         }
         else
         {
+            ShowMenu(true);
             isPaused = true;
             pauseScreen.SetActive(true);
             Time.timeScale = 0.0f;
             GameDiagnostics.Event("Pause", "Paused in " + StrandedScenes.Current, this);
         }
+    }
+
+    private void GoOn()
+    {
+        counting = false;
+        isPaused = false;
+        pauseScreen.SetActive(false);
+        Time.timeScale = 1.0f;
+        GameDiagnostics.Event("Pause", "Resumed", this);
+    }
+
+    /// <summary>The menu's buttons, or the number of the countdown. The dark picture stays in both.</summary>
+    private void ShowMenu(bool menu)
+    {
+        MenuButtons buttons = pauseScreen.GetComponent<MenuButtons>();
+        if (buttons != null && !menu)
+            buttons.enabled = false;
+        foreach (Transform piece in pauseScreen.transform)
+            piece.gameObject.SetActive(countdownText != null && piece == countdownText.transform ? !menu : menu);
+        if (buttons != null && menu)
+            buttons.enabled = true;
+    }
+
+    private void ShowCount()
+    {
+        int thousandths = Mathf.CeilToInt(countLeft * 1000f);
+        countdownText.text = "Resuming\n" + thousandths / 1000 + "." + (thousandths % 1000).ToString("000");
     }
 
     public void RestartLevel()

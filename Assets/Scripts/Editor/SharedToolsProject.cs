@@ -39,8 +39,8 @@ public static class SharedToolsProject
     public const string BuildFileName = "";
     /// <summary>Default output folder, under the project (git ignores Builds/).</summary>
     public const string BuildOutputFolder = "Builds";
-    /// <summary>Spanish of the Mac readme that goes next to the .app: voseo.</summary>
-    public const bool BuildReadmeVoseo = true;
+    /// <summary>Spanish of the Mac readme that goes next to the .app: false = neutral (tú). (2026-12-24 #ES-NEUTRAL1)</summary>
+    public const bool BuildReadmeVoseo = false;
     /// <summary>Extra line at the top of the Build window ("" = none).</summary>
     public const string BuildNote = "";
     /// <summary>The scenes of the build; null = the enabled scenes of Build Settings (as File > Build).</summary>

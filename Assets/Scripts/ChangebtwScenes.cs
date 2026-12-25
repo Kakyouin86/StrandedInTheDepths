@@ -25,7 +25,7 @@ public class ChangebtwScenes : MonoBehaviour
 
     void ChangeScene()
     {
-        if (loading || StrandedInTheDepthsCheatPanel.IsOpen)
+        if (loading || StrandedInTheDepthsCheatPanel.BlocksGameInput)
             return;
         loading = true;
         GameDiagnostics.Event("Menu", StrandedScenes.Current + " > " + sceneName, this);
@@ -34,7 +34,7 @@ public class ChangebtwScenes : MonoBehaviour
 
     void Update()
     {
-        if (Input.anyKeyDown && !StrandedInTheDepthsCheatPanel.CheatKeyDownThisFrame && !StrandedInTheDepthsCheatPanel.IsOpen)
+        if (Input.anyKeyDown && !StrandedInTheDepthsCheatPanel.CheatKeyDownThisFrame && !StrandedInTheDepthsCheatPanel.BlocksGameInput)
             ChangeScene();
     }
 }
