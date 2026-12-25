@@ -4,8 +4,8 @@ using UnityEngine;
 
 /// <summary>
 /// (2026-12-17 #STRANDED-SETTINGS1) Inspector of StrandedInTheDepthsSettings (Assets/Resources/StrandedInTheDepthsSettings.asset),
-/// opened by Tools ▸ Stranded In The Depths Settings. Same as the other games' settings: every field as before (DrawDefaultInspector:
-/// headers and tooltips; "Restore Defaults" on top, drawn in the header by SettingsResetDefaultsHeader), then
+/// opened by Tools ▸ Stranded In The Depths Settings. Same as the other games' settings: every field with its header and tooltip
+/// (one that does nothing now is hidden, and each test button is under its field; "Restore Defaults" on top, drawn in the header by SettingsResetDefaultsHeader), then
 /// "QA cheats (Play only)": every button of the cheat panel except Go to scene, same sections, order and labels, as
 /// coloured rows. Each row calls StrandedInTheDepthsCheatPanel.Do / PickSpeed, the same code the panel's buttons call, so the
 /// two can never drift. Repaints at ~10 Hz in Play only.
