@@ -1,7 +1,8 @@
 using UnityEngine;
 
 /// <summary>
-/// The rocket's controls: Space fires the main engine (a push along the rocket's up), A / D turn it left / right. The
+/// The rocket's controls: Space, up arrow or the gamepad's first button fire the main engine (a push along the rocket's
+/// up); A / D, left / right arrows or the left stick turn it. The
 /// engine sound and the three flames follow the keys. On the Player Rocket prefab, with CollisionHandler, SceneMan and
 /// FuelSystem.
 /// (2026-12-17 #STRANDED-MOVE1) "Is moving" / "Is not moving" were written to the log every frame (thousands of lines a
@@ -23,17 +24,17 @@ public class Movement : MonoBehaviour
     Rigidbody rb;
     AudioSource audioSource;
 
-    [Tooltip("Push of the main engine (Space), along the rocket's up. Higher = faster climb.")]
+    [Tooltip("Push of the main engine (Space, up arrow or the gamepad's first button), along the rocket's up. Higher = faster climb.")]
     public float mainThrust = 1000f;
-    [Tooltip("Degrees per second the rocket turns while A or D is held.")]
+    [Tooltip("Degrees per second the rocket turns while A / D or an arrow is held, or the stick is all the way to a side.")]
     public float rotationThrust = 200f;
-    [Tooltip("Engine sound, played on the rocket's AudioSource while Space is held.")]
+    [Tooltip("Engine sound, played on the rocket's AudioSource while the main engine fires.")]
     public AudioClip mainEngine;
-    [Tooltip("Flame under the rocket while Space is held.")]
+    [Tooltip("Flame under the rocket while the main engine fires.")]
     public ParticleSystem mainEngineParticles;
-    [Tooltip("Left side flame: shows while D turns the rocket right.")]
+    [Tooltip("Left side flame: shows while the rocket is turned right (D, right arrow, stick).")]
     public ParticleSystem leftThrusterParticles;
-    [Tooltip("Right side flame: shows while A turns the rocket left.")]
+    [Tooltip("Right side flame: shows while the rocket is turned left (A, left arrow, stick).")]
     public ParticleSystem rightThrusterParticles;
 
     [Tooltip("Read-out (Play): the rocket has fuel. FuelSystem sets it off when the tank is empty and on again on a refill.")]

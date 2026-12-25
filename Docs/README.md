@@ -22,6 +22,8 @@ Unity 2020.3.49f1. The project is at the root of the repo.
 | [Changelog-2026-12-18-Screenshots.md](Changelog-2026-12-18-Screenshots.md) | itch.io screenshots in 16:9, 1920 x 1080: menu and four levels; the old 16:10 two are "(Not Used)" (#STRANDED-SHOTS1) |
 | [Changelog-2026-12-18-Parity.md](Changelog-2026-12-18-Parity.md) | Web Gzip + fallback and memory 32 like every game; README Marketing section (#WEB-GZIP1, #WEB-MEM1, #MARKETING-README1) |
 | [Changelog-2026-12-18-User-Settings.md](Changelog-2026-12-18-User-Settings.md) | Unity's UserSettings folder (this computer's editor preferences) ignored by git, as in every other game (#GIT-USERSETTINGS1). |
+| [Changelog-2026-12-18-Settings-Test-Buttons.md](Changelog-2026-12-18-Settings-Test-Buttons.md) | Each test button of the settings right under the field it tests (#SETTINGS-TEST-PLACE1) |
+| [Transform-Scale-Audit-2026-12-18.md](Transform-Scale-Audit-2026-12-18.md) | Which objects have a scale that is not 1, and how to fix them |
 | [Changelog-2026-12-18-Itch.md](Changelog-2026-12-18-Itch.md) | itch.io: v3.0 up (v2.0 hidden), frame 960 x 540, 16:9 screenshots, Last update December 18, devlog 01 (#ITCH-UP5) |
 | [Changelog-2026-12-18-Itch-b.md](Changelog-2026-12-18-Itch-b.md) | Old v2.0 files deleted from itch, the two old screenshots deleted (#ITCH-UP6) |
 | [Changelog-2026-12-18-Itch-c.md](Changelog-2026-12-18-Itch-c.md) | itch.io: 7 gameplay screenshots, no menu and no ending; files renumbered to the page order (#ITCH-SHOTS7) |

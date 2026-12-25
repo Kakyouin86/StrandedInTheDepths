@@ -108,3 +108,17 @@ In separate copies, Unity 2020.3.49f1. The project was then compared with them: 
 - Music that cuts or starts late: the song's Load Type back to Decompress On Load.
 - Pointer: Settings > Mouse Pointer = Always Visible.
 - A font asks to be reimported, or an asset lost its link: Assets > Refresh, then send the Console.
+
+### Last review, the same night (#LAST-REVIEW1)
+
+The whole change and all the game's scripts read again. No bug found in the flight, the menus or the F2 panel. Only texts were wrong:
+
+- **Infotips of the rocket (`Movement`):** they still named only Space, A and D. Now also the arrows and the gamepad. (`Movement.cs`)
+- **A comment of the Settings inspector** still said that every field is drawn: the ones that do nothing are hidden since today. (`StrandedInTheDepthsSettingsEditor.cs`)
+- **Docs/README.md:** two documents of 2026-12-18 were not in the list.
+
+**Checked** in a copy, Unity 2020.3.49f1: 0 errors on compiling; Play from the logo through the menu and the controls screen to Level 01 with simulated keys, 0 errors. Space, the up arrow and the gamepad's first button fire the engine after New Game, and Space also after Resume and Restart.
+
+**To test (Leo)**
+
+1. Click `Player Rocket` and rest the mouse on Main Thrust and Rotation Thrust: the infotips name the arrows and the gamepad.
