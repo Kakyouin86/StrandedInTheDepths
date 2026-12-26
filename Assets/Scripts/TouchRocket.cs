@@ -11,6 +11,8 @@ using UnityEngine.UI;
 /// phone). Settings > Touch Controls turns it off.</para>
 /// <para>The buttons are the prefab Resources/Touch Controls: their places, sizes and colours are changed there. It makes itself
 /// once; nothing to place in a scene.</para>
+/// <para>(2026-12-26 #AUTO-PAUSE1) A finger that was down when the page was hidden does nothing until it touches again: the
+/// browser may never say that it was lifted, and the engine would stay on.</para>
 /// </summary>
 public class TouchRocket : MonoBehaviour
 {
@@ -45,6 +47,7 @@ public class TouchRocket : MonoBehaviour
     private static bool fingerSeen;
 
     private readonly Dictionary<int, Job> owners = new Dictionary<int, Job>();   // finger > the button it came down on
+    private readonly List<int> forgotten = new List<int>();   // (#AUTO-PAUSE1) fingers from before the page was hidden
     private readonly bool[] held = new bool[Jobs];
     private readonly Vector3[] corners = new Vector3[4];
     private int readFrame = -1;
@@ -75,10 +78,44 @@ public class TouchRocket : MonoBehaviour
     {
         get
         {
-            if (!StrandedInTheDepthsSettings.TouchControlsOn)
-                return false;
-            fingerSeen |= Input.touchCount > 0;
-            return fingerSeen || Application.isMobilePlatform;
+            bool byFinger = FingerSeen || Application.isMobilePlatform;   // looks at the fingers even with Touch Controls off
+            return byFinger && StrandedInTheDepthsSettings.TouchControlsOn;
+        }
+    }
+
+    private static bool FingerSeen { get { return fingerSeen |= Input.touchCount > 0; } }
+
+    /// <summary>(#AUTO-PAUSE1) A phone or tablet, not a computer with a touch screen. An iPad says it is a Mac, but no Mac has
+    /// fingers on its screen.</summary>
+    public static bool OnPhoneOrTablet
+    {
+        get { return Application.isMobilePlatform || (FingerSeen && SystemInfo.operatingSystem.Contains("Mac")); }
+    }
+
+    /// <summary>(#AUTO-PAUSE1) The fingers that are down now count again only when they touch again.</summary>
+    public static void ForgetFingers()
+    {
+        if (instance == null)
+            return;
+        instance.owners.Clear();
+        instance.forgotten.Clear();
+        for (int i = 0; i < Input.touchCount; i++)
+            instance.forgotten.Add(Input.GetTouch(i).fingerId);
+    }
+
+    /// <summary>(#AUTO-PAUSE1) A forgotten finger that lifted, or came down again, is a finger like any other.</summary>
+    private void RememberFingers()
+    {
+        for (int f = forgotten.Count - 1; f >= 0; f--)
+        {
+            bool stillDown = false;
+            for (int i = 0; i < Input.touchCount; i++)
+            {
+                Touch touch = Input.GetTouch(i);
+                stillDown |= touch.fingerId == forgotten[f] && (touch.phase == TouchPhase.Moved || touch.phase == TouchPhase.Stationary);
+            }
+            if (!stillDown)
+                forgotten.RemoveAt(f);
         }
     }
 
@@ -141,6 +178,9 @@ public class TouchRocket : MonoBehaviour
         readFrame = Time.frameCount;
         Array.Clear(held, 0, Jobs);
         pauseDown = false;
+        RememberFingers();   // in the pause too
+        if (StrandedInTheDepthsCheatPanel.BlocksGameInput)
+            ForgetFingers();   // (2026-12-26 #CHEAT-HELD1) nor does a finger from when the panel was open
         bool on = Wanted();
         if (on != shown)
             Show(on);
@@ -156,6 +196,8 @@ public class TouchRocket : MonoBehaviour
                 owners.Remove(touch.fingerId);
                 continue;
             }
+            if (forgotten.Contains(touch.fingerId))
+                continue;
             Job job;
             if (touch.phase == TouchPhase.Began || !owners.TryGetValue(touch.fingerId, out job))
             {

@@ -24,6 +24,11 @@ MonoBehaviour:
     softConfirm: {fileID: 8300000, guid: 7644f61e881b4bfa85ba93323c3a1366, type: 3}
   menuVolume: 0.7
   mousePointer: 2
+  touchControls: 1
+  pauseWhenHidden: 1
+  vibration: 3
+  vibrationStrength: 1
+  engineVibration: 0.15
   screenShape: 1
   osakaStudiosSkip: 0
   levelDarkness: 0

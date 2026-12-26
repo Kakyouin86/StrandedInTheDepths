@@ -74,7 +74,9 @@ public class CollisionHandler : MonoBehaviour
             levelEdge = confiner != null ? confiner.m_BoundingShape2D : null;
             if (levelEdge == null)
                 GameDiagnostics.Event("Level", sceneName + ": no camera limit found, leaving the level is not checked", this);
-            GameDiagnostics.Event("Level", sceneName + " started (run time " + StrandedRun.FormatTime(RunTime()) + ", deaths " + collisions.ToString("0") + ")", this);
+            // (2026-12-26 #DIAG-RUNTIME1) The saved run time: the clock may not have read it yet, and the log said 0:00.00.
+            GameDiagnostics.Event("Level", sceneName + " started (run time " + StrandedRun.FormatTime(PlayerPrefs.GetFloat(StrandedRun.TimeKey, 0f))
+                + ", deaths " + collisions.ToString("0") + ")", this);
         }
     }
 

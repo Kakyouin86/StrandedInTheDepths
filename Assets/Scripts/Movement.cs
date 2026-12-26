@@ -19,6 +19,7 @@ using UnityEngine;
 /// For that the turn has to go through the physics: writing the Transform every frame cancels it.
 /// (2026-12-25 #TOUCH1) On a phone or tablet the buttons on the screen fly it too (TouchRocket).
 /// (2026-12-24 #CHEAT-INPUT1) The keys do not fly the rocket while the cheat panel is open, nor the Space that pressed Resume.
+/// (2026-12-26 #CHEAT-HELD1) A key, button or stick still held when the panel closes does nothing until it is let go.
 /// </summary>
 public class Movement : MonoBehaviour
 {
@@ -53,6 +54,7 @@ public class Movement : MonoBehaviour
     RigidbodyConstraints locks;   // (#STRANDED-PLANE1) the prefab's locks, put back after every turn
     bool smooth;                  // (#STRANDED-SMOOTH1)
     float turn;                   // (#STRANDED-SMOOTH1) degrees to turn in the next physics step
+    static bool engineWaits, turnWaits;   // (#CHEAT-HELD1) held since the cheat panel, also into the next level
 
     void Start()
     {
@@ -79,7 +81,8 @@ public class Movement : MonoBehaviour
     public void ProcessThrust()
     {
         // (#STRANDED-MOVE1) Out of fuel the engine stops too, even with Space held (before: the flame and the sound went on).
-        if (ThrustHeld && canMove && !StrandedInTheDepthsCheatPanel.BlocksGameInput && !MenuButtons.PressStillHeld)
+        engineWaits = ThrustHeld && (engineWaits || StrandedInTheDepthsCheatPanel.BlocksGameInput);
+        if (ThrustHeld && canMove && !engineWaits && !MenuButtons.PressStillHeld)
             StartThrusting();
         else
             StopThrusting();
@@ -134,11 +137,13 @@ public class Movement : MonoBehaviour
 
     void ProcessRotation()
     {
-        float amount = StrandedInTheDepthsCheatPanel.BlocksGameInput ? 0f : TurnFrom(
+        bool blocked = StrandedInTheDepthsCheatPanel.BlocksGameInput;
+        float amount = TurnFrom(
             Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow) || TouchRocket.TurnLeft,
             Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow) || TouchRocket.TurnRight,
             Input.GetAxisRaw("Horizontal"));
-        Turn(amount);
+        turnWaits = Mathf.Abs(amount) >= 0.5f && (turnWaits || blocked);   // a stick at rest is never exactly at 0
+        Turn(blocked || turnWaits ? 0f : amount);
     }
 
     public void Turn(float amount)

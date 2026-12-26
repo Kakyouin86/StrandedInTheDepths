@@ -167,6 +167,10 @@ public class StrandedInTheDepthsSettings : ScriptableObject
         + "pause at the top left. With a mouse, keys or a gamepad nothing changes: it starts with the first finger on the screen. "
         + "Off = no buttons. Their places and colours: the prefab Resources/Touch Controls. Live in Play.")]
     public OnOff touchControls = OnOff.On;
+    [Tooltip("(2026-12-26 #AUTO-PAUSE1) On (default) = on a phone or tablet the game pauses by itself when its page is hidden: a "
+        + "call, another app or tab, a locked screen. The pause is open when the player comes back. A click outside the game does not "
+        + "pause it. Off = the game goes on as soon as the page is seen again. Computers do not use it. Live in Play.")]
+    public OnOff pauseWhenHidden = OnOff.On;
 
     [Header("Vibration")]
     [Tooltip("What vibrates with a crash, the landing, a fuel can and the empty tank: the gamepad, the phone, or both (default). Only "
@@ -281,6 +285,9 @@ public class StrandedInTheDepthsSettings : ScriptableObject
 
     /// <summary>The rocket and the pause with fingers (no asset: on).</summary>
     public static bool TouchControlsOn { get { return Current.touchControls == OnOff.On; } }
+
+    /// <summary>(#AUTO-PAUSE1) A hidden page comes back paused (no asset: yes).</summary>
+    public static bool PauseWhenHiddenOn { get { return Current.pauseWhenHidden == OnOff.On; } }
 
     /// <summary>The gamepad vibrates (no asset: yes).</summary>
     public static bool GamepadVibrationOn { get { return (Current.vibration & VibrationMode.GamepadOnly) != 0; } }

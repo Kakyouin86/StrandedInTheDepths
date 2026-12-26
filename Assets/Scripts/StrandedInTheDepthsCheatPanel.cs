@@ -290,8 +290,9 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
         }
         if (e.type == EventType.MouseDown && _panelRects.Count > 0)
         {
+            Vector2 mouse = e.mousePosition - window.position;   // the boxes were measured inside the panel's area
             for (int i = 0; i < _panelRects.Count; i++)
-                if (_panelRects[i].Contains(e.mousePosition))
+                if (_panelRects[i].Contains(mouse))
                     return null;
             e.Use();
             return "a click outside the panel";
@@ -337,8 +338,10 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
             DrawPanelBox("GO TO SCENE", DrawScenesWindow);
         }
         GUILayout.EndHorizontal();
-        string closeBy = CloseRequest(); // after the boxes: their buttons take their own clicks first
         GUILayout.EndArea();
+        // After the boxes: their buttons take their own clicks first. (2026-12-26 #CHEAT-CLOSE3) And after the area: inside it Unity
+        // hides the clicks that fall beyond its edge, so on the right part of the screen a click did not close the panel.
+        string closeBy = CloseRequest();
         DrawHintBox(scale); // the hovered button's explanation, by the mouse
         GUI.matrix = prev;
         GUI.color = prevColor;
@@ -503,8 +506,10 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
     void Plain(Cheat cheat)
     {
         _nextTip = Explain(cheat);
+        GUI.enabled = CanDo(cheat);
         if (Button(Label(cheat)))
             Do(cheat);
+        GUI.enabled = true;
     }
 
     /// <summary>A switch: green while it is ON.</summary>
@@ -575,9 +580,10 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
         }
     }
 
+    /// <summary>(2026-12-26 #CHEAT-GREY1) Without a rocket there is nothing to finish or fill: those two are grey.</summary>
     public static bool CanDo(Cheat cheat)
     {
-        return Ready;
+        return Ready && ((cheat != Cheat.FinishLevel && cheat != Cheat.Refuel) || LevelRocket() != null);
     }
 
     public static void Do(Cheat cheat)

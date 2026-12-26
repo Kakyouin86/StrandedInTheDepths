@@ -6,7 +6,7 @@
 
 **The page changes too, the same day:** cover, banner (`Header.png`), background, the six section headers (remade with the new title, 2026-12-26), and the nine screenshots of `Marketing/Itch.io Screenshots`, 01 to 09. The "Last update" date too, in both languages. The section headers in `Description (next build).html` still point to the old pictures: upload the new ones and change the links.
 
-**Where every line comes from:** `Docs/`: Changelog-2026-12-24.md, Changelog-2026-12-25.md. Left out on purpose (tools, not for players): the cheat panel, the settings and the editor tools.
+**Where every line comes from:** `Docs/`: Changelog-2026-12-24.md, Changelog-2026-12-25.md, Changelog-2026-12-26.md. Left out on purpose (tools, not for players): the cheat panel, the settings and the editor tools.
 
 **Post type:** Update. **Tags:** rocket, 3d, update.
 
@@ -19,6 +19,7 @@ El cohete se maneja en el celular, con flechas o con joystick.
 
 En el celular
 - Dos flechas para girar, un botón para el motor y uno para la pausa.
+- Si te llaman o cambiás de app, el juego queda en pausa y en silencio.
 - En iPhone, tocá la pantalla una vez al empezar para que haya sonido.
 
 Controles
@@ -42,6 +43,7 @@ Fly the rocket on a phone, with the arrow keys or with a gamepad.
 
 On a phone
 - Two arrows to turn, a button for the engine and one for the pause.
+- If you get a call or switch apps, the game waits on pause, in silence.
 - On an iPhone, tap the screen once at the start to get the sound.
 
 Controls

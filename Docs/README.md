@@ -31,6 +31,7 @@ Unity 2020.3.49f1. The project is at the root of the repo.
 | [Changelog-2026-12-18-Itch-c.md](Changelog-2026-12-18-Itch-c.md) | itch.io: 7 gameplay screenshots, no menu and no ending; files renumbered to the page order (#ITCH-SHOTS7) |
 | [Changelog-2026-12-18-Arcade-Tall-Font.md](Changelog-2026-12-18-Arcade-Tall-Font.md) | Arcade Tall 6x11: an original tall, outlined arcade bitmap font (TextMeshPro) in the Fonts folder, plus its generator `Tools/arcade_tall_font.py`; nothing uses it yet; the Bitmap Colored shader it needs added (#ARCADE-TALL-FONT1) |
 | [Changelog-2026-12-19-Itch.md](Changelog-2026-12-19-Itch.md) | itch.io: tonight's builds uploaded in place, no devlog (#ITCH-UP9) |
+| [Changelog-2026-12-26.md](Changelog-2026-12-26.md) | The last full pass before the 3.01 builds: each song unpacked once in the browser, a sharp picture on phones, dead buttons out of the Final Score, the run time in the log, settings written; the game pauses by itself on a phone when its page is hidden (#FINAL-PASS1, #WEB-SONG1, #WEB-PHONE1, #AUTO-PAUSE1); the cheat panel closes with a click anywhere, and nothing held counts when it closes (#CHEAT-CLOSE3, #CHEAT-HELD1); silence while the web page is hidden (#WEB-SOUND3) |
 | [Changelog-2026-12-25.md](Changelog-2026-12-25.md) | The rocket with fingers on a phone, vibration of the gamepad and the phone, web page for phones; the white band of Level 07, the Final Score columns, the font of the title, the new logo, cover and page art, the pause buttons (#LEVEL07-BAND1, #SCORE-ALIGN1, #TITLE-FONT1, #TITLE-ART1, #PAUSE-LOOK1) |
 | [Changelog-2026-12-24.md](Changelog-2026-12-24.md) | Smooth rocket, arrows and gamepad to fly, countdown after the pause, menus with keys and sounds, pause and Final Score fixed, F2 panel, music in memory, tools, fonts, packages, names |
 | [Curation-2026-12-24.md](Curation-2026-12-24.md) | Everything done in 2026, checked one by one; what was added, what does not apply |
@@ -42,12 +43,12 @@ Numbered as in the other games: `00 - Osaka Studios`, `01 - Main Menu`, `02 - Pr
 
 ## Controls
 
-| | Keyboard | Gamepad |
-|---|---|---|
-| Turn | A / D, left / right arrows | Left stick |
-| Engine | Space, up arrow | First button (A) |
-| Pause | Esc | Start |
-| Menus | W / S, arrows; Enter or Space | Left stick; first button |
+| | Keyboard | Gamepad | Fingers (phone, tablet) |
+|---|---|---|---|
+| Turn | A / D, left / right arrows | Left stick | The two arrows at the left |
+| Engine | Space, up arrow | First button (A) | The rocket at the right, held |
+| Pause | Esc | Start | The button at the top left |
+| Menus | W / S, arrows; Enter or Space | Left stick; first button | A tap |
 
 ## Settings
 
@@ -60,10 +61,13 @@ Numbered as in the other games: `00 - Osaka Studios`, `01 - Main Menu`, `02 - Pr
 - **Levels > Resume Countdown:** seconds counted down after the pause (1 = default; 0 = at once) (#RESUME-CD1).
 - **Menus > Menu Volume:** how loud the hover and click sounds are (0.7; 0 = silent) (#STRANDED-MENUKEYS1).
 - **Mouse > Mouse Pointer:** Hidden In Builds Only (default) = in a build it hides while the keys are used; Hidden With Keys = in the editor too; Always Visible (#CURSOR-HIDE1).
+- **Touch > Touch Controls:** On (default) = a phone or tablet shows buttons for the thumbs in the levels; Off = none (#TOUCH1).
+- **Touch > Pause When Hidden:** On (default) = in the browser of a phone or tablet the pause is open after a call, another app or tab, or a locked screen; Off = the game goes on. Computers do not use it (#AUTO-PAUSE1).
+- **Vibration > Vibration, Vibration Strength, Engine Vibration:** what vibrates (Gamepad And Phone by default), how strong everything is (1), and the hum of the gamepad while the engine fires (0.15; 0 = none) (#VIBRATE1).
 - **Editor > Edit Mode Black Screens:** Hidden (default) = the black fade pictures are not drawn while you edit; Shown (#EDIT-BLACK1).
 - **Screen > Screen Shape:** how the picture fits a screen that is not 16:9: Exact 16x9 (default: the 16:9 picture, black bars where it does not fit), Keep 16x9 Picture (bars only on narrower screens), Fill Screen (no bars, the sides are cut). Live in Play.
 - **Cheat panel:** On / Off and its key (F2). On in every build, release too; Off for a build without cheats.
-- **Typed Cheat Codes:** IDKFA (next level) and IDDQD (no crash), as in v2.0. On / Off.
+- **Typed Cheat Codes:** IDKFA (next level) and IDDQD (no crash), as in v2.0. On / Off. **Cheat Sound**, its volume and its files: what is heard when a code is typed (#CHEAT-SFX1).
 - **Osaka Studios logo:** how it can be skipped (key, button or click / key or button only / no skip).
 - **Levels > Level Darkness:** how dark the level stays after its fade from black (0 = none, default; 0.1 = as in v2.0). Live in Play; **Test the fade** under the settings plays the fade again.
 - **Social icons:** Shown or Hidden; which ones, their order and links.
@@ -102,9 +106,10 @@ The shared tools, the same files as in the other games (the pillar games are the
 The itch.io page: https://osakastudios.itch.io/stranded-in-the-depths. `Marketing/` holds this game's material and is the source of truth (a backup of every page lives in the studio's marketing backup):
 
 - `Itch.io Covers`: the 630 x 500 cover itch.io shows, its 1260 x 1000 master and the original art
-- `Itch.io Page`: the page texts (`Description (itch).html` = what is live, `Description.html` = the older text, `Description (next build).html` = to paste when the build of 2026-12-24 or later goes up: it has the new controls), header, background, theme and section headers
-- `Itch.io Screenshots`: the page screenshots, 16:9 (the old ones were deleted, 2026-12-18 #ITCH-UP6)
-- `Logos`: the game's logos
+- `Itch.io Page`: the page texts (`Description (itch).html` = what is live, `Description.html` = the same text with a mark where each header picture goes, `Description (next build).html` = to paste the day the 3.01 builds go up: the new controls and the phone), header, background, theme and section headers
+- `Itch.io Screenshots`: the nine of the next build, 01 to 09, 16:9 (#SHOTS-NEW1). The page still shows the seven of before; the four of them that went out are in `Not Used`
+- `Itch.io Devlogs`: 01, posted; 02, ready for the 3.01 builds, NOT POSTED
+- `Logos`: the game's logos. In use: 03 (the title screen) and 04 (the same with black bars: the cover and the game's icon)
 - `Mac Fix (Unsigned Apps).txt`: what to answer a player whose Mac says the app is damaged
 
 When the page changes on itch.io, change it here too (and the backup).

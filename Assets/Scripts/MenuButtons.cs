@@ -12,6 +12,8 @@ using UnityEngine.UI;
 /// gamepad both come with the press.
 /// (2026-12-24 #MENU-KEYHELD1) The key that pressed a button was only forgotten if somebody asked while it was up, and nobody
 /// did: after New Game or Resume with Enter or Space, Space did nothing in the game any more. It is now watched every frame.
+/// (2026-12-26 #STICK-HELD1) A stick or arrow already held when the screen opens (steering) took the light off Resume at once, and A
+/// left the level. The keys and the gamepad wait until it is let go.
 /// </summary>
 public class MenuButtons : MonoBehaviour
 {
@@ -36,6 +38,7 @@ public class MenuButtons : MonoBehaviour
     private bool quiet;
     private GameObject selected;   // to light it again after a click on nothing
     private GameObject underMouse;
+    private bool stickWaits;       // (#STICK-HELD1)
 
     /// <summary>The key that pressed a button is still down: Resume with Space must not fire the engine.</summary>
     public static bool PressStillHeld
@@ -65,6 +68,19 @@ public class MenuButtons : MonoBehaviour
         ready = false;
         selected = null;
         underMouse = null;
+        stickWaits = true;
+        LookAtTheStick();
+    }
+
+    /// <summary>(#STICK-HELD1) The Event System moves the light with a stick that is only held.</summary>
+    private void LookAtTheStick()
+    {
+        if (StrandedInTheDepthsCheatPanel.BlocksGameInput)
+            stickWaits = true;
+        else if (Mathf.Abs(Input.GetAxisRaw("Vertical")) < 0.5f)
+            stickWaits = false;
+        if (EventSystem.current != null)
+            EventSystem.current.sendNavigationEvents = !stickWaits;
     }
 
     void OnDisable()
@@ -76,6 +92,7 @@ public class MenuButtons : MonoBehaviour
 
     void Update()
     {
+        LookAtTheStick();
         EventSystem events = EventSystem.current;
         if (events == null)
             return;

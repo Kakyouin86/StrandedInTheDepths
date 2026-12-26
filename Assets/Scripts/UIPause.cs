@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -15,6 +16,8 @@ using UnityEngine.UI;
 /// Main Menu do not count.
 /// (2026-12-24 #STRANDED-FLYKEYS1) The gamepad's Start button pauses and resumes too.
 /// (2026-12-25 #TOUCH1) The pause button on the screen of a phone pauses (TouchRocket).
+/// (2026-12-26 #AUTO-PAUSE1) In a browser, on a phone or tablet: a page that was hidden (a call, another app or tab, a locked
+/// screen) comes back with the menu open. Settings > Touch > Pause When Hidden.
 /// </summary>
 public class UIPause : MonoBehaviour
 {
@@ -54,9 +57,47 @@ public class UIPause : MonoBehaviour
     private static bool StartDown() { return Input.GetKeyDown(StartButton); }
 #endif
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+    // (2026-12-26 #AUTO-PAUSE1) The page says if it was hidden since the last question (Plugins/WebGL/GamePageHidden.jslib). It is
+    // asked at the very start of every frame, in every scene: before Unity counts the time (the first frame after a hide is worth
+    // a third of a second, and the rocket flew on that long), and so that a hide in the menu does not pause the next level.
+    [System.Runtime.InteropServices.DllImport("__Internal")] private static extern int GamePageWasHidden();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void WatchPage()
+    {
+        PlayerLoopSystem loop = PlayerLoop.GetCurrentPlayerLoop();
+        var steps = new System.Collections.Generic.List<PlayerLoopSystem>(loop.subSystemList);
+        steps.Insert(0, new PlayerLoopSystem { type = typeof(UIPause), updateDelegate = AskPage });
+        loop.subSystemList = steps.ToArray();
+        PlayerLoop.SetPlayerLoop(loop);
+    }
+
+    private static void AskPage()
+    {
+        if (GamePageWasHidden() == 0)
+            return;
+        TouchRocket.ForgetFingers();
+        // In the count: the menu again, as Esc. With the menu open: nothing. The cheat panel does not stop it: the menu waits behind.
+        if (instance == null || (instance.isPaused && !instance.counting)
+            || !StrandedInTheDepthsSettings.PauseWhenHiddenOn || !TouchRocket.OnPhoneOrTablet)
+            return;
+        GameDiagnostics.Event("Pause", "The page was hidden", instance);
+        instance.PauseUnpause();
+    }
+#endif
+
+    /// <summary>(#AUTO-PAUSE1) A pause in the very frame of a level change left the next scene frozen, with no menu.</summary>
+    private void OnDestroy()
+    {
+        if (isPaused)
+            Time.timeScale = 1.0f;
+    }
+
     private void Awake()
     {
         instance = this;
+        StartDown();   // (2026-12-26 #WEB-START3) in a browser, a Start that skipped the story and is still held paused the level
         if (pauseScreen != null)
             pauseScreen.transform.SetAsLastSibling();   // (#STRANDED-PAUSEDARK1)
     }
