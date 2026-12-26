@@ -148,6 +148,35 @@ public class StrandedInTheDepthsSettings : ScriptableObject
         + "hidden. The pause and the cheat panel always show it. Live in Play.")]
     public MousePointerMode mousePointer = MousePointerMode.HiddenInBuildsOnly;
 
+    /// <summary>What may vibrate. (2026-12-25 #VIBRATE1)</summary>
+    public enum VibrationMode
+    {
+        [Tooltip("Nothing vibrates.")]
+        Off = 0,
+        [Tooltip("The gamepad only.")]
+        GamepadOnly = 1,
+        [Tooltip("The phone only.")]
+        PhoneOnly = 2,
+        [Tooltip("The gamepad or the phone: the one that is being played with.")]
+        GamepadAndPhone = 3,
+    }
+
+    // (2026-12-25 #TOUCH1 #VIBRATE1) Leo: "segui con Stranded. Tambien Rumble para el joystick, y mandale a la version mobile".
+    [Header("Touch (phone and tablet)")]
+    [Tooltip("On (default) = on a phone or tablet the levels show buttons for the thumbs: turn at the left, the engine at the right, "
+        + "pause at the top left. With a mouse, keys or a gamepad nothing changes: it starts with the first finger on the screen. "
+        + "Off = no buttons. Their places and colours: the prefab Resources/Touch Controls. Live in Play.")]
+    public OnOff touchControls = OnOff.On;
+
+    [Header("Vibration")]
+    [Tooltip("What vibrates with a crash, the landing, a fuel can and the empty tank: the gamepad, the phone, or both (default). Only "
+        + "what is being played with. An iPhone does not let a web page vibrate it. Live in Play.")]
+    public VibrationMode vibration = VibrationMode.GamepadAndPhone;
+    [Tooltip("How strong all the vibrations are: 1 = as made, 0 = nothing. Live in Play.")]
+    [Range(0f, 1f)] public float vibrationStrength = 1f;
+    [Tooltip("The hum of the gamepad while the engine fires, 0 to 1. 0 = no hum; 0.15 (default) = soft. A phone never hums. Live in Play.")]
+    [Range(0f, 1f)] public float engineVibration = 0.15f;
+
     [Header("Screen")]
     [Tooltip("(2026-12-18 #SCREEN-SHAPE1) How the picture fits a screen that is not 16:9 (a 16:10 laptop, 4:3, the 960x600 "
         + "web frame, 21:9). Keep 16x9 Picture = a narrower screen shows the same 16:9 picture with black bars "
@@ -249,6 +278,21 @@ public class StrandedInTheDepthsSettings : ScriptableObject
 
     /// <summary>The volume of the menu sounds (no asset: 0.7).</summary>
     public static float MenuVolume { get { return Current.menuVolume; } }
+
+    /// <summary>The rocket and the pause with fingers (no asset: on).</summary>
+    public static bool TouchControlsOn { get { return Current.touchControls == OnOff.On; } }
+
+    /// <summary>The gamepad vibrates (no asset: yes).</summary>
+    public static bool GamepadVibrationOn { get { return (Current.vibration & VibrationMode.GamepadOnly) != 0; } }
+
+    /// <summary>The phone vibrates (no asset: yes).</summary>
+    public static bool PhoneVibrationOn { get { return (Current.vibration & VibrationMode.PhoneOnly) != 0; } }
+
+    /// <summary>How strong the vibrations are, 0 to 1 (no asset: 1).</summary>
+    public static float VibrationStrength { get { return Mathf.Clamp01(Current.vibrationStrength); } }
+
+    /// <summary>The gamepad's hum while the engine fires, 0 to 1 (no asset: 0.15).</summary>
+    public static float EngineVibration { get { return Mathf.Clamp01(Current.engineVibration); } }
 
     /// <summary>When the mouse pointer hides (no asset: in builds only).</summary>
     public static MousePointerMode MousePointerChoice { get { return Current.mousePointer; } }

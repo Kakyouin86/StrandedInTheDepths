@@ -294,7 +294,7 @@ MonoBehaviour:
   firstButton: {fileID: 907767459}
   keysWait: 0
   hoverSound: {fileID: 8300000, guid: a6fc079986da0a84fa66ed15595af6d6, type: 3}
-  clickSound: {fileID: 8300000, guid: 9dc4152648d58064499b10a9ee32f9db, type: 3}
+  clickSound: {fileID: 8300000, guid: b7e25d10c4a64f3e9d18f0a26c5b7302, type: 3}
 --- !u!114 &248506217
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -799,7 +799,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 2f0cdd32b0271ed41aef8b407b3fa4fd, type: 3}
     m_FontSize: 300
     m_FontStyle: 0
     m_BestFit: 1
@@ -1413,7 +1413,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: v3.0
+  m_Text: v3.01
 --- !u!114 &1312397592
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -17,6 +17,7 @@ using UnityEngine;
 /// (2026-12-24 #STRANDED-SMOOTH1) Settings > Levels > Smooth Motion (On, default): the physics moves the rocket 50 times a
 /// second, and on a 60 or 144 Hz screen it stood still in some frames; now it is also drawn in between (Unity's Interpolate).
 /// For that the turn has to go through the physics: writing the Transform every frame cancels it.
+/// (2026-12-25 #TOUCH1) On a phone or tablet the buttons on the screen fly it too (TouchRocket).
 /// (2026-12-24 #CHEAT-INPUT1) The keys do not fly the rocket while the cheat panel is open, nor the Space that pressed Resume.
 /// </summary>
 public class Movement : MonoBehaviour
@@ -117,7 +118,7 @@ public class Movement : MonoBehaviour
     /// <summary>(#STRANDED-FLYKEYS1) The engine: Space, the up arrow or the gamepad's first button.</summary>
     private static bool ThrustHeld
     {
-        get { return Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.JoystickButton0); }
+        get { return Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.JoystickButton0) || TouchRocket.Engine; }
     }
 
     /// <summary>(#STRANDED-FLYKEYS1) How much to turn: 1 = left at full speed, -1 = right, 0 = nothing. A key is always full
@@ -134,8 +135,8 @@ public class Movement : MonoBehaviour
     void ProcessRotation()
     {
         float amount = StrandedInTheDepthsCheatPanel.BlocksGameInput ? 0f : TurnFrom(
-            Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow),
-            Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow),
+            Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow) || TouchRocket.TurnLeft,
+            Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow) || TouchRocket.TurnRight,
             Input.GetAxisRaw("Horizontal"));
         Turn(amount);
     }

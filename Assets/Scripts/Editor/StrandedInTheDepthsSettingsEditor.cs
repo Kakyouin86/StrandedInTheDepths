@@ -72,6 +72,11 @@ public class StrandedInTheDepthsSettingsEditor : Editor
             case nameof(StrandedInTheDepthsSettings.cheatSoundClips):
                 return s.typedCheatCodes == StrandedInTheDepthsSettings.OnOff.Off
                     || s.cheatSound == StrandedInTheDepthsSettings.CheatSoundMode.Off;
+            case nameof(StrandedInTheDepthsSettings.vibrationStrength):
+                return s.vibration == StrandedInTheDepthsSettings.VibrationMode.Off;
+            case nameof(StrandedInTheDepthsSettings.engineVibration):
+                return s.vibration == StrandedInTheDepthsSettings.VibrationMode.Off
+                    || s.vibration == StrandedInTheDepthsSettings.VibrationMode.PhoneOnly;
             case nameof(StrandedInTheDepthsSettings.outOfLevelMargin):
                 return s.outOfLevel == StrandedInTheDepthsSettings.OutOfLevelRule.Nothing;
             case nameof(StrandedInTheDepthsSettings.socialIconRow):

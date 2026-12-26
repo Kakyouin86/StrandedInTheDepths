@@ -62,6 +62,7 @@ public class FuelSystem : MonoBehaviour
                 if (!emptyLogged)
                 {
                     emptyLogged = true;
+                    StrandedVibration.OutOfFuel();   // (2026-12-25 #VIBRATE1)
                     GameDiagnostics.Event("Fuel", "Out of fuel in " + StrandedScenes.Current, this);
                 }
             }
@@ -128,6 +129,7 @@ public class FuelSystem : MonoBehaviour
         {
             other.enabled = false;
             Destroy(other.gameObject);
+            StrandedVibration.FuelCan();   // (2026-12-25 #VIBRATE1)
             startFuel = Mathf.Min(startFuel + fuelCanAmount, maxFuel);
             emptyLogged = false;
             SetEngine(true);
