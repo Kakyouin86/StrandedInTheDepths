@@ -203,6 +203,7 @@ public class CollisionHandler : MonoBehaviour
         audioSource.Stop();
         audioSource.PlayOneShot(crash);
         crashParticles.Play();
+        StrandedVibration.Crash();   // (2026-12-25 #VIBRATE1)
         GetComponent<SceneMan>().Invoke("ReloadLevel", transitionLevelDelays);
         collisions++;
         GameDiagnostics.Event("Level", "Crash" + (hit.Length > 0 ? " on '" + hit + "'" : "") + " in " + sceneName
@@ -229,6 +230,7 @@ public class CollisionHandler : MonoBehaviour
         audioSource.Stop();
         audioSource.PlayOneShot(success);
         successParticles.Play();
+        StrandedVibration.Landed();   // (2026-12-25 #VIBRATE1)
         if (UIController.instance != null && UIController.instance.levelCompleteText != null)
             UIController.instance.levelCompleteText.SetActive(true);
         GetComponent<SceneMan>().Invoke("LoadNextLevel", transitionLevelDelays);

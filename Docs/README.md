@@ -1,5 +1,7 @@
 # Stranded In The Depths: documentation
 
+**Spanish: the game has no Spanish text.** The Mac readme of the build is neutral (tú), and so is any Spanish added later. Confirmed by Leo, 2026-12-25 (#ES-REGISTER1). The itch.io pages and devlogs stay in Argentine Spanish.
+
 Unity 2020.3.49f1. The project is at the root of the repo.
 
 | Document | What it is |
@@ -29,6 +31,7 @@ Unity 2020.3.49f1. The project is at the root of the repo.
 | [Changelog-2026-12-18-Itch-c.md](Changelog-2026-12-18-Itch-c.md) | itch.io: 7 gameplay screenshots, no menu and no ending; files renumbered to the page order (#ITCH-SHOTS7) |
 | [Changelog-2026-12-18-Arcade-Tall-Font.md](Changelog-2026-12-18-Arcade-Tall-Font.md) | Arcade Tall 6x11: an original tall, outlined arcade bitmap font (TextMeshPro) in the Fonts folder, plus its generator `Tools/arcade_tall_font.py`; nothing uses it yet; the Bitmap Colored shader it needs added (#ARCADE-TALL-FONT1) |
 | [Changelog-2026-12-19-Itch.md](Changelog-2026-12-19-Itch.md) | itch.io: tonight's builds uploaded in place, no devlog (#ITCH-UP9) |
+| [Changelog-2026-12-25.md](Changelog-2026-12-25.md) | The rocket with fingers on a phone, vibration of the gamepad and the phone, web page for phones; the white band of Level 07, the Final Score columns, the font of the title, the new logo, cover and page art, the pause buttons (#LEVEL07-BAND1, #SCORE-ALIGN1, #TITLE-FONT1, #TITLE-ART1, #PAUSE-LOOK1) |
 | [Changelog-2026-12-24.md](Changelog-2026-12-24.md) | Smooth rocket, arrows and gamepad to fly, countdown after the pause, menus with keys and sounds, pause and Final Score fixed, F2 panel, music in memory, tools, fonts, packages, names |
 | [Curation-2026-12-24.md](Curation-2026-12-24.md) | Everything done in 2026, checked one by one; what was added, what does not apply |
 | [Revision-Screen-Shape-2026-12-18.md](Revision-Screen-Shape-2026-12-18.md) | The screen shape in detail, with before/after screenshots (`Screenshots/Screen-Shape-2026-12-18`) |

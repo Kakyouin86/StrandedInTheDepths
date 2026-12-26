@@ -134,7 +134,7 @@ PlayerSettings:
     16:10: 1
     16:9: 1
     Others: 1
-  bundleVersion: 3.0
+  bundleVersion: 3.01
   preloadedAssets: []
   metroInputSource: 0
   wsaTransparentSwapchain: 0
@@ -270,7 +270,7 @@ PlayerSettings:
   - m_BuildTarget: 
     m_Icons:
     - serializedVersion: 2
-      m_Icon: {fileID: 2800000, guid: e83fc254bf6698549b615a7e038fd985, type: 3}
+      m_Icon: {fileID: 2800000, guid: 647653e1a0d241a68a59802848897670, type: 3}
       m_Width: 128
       m_Height: 128
       m_Kind: 0

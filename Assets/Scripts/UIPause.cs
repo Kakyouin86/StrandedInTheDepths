@@ -14,6 +14,7 @@ using UnityEngine.UI;
 /// stopped, so the hands are back on the keys when it goes on. Esc during the count opens the menu again. Restart Level and
 /// Main Menu do not count.
 /// (2026-12-24 #STRANDED-FLYKEYS1) The gamepad's Start button pauses and resumes too.
+/// (2026-12-25 #TOUCH1) The pause button on the screen of a phone pauses (TouchRocket).
 /// </summary>
 public class UIPause : MonoBehaviour
 {
@@ -31,11 +32,26 @@ public class UIPause : MonoBehaviour
     private bool counting;     // Resume was pressed: the number is on the screen, the level still stopped
     private float countLeft;
 
-    // (#STRANDED-FLYKEYS1) Start has another number in a browser and on a Mac.
-#if UNITY_WEBGL || UNITY_STANDALONE_OSX
+    // (#STRANDED-FLYKEYS1) Start has another number on a Mac.
+    // (2026-12-25 #WEB-START2) In a browser no number answered: the page is asked (Plugins/WebGL/GameGamepads.jslib).
+#if UNITY_WEBGL && !UNITY_EDITOR
+    [System.Runtime.InteropServices.DllImport("__Internal")] private static extern int GameGamepadStart();
+    private static bool startHeld;
+
+    private static bool StartDown()
+    {
+        bool before = startHeld;
+        startHeld = GameGamepadStart() != 0;
+        return startHeld && !before;
+    }
+#else
+#if UNITY_STANDALONE_OSX
     private const KeyCode StartButton = KeyCode.JoystickButton9;
 #else
     private const KeyCode StartButton = KeyCode.JoystickButton7;
+#endif
+
+    private static bool StartDown() { return Input.GetKeyDown(StartButton); }
 #endif
 
     private void Awake()
@@ -48,7 +64,8 @@ public class UIPause : MonoBehaviour
     void Update()
     {
         // (#STRANDED-PAUSE1) An Esc meant for the cheat panel (which closes it) is not a pause.
-        if ((Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(StartButton)) && !StrandedInTheDepthsCheatPanel.BlocksGameInput)
+        bool start = StartDown();   // every frame, or a held Start would be missed or counted later
+        if ((Input.GetKeyDown(KeyCode.Escape) || start || TouchRocket.PauseDown) && !StrandedInTheDepthsCheatPanel.BlocksGameInput)
             PauseUnpause();
         else if (counting && !StrandedInTheDepthsCheatPanel.BlocksGameInput)
         {
