@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// (2026-12-25 #TOUCH1) The rocket with fingers, for a phone or tablet that plays the web build. Left thumb: two arrows that turn
-/// it (the thumb slides from one to the other without lifting). Right thumb: the engine, held. Pause at the top left.
+/// it (the thumb slides from one to the other without lifting). Right thumb: the engine, held. Each thumb has its whole side of the screen. Pause at the top left.
 /// Movement and UIPause ask here next to their keys.
 /// <para>With a mouse, keys or a gamepad nothing here does anything: a finger has to touch the screen first (or the game runs on a
 /// phone). Settings > Touch Controls turns it off.</para>
@@ -50,6 +50,7 @@ public class TouchRocket : MonoBehaviour
     private readonly List<int> forgotten = new List<int>();   // (#AUTO-PAUSE1) fingers from before the page was hidden
     private readonly bool[] held = new bool[Jobs];
     private readonly Vector3[] corners = new Vector3[4];
+    private readonly GameTouchFit fit = new GameTouchFit();   // (#TOUCH-EDGES1) the buttons on the black bars of a phone
     private int readFrame = -1;
     private bool pauseDown;
     private bool shown;
@@ -83,7 +84,7 @@ public class TouchRocket : MonoBehaviour
         }
     }
 
-    private static bool FingerSeen { get { return fingerSeen |= Input.touchCount > 0; } }
+    private static bool FingerSeen { get { return fingerSeen |= GameFingers.Count > 0; } }
 
     /// <summary>(#AUTO-PAUSE1) A phone or tablet, not a computer with a touch screen. An iPad says it is a Mac, but no Mac has
     /// fingers on its screen.</summary>
@@ -99,8 +100,8 @@ public class TouchRocket : MonoBehaviour
             return;
         instance.owners.Clear();
         instance.forgotten.Clear();
-        for (int i = 0; i < Input.touchCount; i++)
-            instance.forgotten.Add(Input.GetTouch(i).fingerId);
+        for (int i = 0; i < GameFingers.Count; i++)
+            instance.forgotten.Add(GameFingers.Get(i).fingerId);
     }
 
     /// <summary>(#AUTO-PAUSE1) A forgotten finger that lifted, or came down again, is a finger like any other.</summary>
@@ -109,9 +110,9 @@ public class TouchRocket : MonoBehaviour
         for (int f = forgotten.Count - 1; f >= 0; f--)
         {
             bool stillDown = false;
-            for (int i = 0; i < Input.touchCount; i++)
+            for (int i = 0; i < GameFingers.Count; i++)
             {
-                Touch touch = Input.GetTouch(i);
+                Touch touch = GameFingers.Get(i);
                 stillDown |= touch.fingerId == forgotten[f] && (touch.phase == TouchPhase.Moved || touch.phase == TouchPhase.Stationary);
             }
             if (!stillDown)
@@ -141,6 +142,20 @@ public class TouchRocket : MonoBehaviour
             return false;
         instance.Read();
         return instance.held[(int)job];
+    }
+
+    private void Awake()
+    {
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            // (#TOUCH-BIG1) On the bar of a phone the two arrows would shrink to fit side by side: they stay big, over a bit of the picture.
+            if (buttons[i].job == Job.TurnLeft)
+                fit.Add(buttons[i].area, new Vector2(8f, 250f), 1.05f);
+            else if (buttons[i].job == Job.TurnRight)
+                fit.Add(buttons[i].area, new Vector2(272f, 250f), 1.05f);
+            else
+                fit.Add(buttons[i].area);
+        }
     }
 
     private void Update()
@@ -186,11 +201,12 @@ public class TouchRocket : MonoBehaviour
             Show(on);
         if (!on)
             return;
-        if (Input.touchCount == 0)
+        fit.Keep(GameScreenShape.CurrentRect.x);   // (#TOUCH-EDGES1)
+        if (GameFingers.Count == 0)
             owners.Clear();
-        for (int i = 0; i < Input.touchCount; i++)
+        for (int i = 0; i < GameFingers.Count; i++)
         {
-            Touch touch = Input.GetTouch(i);
+            Touch touch = GameFingers.Get(i);
             if (touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled)
             {
                 owners.Remove(touch.fingerId);
@@ -202,9 +218,10 @@ public class TouchRocket : MonoBehaviour
             if (touch.phase == TouchPhase.Began || !owners.TryGetValue(touch.fingerId, out job))
             {
                 TouchButton first = Nearest(touch.position, fingerReach, false);
-                if (first == null)
+                if (first != null)
+                    job = first.job;
+                else if (!InThumbZone(touch.position, out job))
                     continue;
-                job = first.job;
                 owners[touch.fingerId] = job;
                 pauseDown |= job == Job.Pause && touch.phase == TouchPhase.Began;
             }
@@ -217,6 +234,15 @@ public class TouchRocket : MonoBehaviour
                     held[(int)arrow.job] = true;
             }
         }
+    }
+
+    /// <summary>(2026-12-27 #TOUCH-BIG1) A thumb need not look for its button: anywhere on the left part of the screen turns (the
+    /// nearest arrow), anywhere on the right part is the engine. Not at the top, where the pause is, nor in the middle.</summary>
+    private static bool InThumbZone(Vector2 point, out Job job)
+    {
+        float x = point.x / Screen.width;
+        job = x < 0.5f ? Job.TurnLeft : Job.Engine;
+        return point.y < Screen.height * 0.75f && (x < 0.4f || x > 0.6f);
     }
 
     /// <summary>The nearest button to the point within the reach (canvas units), or the nearest arrow.</summary>

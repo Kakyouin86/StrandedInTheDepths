@@ -83,7 +83,7 @@ public class StrandedVibration : MonoBehaviour
     /// <summary>What was used last.</summary>
     private static void LookAtTheHands()
     {
-        if (Input.touchCount > 0)
+        if (GameFingers.Count > 0)
         {
             device = Device.Fingers;
             return;
