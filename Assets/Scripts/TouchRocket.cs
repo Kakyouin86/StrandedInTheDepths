@@ -148,11 +148,12 @@ public class TouchRocket : MonoBehaviour
     {
         for (int i = 0; i < buttons.Length; i++)
         {
-            // (#TOUCH-BIG1) On the bar of a phone the two arrows would shrink to fit side by side: they stay big, over a bit of the picture.
+            // (#TOUCH-BIG1) On the bar of a phone the two arrows would shrink to fit side by side: they stay big, over a bit of the picture,
+            // and just above the fuel can.
             if (buttons[i].job == Job.TurnLeft)
-                fit.Add(buttons[i].area, new Vector2(8f, 250f), 1.05f);
+                fit.Add(buttons[i].area, new Vector2(8f, 284f), 1.05f);
             else if (buttons[i].job == Job.TurnRight)
-                fit.Add(buttons[i].area, new Vector2(272f, 250f), 1.05f);
+                fit.Add(buttons[i].area, new Vector2(272f, 284f), 1.05f);
             else
                 fit.Add(buttons[i].area);
         }

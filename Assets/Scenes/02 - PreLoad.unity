@@ -1154,4 +1154,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   keysWords: CONTROLS? A, D, SPACE, ARROWS, GAMEPAD.
-  fingersWords: CONTROLS? THE BUTTONS ON THE SCREEN.
+  fingersWords: CONTROLS? THE BUTTONS ON YOUR SCREEN.
