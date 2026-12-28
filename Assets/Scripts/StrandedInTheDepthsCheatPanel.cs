@@ -90,7 +90,7 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
     public static void ToggleNoCrash(string from)
     {
         noCrash = !noCrash;
-        string message = (noCrash ? "No crash ON: hitting a wall or an obstacle does nothing; the landing pad still finishes the level. This Play only."
+        string message = (noCrash ? "No crash On: hitting a wall or an obstacle does nothing; the landing pad still finishes the level. This Play only."
                                   : "No crash off: hitting anything but a pad crashes again.") + " (" + from + ")";
         if (instance != null)
             instance.status = message;
@@ -174,6 +174,7 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
 
     private void LateUpdate()
     {
+        GameOpenPanel.Keep(ref _drawer, this, open, DrawPanel);
         // The panel needs the pointer.
         if (open)
         {
@@ -306,7 +307,10 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
         Debug.Log("[Cheats] Panel closed with " + how + ".");
     }
 
-    private void OnGUI()
+    // (2026-12-28 #GUI-OPEN1) Drawn by a component that is on only while the panel is open: closed, it costs nothing.
+    private GameOpenPanel _drawer;
+
+    private void DrawPanel()
     {
         if (!open)
             return;
@@ -331,11 +335,11 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
 
         GUILayout.BeginArea(new Rect(window.x, window.y, WindowWidth * 2f + 8f, VirtualHeight - window.y));
         GUILayout.BeginHorizontal();
-        DrawPanelBox(string.Format("CHEATS  ({0} / Esc / click outside)", CheatKeyName), DrawWindow);
+        DrawPanelBox(string.Format("Cheats  ({0} / Esc / click outside)", CheatKeyName), DrawWindow);
         if (showScenes)
         {
             GUILayout.Space(8f);
-            DrawPanelBox("GO TO SCENE", DrawScenesWindow);
+            DrawPanelBox("Go to scene", DrawScenesWindow);
         }
         GUILayout.EndHorizontal();
         GUILayout.EndArea();
@@ -556,11 +560,11 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
             case Cheat.NextLevel: return "Next level";
             case Cheat.RestartLevel: return "Restart";
             case Cheat.FinishLevel: return "Finish level";
-            case Cheat.NoCrash: return IsOn(cheat) ? "No crash: ON" : "No crash: off";
-            case Cheat.InfiniteFuel: return IsOn(cheat) ? "Infinite fuel: ON" : "Infinite fuel: off";
+            case Cheat.NoCrash: return IsOn(cheat) ? "No crash: On" : "No crash: off";
+            case Cheat.InfiniteFuel: return IsOn(cheat) ? "Infinite fuel: On" : "Infinite fuel: off";
             case Cheat.Refuel: return "Refuel";
             case Cheat.ResetRun: return "Reset run (times and deaths)";
-            case Cheat.HideUi: return IsOn(cheat) ? "UI: HIDDEN" : "UI: shown";
+            case Cheat.HideUi: return IsOn(cheat) ? "UI: hidden" : "UI: shown";
             default: return cheat.ToString();
         }
     }
@@ -618,7 +622,7 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
                 break;
             case Cheat.InfiniteFuel:
                 infiniteFuel = !infiniteFuel;
-                p.Say(infiniteFuel ? "Infinite fuel ON: the rocket burns nothing. This Play only (Refuel fills an empty tank)."
+                p.Say(infiniteFuel ? "Infinite fuel On: the rocket burns nothing. This Play only (Refuel fills an empty tank)."
                                    : "Infinite fuel off: the rocket burns fuel again.");
                 break;
             case Cheat.Refuel:
@@ -747,8 +751,8 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
             case Cheat.NextLevel: return "Loads the next scene of the build now (after Level 07: the credits). This level's time is not saved.";
             case Cheat.RestartLevel: return "Loads this scene again. The run time and the deaths go on, as after a crash.";
             case Cheat.FinishLevel: return "Finishes the level as if the rocket landed on the pad: its time is saved and the next scene loads. Levels only.";
-            case Cheat.NoCrash: return "ON: walls and obstacles do nothing; the landing pad still finishes the level. The typed code I D D Q D does the same. This Play only.";
-            case Cheat.InfiniteFuel: return "ON: the rocket burns no fuel. This Play only.";
+            case Cheat.NoCrash: return "On: walls and obstacles do nothing; the landing pad still finishes the level. The typed code I D D Q D does the same. This Play only.";
+            case Cheat.InfiniteFuel: return "On: the rocket burns no fuel. This Play only.";
             case Cheat.Refuel: return "Fills the tank now, as the launch pad does (an empty rocket flies again).";
             case Cheat.ResetRun: return "Level times, run time and deaths back to 0, as a new game does. The Final Score shows only what comes after.";
             case Cheat.HideUi: return "Hides the HUD (level, time, fuel) and every menu for clean shots. Click again to show them.";
@@ -912,7 +916,7 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
         }
         if (!firstHeader) GUILayout.Space(8);
         firstHeader = false;
-        GUILayout.Label(label.ToUpperInvariant(), headerStyle);
+        GUILayout.Label(label, headerStyle);
     }
 
     /// <summary>The status line, also written to the log.</summary>

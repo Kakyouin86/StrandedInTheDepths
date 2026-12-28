@@ -8,6 +8,9 @@ using UnityEngine;
 /// already leaves out the part of the screen where a phone has its camera and its round corners.</para>
 /// <para>Buttons at the bottom of a side keep their drawing (one smaller group). Buttons at the top go in rows, from the edge.
 /// With no bars, or bars too thin for a thumb, every button stays where the game drew it.</para>
+/// <para>(2026-12-28 #TOUCH-UPRIGHT1) A phone held upright: the picture is a strip in the middle and there is black above and below.
+/// The buttons go on the black below, the left ones at the left and the right ones at the right, as big as fits without touching
+/// each other; the ones at the top stay at the top. Before, they kept the size of a phone lying down and were drawn over each other.</para>
 /// <para>Shared file: the same, byte for byte, in every game that has it.</para>
 /// </summary>
 public sealed class GameTouchFit
@@ -16,6 +19,8 @@ public sealed class GameTouchFit
     private const float Gap = 14f;            // between the buttons and the picture
     private const float ThinnestBar = 160f;   // a bar under this has no room for a thumb
     private const float Smallest = 0.75f;     // of its drawn size
+    private const float Picture = 9f / 16f;   // upright: the height of the picture, as a part of the width of the screen
+    private const float UprightLow = 0.4f;    // upright: where the spare room of the black below goes; 0 = all of it over the buttons
 
     private sealed class Item
     {
@@ -26,11 +31,21 @@ public sealed class GameTouchFit
         public Vector2 chosenPosition;
         public float chosenScale;
         public float outer;                   // from the edge of the screen to its near side
+        public bool lowered;                  // upright, a top button that goes with the ones at the bottom
+        public Vector2 loweredPosition;
     }
 
     private readonly List<Item> items = new List<Item>();
     private readonly List<Item> group = new List<Item>();
     private RectTransform root;
+
+    /// <summary>The height of the screen, in units, that the buttons were drawn for (a phone lying down).</summary>
+    public float DrawnFor = 1080f;
+    /// <summary>Upright the picture fills the whole screen: the buttons keep their height from the bottom.</summary>
+    public bool FillsUpright;
+    /// <summary>Upright, never bigger than this many times their drawn size.</summary>
+    public float MostUpright = 10f;
+
     private float lastBar = -1f;
     private Vector2 lastSize;
 
@@ -69,6 +84,18 @@ public sealed class GameTouchFit
         item.chosenScale = scaleOnBar;
     }
 
+    /// <summary>Upright, a button of the top goes down with the others, near the thumb: its place from the bottom corner of its side.</summary>
+    public void Lower(RectTransform rect, Vector2 positionFromBottom)
+    {
+        for (int i = 0; i < items.Count; i++)
+        {
+            if (items[i].rect != rect)
+                continue;
+            items[i].lowered = true;
+            items[i].loweredPosition = positionFromBottom;
+        }
+    }
+
     /// <summary>Once a frame. bar = the width of the black at one side, as a part of the width of the screen (0 = none).</summary>
     public void Keep(float bar)
     {
@@ -92,8 +119,15 @@ public sealed class GameTouchFit
             Item item = items[i];
             if (item.rect == null)
                 continue;
+            if (item.lowered)
+                item.rect.anchorMin = item.rect.anchorMax = item.anchor;
             item.rect.anchoredPosition = item.position;
             item.rect.localScale = item.scale;
+        }
+        if (size.y > size.x)
+        {
+            Upright(size);
+            return;
         }
         float room = bar * size.x;
         if (room < ThinnestBar)
@@ -105,6 +139,86 @@ public sealed class GameTouchFit
             Top(side == 1, room);
         }
     }
+
+    // -------------------- UPRIGHT --------------------
+
+    private void Upright(Vector2 size)
+    {
+        // As big as on the same phone lying down, where the short side of the screen is the height the buttons were drawn for.
+        float scale = size.x / DrawnFor;
+        float unit = scale / Picture, edge = Edge * unit;   // a canvas that follows the width has more units on the same screen
+        float below = (size.y - size.x * Picture) * 0.5f - Gap * unit;
+        Rect left = Bounds(false), right = Bounds(true);
+        float wide = left.width + right.width, tall = Mathf.Max(left.height, right.height);
+        scale = Mathf.Min(scale, MostUpright);
+        if (wide > 0f)
+            scale = Mathf.Min(scale, (size.x - edge * 2f - Gap * 2f * unit) / wide);
+        if (tall > 0f && !FillsUpright)
+            scale = Mathf.Min(scale, (below - edge) / tall);
+        for (int i = 0; i < items.Count; i++)
+        {
+            Item item = items[i];
+            if (item.rect == null)
+                continue;
+            if (Mathf.Approximately(item.anchor.x, 0.5f))
+            {
+                item.rect.localScale = item.scale * scale;
+                item.rect.anchoredPosition = item.position * scale;
+                continue;
+            }
+            bool onRight = item.anchor.x > 0.5f;
+            if (!AtBottom(item))
+            {
+                Put(item, onRight, Outer(item.rect, item.position, item.size, onRight) * scale, item.position.y * scale, scale);
+                continue;
+            }
+            Rect box = onRight ? right : left, place = Place(item, onRight);
+            float low = FillsUpright ? box.y
+                : edge + Mathf.Max(0f, below - edge - tall * scale) * UprightLow + (tall - box.height) * scale * 0.5f;
+            if (item.lowered)
+                item.rect.anchorMin = item.rect.anchorMax = new Vector2(item.anchor.x, 0f);
+            Put(item, onRight, edge + (place.x - box.x) * scale, low + (place.y - box.y + item.rect.pivot.y * place.height) * scale,
+                scale * (item.chosen ? item.chosenScale : 1f));
+        }
+    }
+
+    private static bool AtBottom(Item item)
+    {
+        return item.lowered || item.anchor.y <= 0.5f;
+    }
+
+    /// <summary>What a button at the bottom takes: x from its edge of the screen, y from the bottom.</summary>
+    private static Rect Place(Item item, bool right)
+    {
+        Vector2 size = item.chosen ? item.size * item.chosenScale : item.size;
+        Vector2 position = item.lowered ? item.loweredPosition : item.chosen ? item.chosenPosition : item.position;
+        return new Rect(Outer(item.rect, position, size, right), position.y - item.rect.pivot.y * size.y, size.x, size.y);
+    }
+
+    /// <summary>What the buttons at the bottom of a side take together.</summary>
+    private Rect Bounds(bool right)
+    {
+        bool any = false;
+        var all = new Rect(0f, 0f, 0f, 0f);
+        for (int i = 0; i < items.Count; i++)
+        {
+            Item item = items[i];
+            if (item.rect == null || Mathf.Approximately(item.anchor.x, 0.5f) || item.anchor.x > 0.5f != right || !AtBottom(item))
+                continue;
+            Rect place = Place(item, right);
+            all = any ? Rect.MinMaxRect(Mathf.Min(all.xMin, place.xMin), Mathf.Min(all.yMin, place.yMin),
+                Mathf.Max(all.xMax, place.xMax), Mathf.Max(all.yMax, place.yMax)) : place;
+            any = true;
+        }
+        return all;
+    }
+
+    private static float Outer(RectTransform rect, Vector2 position, Vector2 size, bool right)
+    {
+        return right ? -(position.x + (1f - rect.pivot.x) * size.x) : position.x - rect.pivot.x * size.x;
+    }
+
+    // -------------------- LYING DOWN --------------------
 
     private void Collect(bool right, bool top)
     {
@@ -120,8 +234,7 @@ public sealed class GameTouchFit
                 item.rect.localScale = item.scale * item.chosenScale;
                 continue;
             }
-            Vector2 pivot = item.rect.pivot;
-            item.outer = right ? -(item.position.x + (1f - pivot.x) * item.size.x) : item.position.x - pivot.x * item.size.x;
+            item.outer = Outer(item.rect, item.position, item.size, right);
             group.Add(item);
         }
     }

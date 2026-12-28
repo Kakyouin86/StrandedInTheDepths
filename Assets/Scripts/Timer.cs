@@ -32,9 +32,27 @@ public class Timer : MonoBehaviour
         if (!stopTimer)
         {
             timeInLevel += Time.deltaTime;
-            if (UIController.instance != null && UIController.instance.timeInLevelText != null)
-                UIController.instance.timeInLevelText.text = StrandedRun.FormatTime(timeInLevel);
+            // (2026-12-28 #HUD-RATE1) With fingers (a phone) the text changes ten times a second, not on every frame: each change draws the
+            // whole HUD again.
+            if (TouchRocket.InUse && Time.unscaledTime < nextShown)
+                return;
+            nextShown = Time.unscaledTime + 0.1f;
+            Show();
         }
+        else if (!shownLast)
+        {
+            shownLast = true;   // stopped: the exact time stays on the screen
+            Show();
+        }
+    }
+
+    private float nextShown;
+    private bool shownLast;
+
+    private void Show()
+    {
+        if (UIController.instance != null && UIController.instance.timeInLevelText != null)
+            UIController.instance.timeInLevelText.text = StrandedRun.FormatTime(timeInLevel);
     }
 
     public void PlayerPrefLoad()
