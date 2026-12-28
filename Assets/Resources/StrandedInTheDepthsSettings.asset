@@ -22,7 +22,7 @@ MonoBehaviour:
     powerUp: {fileID: 8300000, guid: 38cea31883f74b579df63bd0d2a9729d, type: 3}
     sparkle: {fileID: 8300000, guid: 1c552838e9544603b1d8063723d04c07, type: 3}
     softConfirm: {fileID: 8300000, guid: 7644f61e881b4bfa85ba93323c3a1366, type: 3}
-  menuVolume: 0.7
+  menuVolume: 1
   mousePointer: 2
   touchControls: 1
   pauseWhenHidden: 1

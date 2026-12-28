@@ -2,6 +2,38 @@
 
 The version is the same. Nothing was published.
 
+## Button sounds as clear as the music (#MENU-LOUD1)
+
+- **Why:** measured in the web build, the press of a button came out about 17 dB under the music: it was not heard.
+- **Now:** menu sounds at full volume (they were at 0.7) and the press sounds twice at once, about 9 dB louder. The music is the same.
+- **Where:** `MenuButtons.cs`, and Menu Volume in the settings.
+- **Checked:** the code only: the build with it was not ready. The old sound was measured at -24 dB.
+
+## On a phone the levels fill the screen (#TOUCH-WIDE1)
+
+- **Asked by Leo:** a phone is wider than 16:9, and the levels had black bars at the sides.
+- **Now:** a level played with fingers takes the whole width and shows more of the cave. The buttons go over the picture. The menu, the texts and the score stay 16:9: their backgrounds are pictures of that shape.
+- **On a computer:** as before.
+- **Where:** `SharedToolsProjectRuntime.cs`, `ScreenShape`.
+- **Checked:** the web build at phone size, lying down, with simulated fingers: the level fills the screen, with no black sides.
+
+## A button that changes the arrows for a stick (#TOUCH-STICK1, #TOUCH-SWAP1)
+
+- **Asked by Leo:** to choose, on a phone, between arrows and a stick.
+- **Now:** on a phone or a tablet, in the pause, over Main Menu, the button "Move: D-Pad" or "Move: Stick". A tap changes one for the other at once and the game remembers it. The arrows are what the game starts with.
+- **Before that button** there were two small pictures at the bottom left of the pause. They had no words and nobody could tell what they were for.
+- **The stick:** it turns the ship left and right, more the farther it is pushed. A thumb that lands far from it brings the ring under it, and the ring follows a thumb that goes past it.
+- **On a computer:** nothing changes, the button is not there.
+- **Where:** `GameTouchStick.cs` (the same file in every game that has it), `TouchRocket.cs`, `Movement.cs`, `UIPause.cs`.
+- **Checked:** the web build at phone size, lying down, with simulated fingers: the pause has four buttons, even; Move changes D-Pad for Stick, and the count follows. In an earlier build of today the stick turned the rocket to both sides. **To be seen:** the phone.
+
+## The turn arrows no longer touch the fuel bar (#TOUCH-BIG1)
+
+- **Seen by Leo on his iPhone:** the right arrow covered the top of the fuel bar.
+- **Now:** both arrows are a little higher.
+- **Where:** `TouchRocket.cs`, `Awake`.
+- **Checked:** the web build at phone size, lying down, with simulated fingers: the arrows are over the Fuel bar and do not touch it.
+
 ## The phone held upright: the buttons no longer pile up (#TOUCH-UPRIGHT1)
 
 - **Seen by Leo on his iPhone:** with the phone upright the finger buttons were on top of each other.

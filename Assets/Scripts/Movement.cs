@@ -141,7 +141,7 @@ public class Movement : MonoBehaviour
         float amount = TurnFrom(
             Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow) || TouchRocket.TurnLeft,
             Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow) || TouchRocket.TurnRight,
-            Input.GetAxisRaw("Horizontal"));
+            TouchRocket.StickTurn != 0f ? TouchRocket.StickTurn : Input.GetAxisRaw("Horizontal"));   // (2026-12-28 #TOUCH-STICK1)
         turnWaits = Mathf.Abs(amount) >= 0.5f && (turnWaits || blocked);   // a stick at rest is never exactly at 0
         Turn(blocked || turnWaits ? 0f : amount);
     }

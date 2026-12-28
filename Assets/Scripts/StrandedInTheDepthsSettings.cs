@@ -129,7 +129,7 @@ public class StrandedInTheDepthsSettings : ScriptableObject
     [Header("Menus")]
     [Tooltip("How loud the hover and click sounds of the main menu and the pause are. 0 = silent. Which sounds: the Menu "
         + "Buttons component of each screen. Live in Play.")]
-    [Range(0f, 1f)] public float menuVolume = 0.7f;
+    [Range(0f, 1f)] public float menuVolume = 1f;
 
     /// <summary>When the mouse pointer hides. (2026-12-24 #CURSOR-HIDE1)</summary>
     public enum MousePointerMode

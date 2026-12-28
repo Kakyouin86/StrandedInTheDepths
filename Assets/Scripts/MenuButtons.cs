@@ -135,6 +135,7 @@ public class MenuButtons : MonoBehaviour
         pressHeld = Input.GetButton("Submit");
         Speaker();   // its KeyWatch forgets the key when it comes up
         Play(clickSound);
+        Play(clickSound);   // (2026-12-28 #MENU-LOUD1) twice at once: one alone was lost under the music
     }
 
     /// <summary>One speaker for every scene: the click of a button that changes the scene is heard to its end.</summary>

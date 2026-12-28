@@ -48,5 +48,9 @@ public static class SharedToolsProjectRuntime
 
     // ── Screen shape (GameScreenShape, #SCREEN-SHAPE1) ─────────────────────────────────────────
     /// <summary>How the picture fits a screen that is not 16:9. This game: StrandedInTheDepthsSettings > Screen.</summary>
-    public static GameScreenShape.Mode ScreenShape => StrandedInTheDepthsSettings.ScreenShape;
+    /// <remarks>(2026-12-28 #TOUCH-WIDE1) A level played with fingers: Exact 16x9 becomes Keep 16x9 Picture. A phone is wider than
+    /// 16:9, and the room of the black bars shows more of the cave now. The menu and the texts stay 16:9: their backgrounds are pictures.</remarks>
+    public static GameScreenShape.Mode ScreenShape => StrandedInTheDepthsSettings.ScreenShape == GameScreenShape.Mode.Exact16x9
+        && TouchRocket.InUse && Movement.instance != null
+        ? GameScreenShape.Mode.Keep16x9Picture : StrandedInTheDepthsSettings.ScreenShape;
 }

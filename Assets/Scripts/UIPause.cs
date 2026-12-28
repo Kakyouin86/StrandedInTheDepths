@@ -99,7 +99,44 @@ public class UIPause : MonoBehaviour
         instance = this;
         StartDown();   // (2026-12-26 #WEB-START3) in a browser, a Start that skipped the story and is still held paused the level
         if (pauseScreen != null)
+        {
             pauseScreen.transform.SetAsLastSibling();   // (#STRANDED-PAUSEDARK1)
+            if (TouchRocket.OnPhoneOrTablet)
+                AddMoveButton();
+        }
+    }
+
+    // (2026-12-28 #TOUCH-SWAP1) On a phone or a tablet the pause has one more button, over Main Menu, a copy of it: it changes the
+    // arrows for the stick and says which one is on. The four are closer together than the three.
+    private const float MoveSpacing = 180f;   // 1920 x 1080
+    private Text moveText;
+
+    private void AddMoveButton()
+    {
+        var rows = new System.Collections.Generic.List<RectTransform>();
+        foreach (Transform piece in pauseScreen.transform)
+            if (piece.GetComponent<Button>() != null)
+                rows.Add((RectTransform)piece);
+        if (rows.Count == 0)
+            return;
+        RectTransform last = rows[rows.Count - 1];
+        RectTransform move = Instantiate(last, last.parent);
+        move.name = "Move Button";
+        move.SetSiblingIndex(last.GetSiblingIndex());
+        moveText = move.GetComponentInChildren<Text>(true);
+        Button button = move.GetComponent<Button>();
+        button.onClick = new Button.ButtonClickedEvent();   // not Main Menu's
+        button.onClick.AddListener(() => { GameTouchStick.Swap(); ShowMove(); });
+        rows.Insert(rows.Count - 1, move);
+        for (int i = 0; i < rows.Count; i++)
+            rows[i].anchoredPosition = new Vector2(0f, ((rows.Count - 1) * 0.5f - i) * MoveSpacing);
+        ShowMove();
+    }
+
+    private void ShowMove()
+    {
+        if (moveText != null)
+            moveText.text = GameTouchStick.Chosen ? "Move: Stick" : "Move: D-Pad";
     }
 
     void Update()

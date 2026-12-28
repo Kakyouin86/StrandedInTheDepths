@@ -120,6 +120,40 @@ public class TouchRocket : MonoBehaviour
         }
     }
 
+    // (2026-12-28 #TOUCH-STICK1) A stick instead of the two arrows, if the player chose it in the pause.
+    private readonly GameTouchStick stick = new GameTouchStick();
+    private TouchButton leftArrow, rightArrow;
+
+    /// <summary>-1 (left) to 1 (right): how far the stick is pushed. 0 with the arrows.</summary>
+    public static float StickTurn
+    {
+        get
+        {
+            if (instance == null)
+                return 0f;
+            instance.Read();
+            return instance.stick.Across;
+        }
+    }
+
+    private void KeepStick()
+    {
+        bool on = GameTouchStick.Chosen && leftArrow != null && rightArrow != null;
+        stick.Show(on);
+        if (on)
+            stick.RestOver(leftArrow.area, rightArrow.area);
+        if (leftArrow != null && leftArrow.picture != null)
+            leftArrow.picture.enabled = !on;
+        if (rightArrow != null && rightArrow.picture != null)
+            rightArrow.picture.enabled = !on;
+    }
+
+    private static Sprite PictureOf(TouchButton button)
+    {
+        Image image = button != null ? button.picture as Image : null;
+        return image != null ? image.sprite : null;
+    }
+
     public static bool TurnLeft { get { return IsHeld(Job.TurnLeft); } }
     public static bool TurnRight { get { return IsHeld(Job.TurnRight); } }
     public static bool Engine { get { return IsHeld(Job.Engine); } }
@@ -151,12 +185,18 @@ public class TouchRocket : MonoBehaviour
             // (#TOUCH-BIG1) On the bar of a phone the two arrows would shrink to fit side by side: they stay big, over a bit of the picture,
             // and just above the fuel can.
             if (buttons[i].job == Job.TurnLeft)
-                fit.Add(buttons[i].area, new Vector2(8f, 284f), 1.05f);
+                fit.Add(buttons[i].area, new Vector2(8f, 324f), 1.05f);
             else if (buttons[i].job == Job.TurnRight)
-                fit.Add(buttons[i].area, new Vector2(272f, 284f), 1.05f);
+                fit.Add(buttons[i].area, new Vector2(272f, 324f), 1.05f);
             else
                 fit.Add(buttons[i].area);
+            if (buttons[i].job == Job.TurnLeft)
+                leftArrow = buttons[i];
+            else if (buttons[i].job == Job.TurnRight)
+                rightArrow = buttons[i];
         }
+        if (buttonsRoot != null)
+            stick.Build(buttonsRoot.transform);
     }
 
     private void Update()
@@ -164,6 +204,7 @@ public class TouchRocket : MonoBehaviour
         Read();
         if (!shown)
             return;
+        stick.Paint(restColor, pressedColor);
         for (int i = 0; i < buttons.Length; i++)
             if (buttons[i].picture != null)
                 buttons[i].picture.color = held[(int)buttons[i].job] ? pressedColor : restColor;
@@ -183,7 +224,10 @@ public class TouchRocket : MonoBehaviour
         if (buttonsRoot != null && buttonsRoot.activeSelf != on)
             buttonsRoot.SetActive(on);
         if (!on)
+        {
             owners.Clear();
+            stick.Release();
+        }
     }
 
     /// <summary>Once a frame: which buttons have a finger on them.</summary>
@@ -203,6 +247,7 @@ public class TouchRocket : MonoBehaviour
         if (!on)
             return;
         fit.Keep(GameScreenShape.CurrentRect.x);   // (#TOUCH-EDGES1)
+        KeepStick();
         if (GameFingers.Count == 0)
             owners.Clear();
         for (int i = 0; i < GameFingers.Count; i++)
@@ -228,6 +273,8 @@ public class TouchRocket : MonoBehaviour
             }
             if (job == Job.Engine)
                 held[(int)Job.Engine] = true;   // a thumb drifts without looking: the engine stays on until it lifts
+            else if (job != Job.Pause && GameTouchStick.Chosen)
+                stick.Follow(touch.fingerId, touch.position);
             else if (job != Job.Pause)
             {
                 TouchButton arrow = Nearest(touch.position, float.MaxValue, true);
@@ -235,6 +282,7 @@ public class TouchRocket : MonoBehaviour
                     held[(int)arrow.job] = true;
             }
         }
+        stick.EndOfFingers();
     }
 
     /// <summary>(2026-12-27 #TOUCH-BIG1) A thumb need not look for its button: anywhere on the left part of the screen turns (the
