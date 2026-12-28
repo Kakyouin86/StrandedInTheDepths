@@ -7,7 +7,7 @@ The version is the same. Nothing was published.
 - **Why:** measured in the web build, the press of a button came out about 17 dB under the music: it was not heard.
 - **Now:** menu sounds at full volume (they were at 0.7) and the press sounds twice at once, about 9 dB louder. The music is the same.
 - **Where:** `MenuButtons.cs`, and Menu Volume in the settings.
-- **Checked:** the code only: the build with it was not ready. The old sound was measured at -24 dB.
+- **Checked:** the web build: a press is two copies at -21 dB, with the music at -8; before it was one at -24. Not heard by ear.
 
 ## On a phone the levels fill the screen (#TOUCH-WIDE1)
 
@@ -20,7 +20,7 @@ The version is the same. Nothing was published.
 ## A button that changes the arrows for a stick (#TOUCH-STICK1, #TOUCH-SWAP1)
 
 - **Asked by Leo:** to choose, on a phone, between arrows and a stick.
-- **Now:** on a phone or a tablet, in the pause, over Main Menu, the button "Move: D-Pad" or "Move: Stick". A tap changes one for the other at once and the game remembers it. The arrows are what the game starts with.
+- **Now:** on a phone or a tablet, in the pause, over Main Menu, the button "Move: D-Pad" or "Move: Stick". A tap changes one for the other at once and the game remembers it. The game starts with the stick (#TOUCH-STICK2); who already chose keeps the choice. Checked in the web build at phone size, with simulated fingers: the stick is there from the start, one finger flies and another turns.
 - **Before that button** there were two small pictures at the bottom left of the pause. They had no words and nobody could tell what they were for.
 - **The stick:** it turns the ship left and right, more the farther it is pushed. A thumb that lands far from it brings the ring under it, and the ring follows a thumb that goes past it.
 - **On a computer:** nothing changes, the button is not there.
