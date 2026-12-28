@@ -560,8 +560,8 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
             case Cheat.NextLevel: return "Next level";
             case Cheat.RestartLevel: return "Restart";
             case Cheat.FinishLevel: return "Finish level";
-            case Cheat.NoCrash: return IsOn(cheat) ? "No crash: On" : "No crash: off";
-            case Cheat.InfiniteFuel: return IsOn(cheat) ? "Infinite fuel: On" : "Infinite fuel: off";
+            case Cheat.NoCrash: return IsOn(cheat) ? "No crash: On" : "No crash: Off";
+            case Cheat.InfiniteFuel: return IsOn(cheat) ? "Infinite fuel: On" : "Infinite fuel: Off";
             case Cheat.Refuel: return "Refuel";
             case Cheat.ResetRun: return "Reset run (times and deaths)";
             case Cheat.HideUi: return IsOn(cheat) ? "UI: hidden" : "UI: shown";
