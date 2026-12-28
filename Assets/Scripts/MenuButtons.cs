@@ -56,6 +56,9 @@ public class MenuButtons : MonoBehaviour
         GetComponentsInChildren(true, buttons);
         for (int i = 0; i < buttons.Count; i++)
         {
+            // (2026-12-28 #MENU-PRESS1, #MENU-BLINK1) A press is seen before it does its action; a button that goes to another
+            // scene blinks while its sound lasts. The sound is heard at once: its listener goes after Hold.
+            GameButtonPress.Hold(buttons[i], clickSound != null ? clickSound.length : 0f, "StartGame", "QuitGame", "RestartLevel", "MainMenu");
             buttons[i].onClick.AddListener(Pressed);
             if (buttons[i].navigation.mode != Navigation.Mode.None)
                 buttons[i].gameObject.AddComponent<Relay>().menu = this;
@@ -136,6 +139,12 @@ public class MenuButtons : MonoBehaviour
         Speaker();   // its KeyWatch forgets the key when it comes up
         Play(clickSound);
         Play(clickSound);   // (2026-12-28 #MENU-LOUD1) twice at once: one alone was lost under the music
+    }
+
+    /// <summary>(2026-12-28 #PAUSE-SOUND1) The pause opens, or closes with its key. The sounds are in the settings.</summary>
+    public static void PauseSound(bool opens)
+    {
+        Play(opens ? StrandedInTheDepthsSettings.Current.pauseOpenSound : StrandedInTheDepthsSettings.Current.pauseCloseSound);
     }
 
     /// <summary>One speaker for every scene: the click of a button that changes the scene is heard to its end.</summary>

@@ -144,7 +144,10 @@ public class UIPause : MonoBehaviour
         // (#STRANDED-PAUSE1) An Esc meant for the cheat panel (which closes it) is not a pause.
         bool start = StartDown();   // every frame, or a held Start would be missed or counted later
         if ((Input.GetKeyDown(KeyCode.Escape) || start || TouchRocket.PauseDown) && !StrandedInTheDepthsCheatPanel.BlocksGameInput)
+        {
+            MenuButtons.PauseSound(!isPaused || counting);
             PauseUnpause();
+        }
         else if (counting && !StrandedInTheDepthsCheatPanel.BlocksGameInput)
         {
             // Never a jump after a long frame. The cheat panel, while open, holds the count.

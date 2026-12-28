@@ -63,3 +63,5 @@ MonoBehaviour:
     spacing: 31.7
     size: 1
   editModeBlackScreens: 0
+  pauseOpenSound: {fileID: 8300000, guid: b6ae64ef699af05042ccd2975699bec9, type: 3}
+  pauseCloseSound: {fileID: 8300000, guid: e586d75ca123371d95ea1428dd35a1f1, type: 3}

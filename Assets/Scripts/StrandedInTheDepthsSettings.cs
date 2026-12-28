@@ -130,6 +130,11 @@ public class StrandedInTheDepthsSettings : ScriptableObject
     [Tooltip("How loud the hover and click sounds of the main menu and the pause are. 0 = silent. Which sounds: the Menu "
         + "Buttons component of each screen. Live in Play.")]
     [Range(0f, 1f)] public float menuVolume = 1f;
+    // (2026-12-28 #PAUSE-SOUND1)
+    [Tooltip("Played when the pause opens, at the volume of the other menu sounds. Empty = silent. Live in Play.")]
+    public AudioClip pauseOpenSound;
+    [Tooltip("Played when the pause closes with its key (the button Resume has its own sound). Empty = silent. Live in Play.")]
+    public AudioClip pauseCloseSound;
 
     /// <summary>When the mouse pointer hides. (2026-12-24 #CURSOR-HIDE1)</summary>
     public enum MousePointerMode
