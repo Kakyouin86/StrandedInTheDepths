@@ -97,3 +97,10 @@ The version is the same. Nothing was published.
 - **To change it:** the times are at the top of `GameButtonPress.cs`.
 - **Where:** `GameButtonPress.cs`.
 - **Checked:** by a script in a copy, with the keys and with a click held for 1 second: every button of the main menu and the pause. Not on a real phone.
+
+## The public texts, up to date (#DEVLOG-UPDATE1)
+
+- **What:** Devlog 02, in Spanish and English. Not posted.
+- **Now they tell:** the stick and the full screen on a phone, the buttons that blink and the sound of the pause.
+- **Where:** `Marketing/`.
+- **Checked:** each line against the sections of this file. The texts wait for the next builds.
