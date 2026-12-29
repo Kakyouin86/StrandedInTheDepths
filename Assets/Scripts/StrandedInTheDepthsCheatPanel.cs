@@ -174,7 +174,7 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
 
     private void LateUpdate()
     {
-        GameOpenPanel.Keep(ref _drawer, this, open, DrawPanel);
+        GameOpenPanel.Keep(ref _drawer, this, open, _draw ?? (_draw = DrawPanel));
         // The panel needs the pointer.
         if (open)
         {
@@ -309,6 +309,7 @@ public class StrandedInTheDepthsCheatPanel : MonoBehaviour
 
     // (2026-12-28 #GUI-OPEN1) Drawn by a component that is on only while the panel is open: closed, it costs nothing.
     private GameOpenPanel _drawer;
+    private System.Action _draw;   // kept: made again on every frame, it was garbage
 
     private void DrawPanel()
     {

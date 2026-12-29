@@ -33,7 +33,7 @@ From the first try on a real iPhone. The version is the same. Nothing was publis
 
 ## Less work for the phone in the dust storm (#DUST-SORT1)
 
-- **Now:** the grains of the dust storm are no longer put in order of distance in every frame.
+- **Now:** the grains of the dust storm are no longer put in order of distance in every frame. **Since 2026-12-29 only on a phone (#DUST-SORT2, `TouchRocket.cs`);** the scenes are as before.
 - **Where:** Level 03 to Level 07, Particle System Dust Storm > Renderer > Sort Mode: None (it was By Distance).
 - **Checked:** photos of Level 07 before and after: the same.
 
@@ -46,7 +46,7 @@ From the first try on a real iPhone. The version is the same. Nothing was publis
 ## Less work for the phone, the same in every game (#DIAG-PHONE1, #STUTTER-CAP1)
 
 - **Diagnostics:** the [Diag] lines are no longer written in the browser of a phone, where nobody can read them and each one costs time. The Editor, the PC, the Mac and the web page on a computer keep them all. Errors are written everywhere.
-- **After a stutter:** the game catches up 0.1 s at most (it was 0.33 s). One long frame no longer brings a second one behind it, with up to 16 steps of physics in it.
+- **After a stutter:** the game catches up 0.1 s at most (it was 0.33 s). One long frame no longer brings a second one behind it, with up to 16 steps of physics in it. **Since 2026-12-29 only on a phone (#STUTTER-CAP2):** `GamePhonePace.cs`; the Project Settings are the ones of always.
 - **Where:** `GameDiagnosticsSettings.cs` (the same file in every project) and Project Settings > Time > Maximum Allowed Timestep.
 
 ## The texts of the tap screen, in the phone's language (#WEB-DESKTOP1, #WEB-LANG1)

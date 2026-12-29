@@ -70,9 +70,9 @@ public class FuelSystem : MonoBehaviour
         }
 
         // (#STRANDED-FUEL1) The icon moves toward the share of the tank every frame, so it settles after a refill too.
-        // (2026-12-28 #HUD-RATE1) Drawn only when it moved enough to be seen: each change draws the whole HUD again.
+        // (2026-12-28 #HUD-RATE1) On a phone it is drawn only when it moved enough to be seen: each change draws the whole HUD again.
         gauge = Mathf.Lerp(gauge, Share(), Time.deltaTime * speedGauge);
-        if (visualFuelGauge != null && Mathf.Abs(visualFuelGauge.fillAmount - gauge) >= 0.004f)
+        if (visualFuelGauge != null && (!TouchRocket.OnPhoneOrTablet || Mathf.Abs(visualFuelGauge.fillAmount - gauge) >= 0.004f))
             visualFuelGauge.fillAmount = gauge;
     }
 
@@ -147,7 +147,7 @@ public class FuelSystem : MonoBehaviour
         if (startFuel <= 0)
             startFuel = 0;
         if (fuelIndicatorSld != null)
-            if (startFuel <= 0f || Mathf.Abs(fuelIndicatorSld.value - startFuel) >= maxFuel * 0.004f)   // (#HUD-RATE1)
+            if (startFuel <= 0f || !TouchRocket.OnPhoneOrTablet || Mathf.Abs(fuelIndicatorSld.value - startFuel) >= maxFuel * 0.004f)   // (#HUD-RATE1)
                 fuelIndicatorSld.value = startFuel;
         if (fuelIndicatorTxt != null)
             fuelIndicatorTxt.text = startFuel <= 0 ? "Out of fuel!" : "Fuel left: " + startFuel.ToString("0") + "%";

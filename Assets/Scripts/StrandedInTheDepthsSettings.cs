@@ -67,9 +67,13 @@ public class StrandedInTheDepthsSettings : ScriptableObject
     [System.Serializable]
     public class CheatSoundClips
     {
+        [Tooltip("The sound of the choice Secret Chime.")]
         public AudioClip secretChime;
+        [Tooltip("The sound of the choice Power Up.")]
         public AudioClip powerUp;
+        [Tooltip("The sound of the choice Sparkle.")]
         public AudioClip sparkle;
+        [Tooltip("The sound of the choice Soft Confirm.")]
         public AudioClip softConfirm;
 
         /// <summary>The file of a choice; null for Off or an empty slot.</summary>
@@ -168,7 +172,7 @@ public class StrandedInTheDepthsSettings : ScriptableObject
 
     // (2026-12-25 #TOUCH1 #VIBRATE1) Leo: "segui con Stranded. Tambien Rumble para el joystick, y mandale a la version mobile".
     [Header("Touch (phone and tablet)")]
-    [Tooltip("On (default) = on a phone or tablet the levels show buttons for the thumbs: turn at the left, the engine at the right, "
+    [Tooltip("On (default) = on a phone or tablet the levels show buttons for the thumbs: turn at the left (a stick or arrows, the pause changes one for the other), the engine at the right, "
         + "pause at the top left. With a mouse, keys or a gamepad nothing changes: it starts with the first finger on the screen. "
         + "Off = no buttons. Their places and colours: the prefab Resources/Touch Controls. Live in Play.")]
     public OnOff touchControls = OnOff.On;
@@ -198,7 +202,7 @@ public class StrandedInTheDepthsSettings : ScriptableObject
     // Scene on the logo scene, which was on).
     [Header("Osaka Studios logo")]
     [Tooltip("How the Osaka Studios logo can be skipped. Key Button Or Click (default, as before) = any key, joystick button "
-        + "or mouse click. Key Or Button Only = clicks do not skip. No Skip = it always plays to the end. The Cheat Panel Key "
+        + "or mouse click, and one tap on a phone. Key Or Button Only = clicks do not skip. No Skip = it always plays to the end. The Cheat Panel Key "
         + "and clicks on the cheat panel never skip it. Live in Play.")]
     public OsakaStudios.SkipMode osakaStudiosSkip = OsakaStudios.SkipMode.KeyButtonOrClick;
 

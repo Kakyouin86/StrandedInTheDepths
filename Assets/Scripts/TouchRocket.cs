@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
@@ -51,6 +52,7 @@ public class TouchRocket : MonoBehaviour
     private readonly bool[] held = new bool[Jobs];
     private readonly Vector3[] corners = new Vector3[4];
     private readonly GameTouchFit fit = new GameTouchFit();   // (#TOUCH-EDGES1) the buttons on the black bars of a phone
+    private const string DustName = "Particle System Dust Storm";
     private int readFrame = -1;
     private bool pauseDown;
     private bool shown;
@@ -72,6 +74,19 @@ public class TouchRocket : MonoBehaviour
         instance.name = PrefabName;
         DontDestroyOnLoad(instance.gameObject);
         instance.Show(false);
+        SceneManager.sceneLoaded += (scene, mode) => RestDust(scene);
+    }
+
+    // (2026-12-29 #DUST-SORT2) A phone does not put the grains of the dust storm in order of distance in every frame: the picture is
+    // the same. A computer does, as always.
+    private static void RestDust(Scene scene)
+    {
+        if (!OnPhoneOrTablet)
+            return;
+        foreach (GameObject root in scene.GetRootGameObjects())
+            foreach (ParticleSystemRenderer dust in root.GetComponentsInChildren<ParticleSystemRenderer>(true))
+                if (dust.name == DustName)
+                    dust.sortMode = ParticleSystemSortMode.None;
     }
 
     /// <summary>The game is played with fingers: it runs on a phone or tablet, or a finger has touched the screen.</summary>

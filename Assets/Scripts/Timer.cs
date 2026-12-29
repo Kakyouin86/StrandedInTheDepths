@@ -32,9 +32,9 @@ public class Timer : MonoBehaviour
         if (!stopTimer)
         {
             timeInLevel += Time.deltaTime;
-            // (2026-12-28 #HUD-RATE1) With fingers (a phone) the text changes ten times a second, not on every frame: each change draws the
+            // (2026-12-28 #HUD-RATE1) On a phone the text changes ten times a second, not on every frame: each change draws the
             // whole HUD again.
-            if (TouchRocket.InUse && Time.unscaledTime < nextShown)
+            if (TouchRocket.OnPhoneOrTablet && Time.unscaledTime < nextShown)
                 return;
             nextShown = Time.unscaledTime + 0.1f;
             Show();
