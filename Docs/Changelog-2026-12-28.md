@@ -89,3 +89,11 @@ The version is the same. Nothing was published.
 - **To change it:** the times are at the top of `GameButtonPress.cs`.
 - **Where:** `GameButtonPress.cs` (new), `MenuButtons.cs`, `UIPause.cs`, `StrandedInTheDepthsSettings.cs`.
 - **Checked:** by a script in a copy, every button of the main menu and the pause: the sound at the press, the look, the time and the scene it goes to. Not on a real phone.
+
+## Every button of the menus blinks, always (#MENU-BLINK2)
+
+- **Asked by Leo:** some buttons blinked and others only looked pressed. If it blinks, it always blinks.
+- **Now:** every button of the main menu and the pause. The ones that stay in the menu blink for 0.35 seconds and then act. The ones that leave go on while their sound lasts, as before.
+- **To change it:** the times are at the top of `GameButtonPress.cs`.
+- **Where:** `GameButtonPress.cs`.
+- **Checked:** by a script in a copy, with the keys and with a click held for 1 second: every button of the main menu and the pause. Not on a real phone.
