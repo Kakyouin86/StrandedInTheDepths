@@ -126,7 +126,7 @@ public class UIPause : MonoBehaviour
         moveText = move.GetComponentInChildren<Text>(true);
         Button button = move.GetComponent<Button>();
         button.onClick = new Button.ButtonClickedEvent();   // not Main Menu's
-        button.onClick.AddListener(() => { GameTouchStick.Swap(); ShowMove(); });
+        button.onClick.AddListener(() => { GameTouchStick.Swap(); ShowMove(); GameButtonPress.Blink(button); });   // (2026-12-29 #MENU-BLINK3) it blinks as the others
         rows.Insert(rows.Count - 1, move);
         for (int i = 0; i < rows.Count; i++)
             rows[i].anchoredPosition = new Vector2(0f, ((rows.Count - 1) * 0.5f - i) * MoveSpacing);
