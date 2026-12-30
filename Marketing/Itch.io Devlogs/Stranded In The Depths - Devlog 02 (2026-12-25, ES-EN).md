@@ -38,8 +38,8 @@ Controles
 En todos lados
 - El cohete se mueve suave en cualquier monitor.
 - Una cuenta de un segundo al volver de la pausa.
-- Los menús andan con teclas y joystick, y tienen sonidos.
-- Los botones de los menús titilan al apretarlos, y su sonido se llega a escuchar antes de cambiar de pantalla.
+- Los menús andan con teclas y joystick y tienen sonidos.
+- Los botones de los menús titilan al apretarlos y su sonido se llega a escuchar antes de cambiar de pantalla.
 - La pausa suena al abrirla y al cerrarla.
 - La tabla final se ve completa y con las columnas alineadas.
 - El último nivel arranca sin la franja blanca que tapaba el cohete.
@@ -69,8 +69,8 @@ Controls
 Everywhere
 - The rocket moves smoothly on any monitor.
 - A one second countdown when you come back from the pause.
-- Menus work with keys and gamepad, and have sounds.
-- Menu buttons blink when you press them, and you get to hear their sound before the screen changes.
+- Menus work with keys and gamepad and have sounds.
+- Menu buttons blink when you press them and you get to hear their sound before the screen changes.
 - The pause has a sound when it opens and when it closes.
 - The final score table shows complete, with its columns lined up.
 - The last level starts without the white band that covered the rocket.
