@@ -6,7 +6,7 @@ The old v2.0 files deleted from itch.io; the two old 16:10 screenshots deleted (
 ```
 
 ### Description
-Leo, 2026-12-18, on the itch report: "Podriamos sacar el WIP sin duda", "[la captura 02] hay que editarla tonce", "Stranded y Afro borralos. Al pedo los viejos. Por qué querria algo viejo???".
+Leo, 2026-12-18, on the itch report: "Podriamos sacar el WIP sin duda", "[la captura 02] hay que editarla tonce", "[...] borralos. Al pedo los viejos. Por qué querria algo viejo???".
 
 - **itch.io:** the four hidden v2.0 uploads (Windows, Mac, Linux, and the web one, "Stranded In The Depths v2.0 (HTML).zip") are **deleted**, so only v3.0 is left (the web one still played in the browser). Deleted uploads cannot come back.
 - **Old screenshots:** "Screenshot 02 / 03 (Not Used)" (the 16:10 ones that were on the page until today) are deleted here and in the marketing backup (they stay in git history).

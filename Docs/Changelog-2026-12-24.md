@@ -77,7 +77,7 @@ Everything done in this game in 2026, checked again, and what applies or not: [C
 
 **Spanish of the Mac readme (#ES-NEUTRAL1).** Neutral (tú); it was Argentine. The game itself has no Spanish text.
 
-**Fonts (#FONTS-EVEN1).** Four new ones in `Assets/Fonts/Not Used`, with their shared GUIDs: Nintendo NES Font v2, Racer X Arcade, Racer X Big v2, Racer X Upright. The other 112 were already the same files.
+**Fonts (#FONTS-EVEN1).** Four new ones in `Assets/Fonts/Not Used`, with their shared GUIDs: Nintendo NES Font v2, display font Arcade, display font Big v2, display font Upright. The other 112 were already the same files.
 
 **Kanit fonts (#FONT-WARN1).** The 18 Kanit files, none of them used, go from Character "Dynamic" to "ASCII default set": fewer yellow "scheduled for reimport" warnings when Unity switches to Web and back.
 
