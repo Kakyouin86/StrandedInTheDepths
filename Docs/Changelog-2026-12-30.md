@@ -54,3 +54,12 @@ Leo, 2026-12-30: Chrome on Android with "Desktop site" ticked. "Arreglá si hay 
 4. **A computer with a touch screen** gets the finger buttons, always with the stick: the Move button is only for phones and tablets.
 5. **TAP TO PLAY and its lines (desktop first, 65 MB) show only if the sound is asleep** a quarter of a second after the page opens. A phone whose browser already lets the page sound goes straight to the loading.
 6. The fuel text makes a new text every frame while the engine fires; `GameVibrationPhoneCan` and `GameVibrationStop` of the browser file are used by nothing.
+
+## The touch stick no longer flips when another finger comes down (#STICK-JUMP1)
+
+Found in a phone play test (with a log of every finger): holding the stick to the right while tapping a button with the other thumb, the player sometimes walked the other way.
+
+- **Why:** when the other finger comes down or lifts, the phone's browser can give the stick's finger, for one frame, the other finger's place (far to the side). The ring followed it there; when the finger was read back in its place, the ring was dragged back past it, so the stick pushed the opposite way until the thumb moved one more ring width.
+- **Now:** a reading more than 2.5 ring radii from the last one is skipped, unless the finger stays there 3 frames (a real fast slide is still taken).
+- **Where:** `Assets/Scripts/GameTouchStick.cs` (`Follow`), the same file in every game with the touch stick.
+- **Checked:** by reading; to be seen on the phone.
