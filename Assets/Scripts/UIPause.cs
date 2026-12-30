@@ -32,6 +32,8 @@ public class UIPause : MonoBehaviour
     [Tooltip("Read-out (Play): the game is paused (the countdown too).")]
     public bool isPaused;
 
+    /// <summary>(2026-12-30 #RESUME-TOUCH1) The count after the pause runs: the finger buttons are already back.</summary>
+    public bool IsCounting { get { return counting; } }
     private bool counting;     // Resume was pressed: the number is on the screen, the level still stopped
     private float countLeft;
 

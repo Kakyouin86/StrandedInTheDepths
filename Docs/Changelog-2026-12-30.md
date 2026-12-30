@@ -1,0 +1,56 @@
+# Changelog 2026-12-30: the phone work read again, line by line
+
+The version is the same. Nothing was published. Asked by Leo: "revisa todo lo que hicimos en mobile... sin bugs, ni escapes, todo bien documentado".
+
+## What was read (#REVIEW-PHONE1)
+
+Every line of the finger buttons, the stick, the vibration, the pause, the page of the web build and its browser files, and every note about them. No crash, no button that stays pressed and no screen without a way out for a player with only fingers was found. What was found is below.
+
+## A browser that refuses the sound still loads the game
+
+- **Before:** on a phone the page makes the sound output before anything else. If the browser refused it, the page stopped there: black, no TAP TO PLAY, no game.
+- **Now:** the refusal is caught and the game loads (without sound, as that browser wants).
+- **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`.
+- **Checked:** the script of the page has no syntax error. A browser that refuses was not at hand.
+
+## The list of fingers of the page does not grow
+
+- **Before:** each tap stayed in the page's list until the game asked for the fingers. Where nobody asks (a scene that reads none, Touch Controls off) the list grew with every tap, and an old tap could be told later as a new one.
+- **Now:** past 24 waiting, the ones already lifted are dropped.
+- **Where:** `Assets/Plugins/WebGL/GameFingers.jslib`.
+
+## Gamepads the page may not ask for
+
+- A frame that is not allowed to ask the browser for gamepads now gives "none"; before, the error went into the game.
+- **Where:** `Assets/Plugins/WebGL/GameGamepads.jslib`.
+
+## Notes corrected
+
+- `README.md`: with fingers the turn is a stick by default (the two arrows are chosen in the pause, Move), and Menu Volume is 1, not 0.7.
+
+## The finger buttons are back as the count after the pause starts (#RESUME-TOUCH1)
+
+Leo, 2026-12-30: in the count after the pause "no saben dónde apretar".
+
+- **Before:** the finger buttons stayed hidden until the count reached zero, and came back as the game moved again.
+- **Now:** they are on the screen from the first moment of the count. The game is still stopped; the pause button, during the count, opens the menu again as before.
+- **Where:** ``TouchRocket.cs` (`Wanted`), `UIPause.cs` (`IsCounting`)`.
+- **Checked:** by reading and by compiling. Not on a phone.
+
+## A phone that says it is a computer is still a phone (#DESKTOP-SITE1)
+
+Leo, 2026-12-30: Chrome on Android with "Desktop site" ticked. "Arreglá si hay que arreglar", the same in every game.
+
+- **Before:** with "Desktop site" ticked, Chrome on Android says it is a computer (an iPad says so always). The page had two answers: the tap to play and the full screen button asked the touch screen and came; the phone picture, the loading bar and the sound care asked the browser's name and did not. The game (`Application.isMobilePlatform`) only heard the browser's name: no buttons on the screen until a finger touched the game, and everything else for phones (pause when the page hides, the phone pace, the texts for fingers) stayed off, on an iPad only half on.
+- **Now:** one answer, asked once in the page (`fingerDevice`): the browser says phone or tablet, or it is an iPad, or it has a touch screen and its main pointer is a finger (`pointer: coarse`). Every part of the page reads it, and before the game starts it is handed to Unity, so `Application.isMobilePlatform` says the same in every script: such a phone or tablet plays as the same one without the tick. A computer with mouse and keys sees no change, a laptop with a touch screen and a mouse is still a computer. The rules for the iPhone alone (no full screen button, the silent mode line) are as they were.
+- **Where:** `Assets/WebGLTemplates/Itch Embed/index.html` (`fingerDevice`, `window.gameFingerDevice`), `Assets/Plugins/WebGL/GamePageHidden.jslib` (`GamePageWasHidden__postset`, `phone`). No C# changed.
+- **Checked:** by reading (the page's script parses; Unity's own `SystemInfo.js` and loader of this version read to see where `isMobilePlatform` comes from). Not built, not on a phone: to try on Android with "Desktop site" ticked and on an iPad.
+
+## Known, left as it is (for Leo to decide)
+
+1. **The "higher, bigger arrows" of 2026-12-28 are not used on a phone lying down.** Since the levels use the whole width (#TOUCH-WIDE1) the buttons take the places of the prefab (arrows at y 310, size 1), not the ones chosen in `TouchRocket.Awake` (y 324, size 1.05). Whether they touch the fuel bar there has to be seen on a phone.
+2. **A thumb kept on the engine while the page is hidden, with Pause When Hidden off:** if it moves on return it counts as a new finger and the engine fires. With the setting on (the default) the pause is open by then.
+3. **The Move button of the pause is the only one without the wait of 0.35 s:** a phone that gave one tap twice would leave the choice as it was. Not seen.
+4. **A computer with a touch screen** gets the finger buttons, always with the stick: the Move button is only for phones and tablets.
+5. **TAP TO PLAY and its lines (desktop first, 65 MB) show only if the sound is asleep** a quarter of a second after the page opens. A phone whose browser already lets the page sound goes straight to the loading.
+6. The fuel text makes a new text every frame while the engine fires; `GameVibrationPhoneCan` and `GameVibrationStop` of the browser file are used by nothing.

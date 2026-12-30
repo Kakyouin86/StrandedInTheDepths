@@ -8,6 +8,8 @@
 
 **Where every line comes from:** `Docs/`: Changelog-2026-12-24.md, Changelog-2026-12-25.md, Changelog-2026-12-26.md, Changelog-2026-12-28.md. Left out on purpose (tools, not for players): the cheat panel, the settings and the editor tools.
 
+**Added 2026-12-30:** the player-visible lines of `Docs/Changelog-2026-12-30.md` (the phone work read again). Checked by reading and compiling; not played on a phone yet.
+
 **Post type:** Update. **Tags:** rocket, 3d, update.
 
 ## Text to paste
@@ -22,6 +24,9 @@ En el celular
 - Si te llaman o cambiás de app, el juego queda en pausa y en silencio.
 - Los niveles ocupan toda la pantalla del teléfono.
 - En iPhone, tocá la pantalla una vez al empezar para que haya sonido.
+- Los botones para los dedos ya están en pantalla durante la cuenta al volver de la pausa.
+- Los celulares que piden el sitio para computadoras también tienen los botones en pantalla.
+- Si el navegador no da sonido, el juego carga igual.
 
 Controles
 - Además de A, D y Espacio, se vuela con las flechas o con joystick. Start pausa.
@@ -49,6 +54,9 @@ On a phone
 - If you get a call or switch apps, the game waits on pause, in silence.
 - The levels fill the whole screen of the phone.
 - On an iPhone, tap the screen once at the start to get the sound.
+- The finger buttons are already on screen during the countdown after the pause.
+- Phones that ask for the desktop site also get the on-screen buttons.
+- If the browser refuses the sound, the game still loads.
 
 Controls
 - Besides A, D and Space, fly with the arrow keys or a gamepad. Start pauses.

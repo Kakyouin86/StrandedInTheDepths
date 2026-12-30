@@ -25,6 +25,7 @@ Unity 2020.3.49f1. The project is at the root of the repo.
 | [Changelog-2026-12-18-Parity.md](Changelog-2026-12-18-Parity.md) | Web Gzip + fallback and memory 32 like every game; README Marketing section (#WEB-GZIP1, #WEB-MEM1, #MARKETING-README1) |
 | [Changelog-2026-12-18-User-Settings.md](Changelog-2026-12-18-User-Settings.md) | Unity's UserSettings folder (this computer's editor preferences) ignored by git, as in every other game (#GIT-USERSETTINGS1). |
 | [Changelog-2026-12-18-Settings-Test-Buttons.md](Changelog-2026-12-18-Settings-Test-Buttons.md) | Each test button of the settings right under the field it tests (#SETTINGS-TEST-PLACE1) |
+| [Changelog-2026-12-30.md](Changelog-2026-12-30.md) | The phone work read again, line by line: a browser that refuses the sound still loads the game, the list of fingers does not grow, the README up to date, and what is known and left (#REVIEW-PHONE1) |
 | [Changelog-2026-12-28.md](Changelog-2026-12-28.md) | A faster first Play after a change (#PLAY-FAST1); The phone upright, more speed, a loading bar that only goes forward, no hover sound with fingers, arrows or a stick, levels that fill the screen (#MENU-LOUD1, #TOUCH-SWAP1, #TOUCH-STICK1, #TOUCH-WIDE1, #TOUCH-UPRIGHT1, #HUD-RATE1, #WEB-BAR1, #WEB-BAR2, #WEB-FOR-PHONES1, #FINGER-HOVER1, #GUI-OPEN1); the F2 panel without capitals (#F2-CAPS1); a press that is seen, a blink while the sound of a button that changes the scene is heard (#MENU-PRESS1, #MENU-BLINK1), every button blinks (#MENU-BLINK2), and a sound when the pause opens and closes (#PAUSE-SOUND1); a big download is announced on phones (#WEB-HEAVY1); a tap made while loading does not skip the logo (#OSAKA-EARLYTAP1), the notes of the first screen of one size (#WEB-TEXTSIZE1); on a phone one tap skips the logo, from its first moment (#OSAKA-ONETAP1, #OSAKA-FINGER1); the short sounds are whole on an iPhone (#WEB-SHORTSFX1); an iPhone in silent mode no longer mutes the game (#WEB-RINGER1); on a phone the stick is the first choice (#TOUCH-STICK2); the public texts up to date (#DEVLOG-UPDATE1); the infotips up to date (#INFOTIPS2); everything looked at once more, phone fixes only on phones (#REVIEW-ALL1, #STUTTER-CAP2, #DUST-SORT2); only this game in its notes (#ONLY-THIS-GAME1) |
 | [Rescaled-Assets-2026-12-26.md](Rescaled-Assets-2026-12-26.md) | Every picture drawn re-scaled (a scale that is not 1), one by one: its scale, its final PPU and where it is |
 | [Transform-Scale-Audit-2026-12-18.md](Transform-Scale-Audit-2026-12-18.md) | Which objects have a scale that is not 1, and how to fix them |
@@ -49,7 +50,7 @@ Numbered as in the other games: `00 - Osaka Studios`, `01 - Main Menu`, `02 - Pr
 
 | | Keyboard | Gamepad | Fingers (phone, tablet) |
 |---|---|---|---|
-| Turn | A / D, left / right arrows | Left stick | The two arrows at the left |
+| Turn | A / D, left / right arrows | Left stick | The stick at the left (or two arrows: pause > Move) |
 | Engine | Space, up arrow | First button (A) | The rocket at the right, held |
 | Pause | Esc | Start | The button at the top left |
 | Menus | W / S, arrows; Enter or Space | Left stick; first button | A tap |
@@ -63,7 +64,7 @@ Numbered as in the other games: `00 - Osaka Studios`, `01 - Main Menu`, `02 - Pr
 - **Levels > Launch Pad Refuel:** While Touching (default) = the launch pad keeps filling the tank while the rocket rests on it; On Touch Only = as v2.0, only when the touch begins (#STRANDED-PADFUEL1).
 - **Levels > Smooth Motion:** On (default) = the rocket and the camera are drawn in between the physics steps, so they move in every frame; Off = as before (#STRANDED-SMOOTH1).
 - **Levels > Resume Countdown:** seconds counted down after the pause (1 = default; 0 = at once) (#RESUME-CD1).
-- **Menus > Menu Volume:** how loud the hover and click sounds are (0.7; 0 = silent) (#STRANDED-MENUKEYS1).
+- **Menus > Menu Volume:** how loud the hover and click sounds are (1; 0 = silent) (#STRANDED-MENUKEYS1).
 - **Mouse > Mouse Pointer:** Hidden In Builds Only (default) = in a build it hides while the keys are used; Hidden With Keys = in the editor too; Always Visible (#CURSOR-HIDE1).
 - **Touch > Touch Controls:** On (default) = a phone or tablet shows buttons for the thumbs in the levels; Off = none (#TOUCH1).
 - **Touch > Pause When Hidden:** On (default) = in the browser of a phone or tablet the pause is open after a call, another app or tab, or a locked screen; Off = the game goes on. Computers do not use it (#AUTO-PAUSE1).

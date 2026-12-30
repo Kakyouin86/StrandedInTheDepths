@@ -229,7 +229,7 @@ public class TouchRocket : MonoBehaviour
     private static bool Wanted()
     {
         return InUse && Movement.instance != null && Movement.instance.isActiveAndEnabled
-            && (UIPause.instance == null || !UIPause.instance.isPaused)
+            && (UIPause.instance == null || !UIPause.instance.isPaused || UIPause.instance.IsCounting)   // (2026-12-30 #RESUME-TOUCH1) back as the count after the pause starts
             && !StrandedVibration.PlayedWithGamepad && !StrandedInTheDepthsCheatPanel.BlocksGameInput;
     }
 
