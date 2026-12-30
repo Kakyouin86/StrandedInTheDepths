@@ -10,6 +10,8 @@
 
 **Added 2026-12-30:** the player-visible lines of `Docs/Changelog-2026-12-30.md` (the phone work read again). Checked by reading and compiling; not played on a phone yet.
 
+**Added 2026-12-30 (afternoon and evening):** the player-visible lines of the later sections of `Docs/Changelog-2026-12-30.md`, after Leo played them in the editor and on the local web build.
+
 **Post type:** Update. **Tags:** rocket, 3d, update.
 
 ## Text to paste
@@ -27,6 +29,7 @@ En el celular
 - Los botones para los dedos ya están en pantalla durante la cuenta al volver de la pausa.
 - Los celulares que piden el sitio para computadoras también tienen los botones en pantalla.
 - Si el navegador no da sonido, el juego carga igual.
+- El stick para los dedos ya no se da vuelta cuando apoyás otro dedo en la pantalla.
 
 Controles
 - Además de A, D y Espacio, se vuela con las flechas o con joystick. Start pausa.
@@ -57,6 +60,7 @@ On a phone
 - The finger buttons are already on screen during the countdown after the pause.
 - Phones that ask for the desktop site also get the on-screen buttons.
 - If the browser refuses the sound, the game still loads.
+- The finger stick no longer flips around when another finger touches the screen.
 
 Controls
 - Besides A, D and Space, fly with the arrow keys or a gamepad. Start pauses.
