@@ -4,7 +4,7 @@
 
 **Before posting:** the changes of 2026-12-28 played by hand and heard; Leo's try on a real phone, and the vibration felt on a real gamepad. "Mobile friendly": **yes** (Leo, 2026-12-25). Tick it on the itch.io page when these builds go up, not before (the build that is there now has no finger controls), and take out the line that says it does not run on phones.
 
-**The page changes too, the same day:** cover, banner (`Header.png`), background, the six section headers (remade with the new title, 2026-12-26), and the nine screenshots of `Marketing/Itch.io Screenshots`, 01 to 09. The "Last update" date too, in both languages. The section headers in `Description (next build).html` still point to the old pictures: upload the new ones and change the links.
+**The page changes too, the same day:** cover, banner (`Header.png`), background, the six section headers (remade with the new title, 2026-12-26), and the nine screenshots of `Marketing/Itch.io Screenshots`, 01 to 09. The "Last update" date too, in both languages. The section headers in `Description (itch).html` (called `Description (next build).html` until 2026-12-31) still point to the old pictures: upload the new ones and change the links.
 
 **Where every line comes from:** `Docs/`: Changelog-2026-12-24.md, Changelog-2026-12-25.md, Changelog-2026-12-26.md, Changelog-2026-12-28.md. Left out on purpose (tools, not for players): the cheat panel, the settings and the editor tools.
 
