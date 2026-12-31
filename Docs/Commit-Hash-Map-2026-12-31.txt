@@ -1,0 +1,91 @@
+195539a98e  013c5e6f5c  The itch.io page text here is byte-for-byte the live one (#ITCH-EQUAL1, 2026-12-31)
+fd511936e3  df35e608eb  The itch.io short description saved in the repository (#PROFILE-ORDER1, 2026-12-31)
+471f6df87a  58c01547e5  Screenshots named '<Game> - Screenshot - NN', as in every repository (2026-12-31)
+75c6a17e69  296e1f5d4e  itch.io: v3.01 up with the new logo, devlog 02 posted (#ITCH-UP-301)
+6a8a13b796  26ac5b146e  Docs: archive copies in Project Files & Misc named with version and date (#ARCHIVE-NAMES1)
+3787d03768  167fbaecb9  Devlogs: no comma before y / and (Leo, 2026-12-30)
+f978203d0f  9c763f7b56  Build window: version always from Project Settings (#BUILD-VER1, 2026-12-30)
+5ebc1e9ad8  61745f88b4  Itch page: last update 2026-12-30
+e58936c8d9  f390fc0c94  Itch devlog draft: the afternoon and evening of 2026-12-30, ES and EN
+c3062297d9  23bed88710  Notes: the afternoon of 2026-12-30 in the README
+f419ad614f  889c2e688d  Touch stick: a reading that jumps to the other finger is ignored (2026-12-30)
+40250fd8ff  b698a7525e  Phone review: fixes, finger buttons in the resume count, resume countdown setting, fingers on desktop-site phones, page texts (2026-12-30)
+f2f571c617  d0e554726c  Notes: only this game in its notes and its Marketing (2026-12-30)
+c4ca7bd9b0  71f6cf2a13  Editor: the first Play after a change no longer opens every prefab (2026-12-30)
+de054f8732  a733e14348  Pause on a phone: the Move button blinks (2026-12-29)
+3a5ace0277  2512b78936  Web step for phones: every sound of the list takes its change (2026-12-29)
+661e1fb7b5  755e95bf9b  What a phone needs goes into the Web build from inside the project (2026-12-29)
+6ea4bd7d52  f2ccb1e0ce  Web page: on a phone the loading bar gets to the end before it goes (2026-12-29)
+eb6718ad54  a5bd04db9d  Reviewed: phone fixes only on phones; notes and infotips up to date (2026-12-29)
+646dabfbfb  e5ed0a9e50  Web page: on an iPhone the game sounds in silent mode too (2026-12-29)
+5155798587  95abdcb191  Notes: what was seen in the new web build (2026-12-28)
+2c85c13024  b2b30c2cd1  Phone: one tap skips the logo from its first moment, and does not press the menu behind it (2026-12-28)
+9a7619f311  009267d653  Phone: the short sounds are whole on an iPhone; one tap skips the logo (2026-12-28) (2026-12-28)
+8cbfef3cd6  76397db722  Phone: a tap made while the game loads does not skip the logo; the notes of the first screen of one size (2026-12-28)
+c09c0a282d  db7882b0ee  Devlog and page texts up to date, not posted (2026-12-28)
+f80886e6b2  130f691da3  Every button of the menus blinks, always (2026-12-28)
+95ec14503e  6a91d6de04  A pressed button is seen, and one that changes the scene blinks while its sound is heard; the pause has its sounds (2026-12-28)
+6d6f81cc0e  ea034e8192  Phone: the game starts with the stick (2026-12-28)
+955f783bd8  27188911a6  Phone: arrows or a stick, levels fill the screen; button sounds as clear as the music (2026-12-28)
+5832e6738d  e3ef3f97f7  Notes of the day: phone, loading bar and F2 panel (2026-12-28)
+23e4d0dccb  b687887492  Phone: upright buttons, no hover sound with fingers, loading bar, lighter HUD, no HDR on the web; the F2 panel no longer writes in capitals (2026-12-28)
+c6d01f76c0  cd0504ad32  One file, one name: files renamed so the same file has the same name everywhere (2026-12-27)
+7fbd797033  4c96e7904f  Phone: the arrows off the fuel can, no hole in the story text (2026-12-27)
+f9c3f18356  6abc291193  Phone: two fingers at once, bigger arrows at the edge and a third less to draw (2026-12-27)
+3e2a0432d9  8a7b30e4a2  iPhone in silent mode: a line under TAP TO PLAY says why there is no sound (2026-12-26)
+3fc8b364af  a7a87ed35e  List: every picture the game draws re-scaled (2026-12-26)
+419a7c174c  598f8e542f  Marketing: no name twice in the page pictures, covers and headers (2026-12-26)
+41589ac668  a88fb28c3e  Last full pass: automatic pause on phones, silence with the page hidden, songs unpacked once, F2 panel (2026-12-26)
+f35ec334cf  8eb9c7c8b2  The rocket with fingers, vibration, new pause buttons and accept sound, new title art, version 3.01 (2026-12-25 and 26)
+4d00393397  2a24bedf22  Last review: rocket infotips name the arrows and the gamepad, two documents added to the README (#LAST-REVIEW1)
+912267fa2e  e39a088453  Smooth rocket, arrows and gamepad, menus with keys and sounds, Final Score, shared tools, fonts, packages (2026-12-24)
+3589cd236b  60302a46e3  itch.io: Last update December 19, 2026 on the page and its copies (#ITCH-UP9)
+dbad44bf8d  d566aa5b57  itch.io: tonight's builds uploaded in place, no devlog (#ITCH-UP9)
+4dc6f1d7ec  107c0237c6  Arcade Tall 6x11 marked "(Not Used)" (Atlas + Bitmap, same GUIDs; not used in this game); generator keeps that name (#ARCADE-TALL-NOTUSED1)
+6a174909e1  bc47b31240  Settings Inspector: each test button under the field it tests (#SETTINGS-TEST-PLACE1)
+49ae806019  324344667d  Bitmap Colored shader compiles in Unity 2019 / 2020: UIGammaToLinear (2022+ only) carried in the shader (#ARCADE-TALL-FONT2)
+19b3fb8f0c  5f29b8c477  Arcade Tall 6x11: original arcade bitmap font + its generator Tools/arcade_tall_font.py (#ARCADE-TALL-FONT1)
+e9047ea518  871b27fba4  Transform scale audit doc (2026-12-18): pixel-art objects drawn through a scaled Transform, by category, with prefab usage
+b9a041b07c  8007254440  itch.io: 7 gameplay screenshots, no menu; files renumbered to the level order (#ITCH-SHOTS7)
+57b09a1ead  c74f51c311  Old v2.0 files deleted from itch, the two old screenshots deleted (#ITCH-UP6)
+325a2ea025  456154e5d9  itch.io: v3.0 up (v2.0 hidden), frame 960 x 540, 16:9 screenshots, Last update December 18, devlog 01 (#ITCH-UP5)
+44220ec8cb  020d1b4565  UserSettings (this computer's Unity editor preferences) ignored by git, as in every other game (#GIT-USERSETTINGS1)
+14de94df01  c3ea58b802  Notes name no other game: generic wording in today's changelogs and docs (#NO-CROSS-NAMES1)
+31d7950ac0  eb52b35813  Typed cheat codes IDKFA / IDDQD play a sound chosen in Settings > Cheat Sound (#CHEAT-SFX1)
+7206fb94dd  4f933f648e  Web Gzip + decompression fallback and memory 32 like every game (#WEB-GZIP1, #WEB-MEM1); README Marketing section complete (#MARKETING-README1)
+189e0f6bd4  3a86e5f92f  itch.io screenshots in 16:9: menu and four levels; the old 16:10 two kept as (Not Used) (#STRANDED-SHOTS1)
+bcc88ff926  6f3b9d779b  Missing Reference Checker skips the light-beam pack's two broken demo prefabs (PRIMARY, CeilingLightBeam), no scene uses them; no more Console spam on Play (#STRANDED-LIGHTBEAMS-SKIP1)
+879952e342  d4d409d7bc  The two Not Used rock models no longer recreate blank mountain-wall / snow-wall materials in Assets/Materials on import (#STRANDED-NOTUSED-MATS1)
+0a927c4dcf  d4ca2bba48  Missing references and animations checked, nothing broken in the build; Pixelnauts Font finds its .ttf (#STRANDED-FONTREF1); audit_animators reads old controllers (#TOOLS-ANIM1)
+85c99efeb5  a6370940f2  The Osaka Studios logo keeps its shape (#STRANDED-LOGO1); web size 960x540, application identifier (#STRANDED-PROJECT1); Leo's decisions recorded
+5757c0f105  259ac43a92  Second review, the whole game: a fuel can counts once (#STRANDED-FUELCAN1), the launch pad keeps filling the tank while the rocket rests on it, out of fuel upside down on it was stuck for good (#STRANDED-PADFUEL1), no Frost log every frame and no material leak (#STRANDED-PERF1)
+f1604d6437  270c935c3e  Review of the revision: the rocket stays on its play plane (#STRANDED-PLANE1), music right after cheat jumps (#STRANDED-MUSIC2), a cheat jump from the pause no longer freezes the level (#STRANDED-CHEATS2), Final Score with no negative times (#STRANDED-SCORE1)
+ad22a89b6e  1df089f6e9  Levels 06 and 07: flying out of the level is a crash, the rocket no longer falls for good (#STRANDED-ESCAPE1)
+3b640671c6  1b50399fd9  Revision: crash no longer resets the run, pause errors, fuel icon, level fade (#STRANDED-PREFS1, #STRANDED-PAUSE1, #STRANDED-FUEL1, #STRANDED-FADE1); F2 cheat panel and settings; diagnostics; infotips; shared tools; intro and scenes like the other games; Itch Embed web template; 16:9 picture (#SCREEN-SHAPE1); unused assets to Not Used; icon kept in Assets (#STRANDED-ICON1)
+2ad4d69d91  d414081078  Menu icons chosen in the settings (#SOCIAL-ROW1); version 3.0 on the screen (#VERSION-LABEL1); credits and names
+192c43affb  a2134b710a  Unity 2020.3.27f1 > 2020.3.49f1, the version with the security fix (#UNITY-2020-49)
+82c6eb6170  e355d9d098  Fonts: five more in the shared set, as "(Not Used)" (#FONTS-SYNC3)
+bc51a4b68b  9866e5d156  Docs: README, a guide to the build tool, marketing, fonts and (Not Used)
+f70b2d8773  90d980b0b8  Project at the root of the repo; console clean (#CONSOLE-CLEAN1); shared fonts (#FONTS-SYNC2); marketing; build tool (#BUILD-ALL11)
+8e13c492a8  14d7dac07f  v2.0
+3fe47cba1d  74a30bd123  Update EditorUserSettings.asset
+0d32eaba5b  7473698954  Create .vsconfig
+d1ec2d67ed  0bb86a983e  Removed the v1.0
+11d3b4cd00  e1dc3adcd4  Arreglè final score y todas las referencias mal
+db4f68597a  449f0c1d20  1
+69ed36777c  17eac1afb4  1
+a8f882a54a  ac67ab3315  1
+fdfabc8581  a28dda4c05  1
+e24a90c204  a73df2d30c  1
+f12a67ff72  11e28b7641  1
+b0c45bb5ff  041235dab6  1
+bef4b317f7  6dc45fc68e  1
+43f2953d9e  51bb780529  1
+e4647be4ad  482ad5799f  111
+9bd54d1928  510ce71411  1
+18899e8588  ff2e674655  1
+e5c22850cb  8c73036a66  1
+0da76476fa  f1a23cf601  1
+1b61a43d26  a1d7b19f55  1
+d5564c60d3  ebe36cd6f2  1
+778911a28f  87a8811827  Initial commit

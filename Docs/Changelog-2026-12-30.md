@@ -116,3 +116,10 @@ Done after midnight, on 2026-12-31, so the page says that date.
 - **Found and fixed:** `Description (itch).html` and `(next build).html` still linked the six OLD section headers; itch shows the six new ones (uploaded with the new logo, already in `Section Headers/itch_urls.json`, byte-for-byte the PNGs of `Section Headers`). Links replaced, and the "Last update" line says 31 as itch does. Same in the studio's folder.
 - **Now:** `Description (next build).html` is identical to the live page.
 - **How to undo:** `git revert` of this commit.
+
+## The commit history cleaned and the GitHub "About" saved (#HISTORY-CLEAN1, #GITHUB-ABOUT1, 2026-12-31)
+
+- **What (Leo, 2026-12-31):** old commit messages ended with a co-author line, so GitHub listed a second contributor on this repository. That line was taken out of every commit message (`git filter-branch --msg-filter`, branches and tags) and the history was pushed again with force. Files, authors and dates did not change; only the commit numbers did.
+- **Commit numbers:** `Docs/Commit-Hash-Map-2026-12-31.txt` has the old number, the new number and the title of all 91 commits. Notes written before today quote the old numbers: look them up there.
+- **GitHub About:** `Marketing/GitHub About.txt` keeps the text under the repository name on GitHub, which was saved nowhere before. On 2026-12-31: no comma before "and" ("You are trapped and need to escape"). The studio's folder has every repository in `Osaka Studios (All Games)/Marketing/GitHub/GitHub Repos - 01.md`.
+- **How to undo:** the history before today was kept in a `git bundle` of the repository (made before the rewrite); the old commits are also kept in the local `refs/original/`.

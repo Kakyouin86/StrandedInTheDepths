@@ -1,0 +1,8 @@
+GitHub repository: https://github.com/Kakyouin86/StrandedInTheDepths
+Visibility: public
+
+About (the description under the repository name):
+Stranded In The Depths: a short, atmospheric adventure-puzzle game by Osaka Studios. You are trapped and need to escape. My second fully finished game (July 2021), with lots of custom scripts and a hand-picked soundtrack. Unity 2020.3.
+
+Website, topics: none.
+Saved on 2026-12-31 (#GITHUB-ABOUT1). Change it here and on GitHub together; the studio's folder (AkumaNoYoru/Osaka Studios (All Games)/Marketing/GitHub/) has every repository in one file.
