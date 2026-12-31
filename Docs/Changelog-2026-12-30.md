@@ -85,3 +85,15 @@ Leo: "Todos con fecha. Mantengamos UN formato para repo y ejecutable". The copie
 |---|---|
 | `Stranded In The Depths - Project v3.0 (GitHub, 2026-12-19).zip` | `Stranded In The Depths - Project v3.0 (GitHub).zip` |
 | `Stranded In The Depths - Build v3.0 (Windows, 2026-12-19).zip` | unchanged |
+
+## itch.io: v3.01 up with the new logo, devlog 02 posted (#ITCH-UP-301)
+
+Done after midnight, on 2026-12-31, so the page says that date.
+
+- **Files:** the four `Stranded In The Depths v3.01` zips (Windows 88086834, Mac 98593598, Linux 103591718, Web 69740233 bytes); sizes on itch equal `Builds/`. Built after the last commit of the game. Windows, Mac and Linux visible with their platform; Web played in the browser at 960x540, **Mobile friendly** on, fullscreen button on. The four v3.0 rows deleted.
+- **Short description:** "You are trapped and need to escape. Released in 2021." (the comma before "and" taken out).
+- **Description:** the new one ("¡Ahora también en el celular!"), Last update: December 31, 2026 / 31 de diciembre de 2026. The six section headers are the new ones from `Marketing/Itch.io Page/Section Headers/` (new itch URLs; `itch_urls.json` still lists the old ones, which are the `- 01 (Not Used)` files).
+- **New logo:** cover `Itch.io Covers/Stranded In The Depths (Osaka Logo).png`; theme banner `Itch.io Page/Header.png`, background `Itch.io Page/Background.png` (no repeat, centre, fixed, as in `Theme After.json`).
+- **Screenshots:** the seven that were on itch were 03, 04, 05 and `Not Used` 10–13 (same md5), deleted; 01–09 uploaded in order.
+- **Checked on the public page by md5:** cover, banner, background, the six headers and the nine screenshots all equal the files in `Marketing/`.
+- **Devlog 02** posted: https://osakastudios.itch.io/stranded-in-the-depths/devlog/1942575 (Update; tags rocket, 3d, update).
