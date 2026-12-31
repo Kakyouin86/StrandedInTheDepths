@@ -2,7 +2,7 @@
 
 Posted on itch.io with the v3.0 upload of 2026-12-18 (Leo: "subir a itch todos los juegos de nuevo, actualizar la pagina, notas (devnotes) si hace falta"). Written for players: only what changes when you play; editor tools, infotips, logs and docs are left out. Every line comes from the changelogs and revision docs of 2026-12-16 / 17 / 18 (tags: #STRANDED-PREFS1, #STRANDED-ESCAPE1, #STRANDED-FUEL1, #STRANDED-PLANE1, #STRANDED-FUELCAN1, #STRANDED-PADFUEL1, #STRANDED-CHEATS1, #CHEAT-SFX1, #STRANDED-CRASH1, #SCREEN-SHAPE1, #UI-EXPAND1, #SOCIAL-ROW1, #VERSION-LABEL1, #OSAKA-INTRO2, #STRANDED-LOGO1, #STRANDED-FADE1, #STRANDED-MOVE1, #STRANDED-TIME1, #STRANDED-SCORE1, #CREDITS-LEO3, #STRANDED-WEB1, #UNITY-2020-49).
 
-Posted 2026-12-18: https://osakastudios.itch.io/stranded-in-the-depths/devlog/1878742. **Post type:** Update. **Tags:** rocket, 3d, update. **Title:** `Stranded In The Depths v3.0: Chocar En El Nivel 01 Ya No Borra La Partida / Crashing In Level 01 No Longer Wipes Your Run`
+Posted 2026-12-18: https://osakastudios.itch.io/stranded-in-the-depths/devlog/1878742/stranded-in-the-depths-v30-chocar-en-el-nivel-01-ya-no-borra-la-partida-crashing-in-level-01-no-longer-wipes-your-run. **Post type:** Update. **Tags:** rocket, 3d, update. **Title:** `Stranded In The Depths v3.0: Chocar En El Nivel 01 Ya No Borra La Partida / Crashing In Level 01 No Longer Wipes Your Run`
 
 ## Text
 

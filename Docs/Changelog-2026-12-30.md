@@ -96,7 +96,7 @@ Done after midnight, on 2026-12-31, so the page says that date.
 - **New logo:** cover `Itch.io Covers/Stranded In The Depths (Osaka Logo).png`; theme banner `Itch.io Page/Header.png`, background `Itch.io Page/Background.png` (no repeat, centre, fixed, as in `Theme After.json`).
 - **Screenshots:** the seven that were on itch were 03, 04, 05 and `Not Used` 10–13 (same md5), deleted; 01–09 uploaded in order.
 - **Checked on the public page by md5:** cover, banner, background, the six headers and the nine screenshots all equal the files in `Marketing/`.
-- **Devlog 02** posted: https://osakastudios.itch.io/stranded-in-the-depths/devlog/1942575 (Update; tags rocket, 3d, update).
+- **Devlog 02** posted: https://osakastudios.itch.io/stranded-in-the-depths/devlog/1942575/stranded-in-the-depths-v301-el-cohete-ahora-vuela-con-los-dedos-the-rocket-now-flies-with-your-fingers (Update; tags rocket, 3d, update).
 
 ## Screenshot names: `<Game> - Screenshot - NN` (#SHOT-NAMES1, 2026-12-31)
 
@@ -135,3 +135,9 @@ Done after midnight, on 2026-12-31, so the page says that date.
 - **Now:** in `Marketing/Itch.io Page`, the text live on itch.io has the plain name (`Description (itch).html`, or `Racer X - Itch Description.html`) and is byte-for-byte the one on itch. The texts before it moved to `Not Used`, with the next ladder number and " (Not Used)" (`- 01 (Older Text)`, `- 02 (Live Until 2026-12-30)`). Devlog notes that named the `(next build)` file now name the live one.
 - **Checked on itch.io, the same day:** only the three new zips, the nine pictures 01-09 in order, the new devlog first, the "Last update" date, Mobile friendly on, 960 x 540.
 - **How to undo:** `git revert` of this commit (renames only).
+
+## Devlog notes put right (#ITCH-FIX1, 2026-12-31)
+
+- **What (Leo, 2026-12-31: "Sí, corregilos"):** itch.io answers 404 to a devlog link without the title at the end. The devlog links of these notes are complete now.
+- **The note of the last devlog** still read as a list of things to do before posting: it says it is done.
+- **How to undo:** `git revert` of this commit (text only; nothing of the game changed).

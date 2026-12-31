@@ -1,8 +1,8 @@
 # Stranded In The Depths — Devlog 02: v3.01 (2026-12-25, ES / EN)
 
-**Posted 2026-12-31** with the 3.01 builds: https://osakastudios.itch.io/stranded-in-the-depths/devlog/1942575 (Update; tags rocket, 3d, update). Written as: It goes up with the 3.01 builds. Leo: "anda actualizando los devlogs. A TODOS los juegos les ponemos xx.01 en su version".
+**Posted 2026-12-31** with the 3.01 builds: https://osakastudios.itch.io/stranded-in-the-depths/devlog/1942575/stranded-in-the-depths-v301-el-cohete-ahora-vuela-con-los-dedos-the-rocket-now-flies-with-your-fingers (Update; tags rocket, 3d, update). Written as: It goes up with the 3.01 builds. Leo: "anda actualizando los devlogs. A TODOS los juegos les ponemos xx.01 en su version".
 
-**Before posting:** the changes of 2026-12-28 played by hand and heard; Leo's try on a real phone, and the vibration felt on a real gamepad. "Mobile friendly": **yes** (Leo, 2026-12-25). Tick it on the itch.io page when these builds go up, not before (the build that is there now has no finger controls), and take out the line that says it does not run on phones.
+**Done: this was the list before posting, as it was written then (it is posted and the page is updated, see above).** the changes of 2026-12-28 played by hand and heard; Leo's try on a real phone, and the vibration felt on a real gamepad. "Mobile friendly": **yes** (Leo, 2026-12-25). Tick it on the itch.io page when these builds go up, not before (the build that is there now has no finger controls), and take out the line that says it does not run on phones.
 
 **The page changes too, the same day:** cover, banner (`Header.png`), background, the six section headers (remade with the new title, 2026-12-26), and the nine screenshots of `Marketing/Itch.io Screenshots`, 01 to 09. The "Last update" date too, in both languages. The section headers in `Description (itch).html` (called `Description (next build).html` until 2026-12-31) still point to the old pictures: upload the new ones and change the links.
 
