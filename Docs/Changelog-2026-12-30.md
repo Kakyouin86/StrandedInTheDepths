@@ -109,3 +109,10 @@ Done after midnight, on 2026-12-31, so the page says that date.
 
 - **What:** `Marketing/Itch.io Page/Itch Short Description.txt`: the short description (the line under the title on the studio profile and in itch's search), the genre, the release status, the page and the itch id, copied from Edit project. It was saved nowhere before. The same file is in the studio's folder (`Osaka Studios (All Games)/Marketing/Itch.io Pages/<game>/`).
 - **How to undo:** delete the file.
+
+## The page text here is byte-for-byte the one on itch.io (#ITCH-EQUAL1, 2026-12-31)
+
+- **Checked:** the description stored on itch (Edit project) against every HTML file of `Marketing/Itch.io Page`, by SHA-256. One file must be identical.
+- **Found and fixed:** `Description (itch).html` and `(next build).html` still linked the six OLD section headers; itch shows the six new ones (uploaded with the new logo, already in `Section Headers/itch_urls.json`, byte-for-byte the PNGs of `Section Headers`). Links replaced, and the "Last update" line says 31 as itch does. Same in the studio's folder.
+- **Now:** `Description (next build).html` is identical to the live page.
+- **How to undo:** `git revert` of this commit.
